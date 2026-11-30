@@ -7,17 +7,17 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.35.0+-02569B?logo=flutter)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.9.0+-0175C2?logo=dart)](https://dart.dev)
 [![License](https://img.shields.io/badge/License-View%20License-blue)](LICENSE.md)
-[![Version](https://img.shields.io/badge/Version-0.10.4%2B100040--beta-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.10.5%2B100050--beta-orange)](CHANGELOG.md)
 
 **Install on Windows with winget (recommended):**
 <p align="center">
   <code>winget install Kivixa</code>
 </p>
 
-[![Download Windows](https://img.shields.io/badge/Download-Windows-2ea44f?logo=windows)](https://github.com/990aa/Kivixa/releases/download/v0.10.4%2B100040/Kivixa-Setup-0.10.4.exe)
-[![Android ARM64](https://img.shields.io/badge/Android-ARM64-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.4%2B100040/Kivixa-Android-0.10.4-arm64.apk)
-[![Android ARMv7](https://img.shields.io/badge/Android-ARMv7-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.4%2B100040/Kivixa-Android-0.10.4-armv7.apk)
-[![Android x86_64](https://img.shields.io/badge/Android-x86_64-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.4%2B100040/Kivixa-Android-0.10.4-x86_64.apk)
+[![Download Windows](https://img.shields.io/badge/Download-Windows-2ea44f?logo=windows)](https://github.com/990aa/Kivixa/releases/download/v0.10.5%2B100050/Kivixa-Setup-0.10.5.exe)
+[![Android ARM64](https://img.shields.io/badge/Android-ARM64-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.5%2B100050/Kivixa-Android-0.10.5-arm64.apk)
+[![Android ARMv7](https://img.shields.io/badge/Android-ARMv7-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.5%2B100050/Kivixa-Android-0.10.5-armv7.apk)
+[![Android x86_64](https://img.shields.io/badge/Android-x86_64-3DDC84?logo=android&logoColor=white)](https://github.com/990aa/Kivixa/releases/download/v0.10.5%2B100050/Kivixa-Android-0.10.5-x86_64.apk)
 
 **F-Droid Repository (step-by-step):**
 1. Install F-Droid from https://f-droid.org/.

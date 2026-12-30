@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/settings/settings_color.dart';
 import 'package:kivixa/components/settings/settings_dropdown.dart';
@@ -7,6 +6,7 @@ import 'package:kivixa/components/settings/settings_switch.dart';
 import 'package:kivixa/components/theming/adaptive_toggle_buttons.dart';
 import 'package:kivixa/data/flavor_config.dart';
 import 'package:kivixa/data/prefs.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

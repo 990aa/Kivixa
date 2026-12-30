@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/canvas/canvas_gesture_detector.dart';
 import 'package:kivixa/data/extensions/matrix4_extensions.dart';

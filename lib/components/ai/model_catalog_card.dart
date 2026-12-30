@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/ai/model_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable card for displaying a downloadable AI model in the catalog.
 class ModelCatalogCard extends StatelessWidget {

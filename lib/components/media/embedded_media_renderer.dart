@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/media/image_preview_widget.dart';
 import 'package:kivixa/components/media/interactive_media_widget.dart';
 import 'package:kivixa/components/media/media_comment_overlay.dart';
 import 'package:kivixa/components/media/media_video_player.dart';
 import 'package:kivixa/data/models/media_element.dart';
 import 'package:kivixa/services/media_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Callback when media element properties change
 typedef OnMediaChanged = void Function(MediaElement element);

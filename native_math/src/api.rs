@@ -4,7 +4,7 @@
 //! the Flutter UI thread never blocks.
 
 use crate::basic::{self, ExpressionResult};
-use crate::calculus::{self, CalculusResult, SolveResult};
+use crate::calculus::{self, CalculusResult, GradientResult, SolveResult};
 use crate::complex::{self, ComplexResult};
 use crate::discrete::{self, DiscreteResult};
 use crate::graphing::{self, GraphResult};
@@ -27,18 +27,35 @@ pub fn evaluate_expression(expression: String) -> ExpressionResult {
 /// Convert between number systems (binary, octal, decimal, hex)
 /// from_base and to_base: 2 = binary, 8 = octal, 10 = decimal, 16 = hex
 #[frb(sync)]
-pub fn convert_number_system(value: String, from_base: u32, to_base: u32) -> String {
-    let from = base_to_number_system(from_base);
-    let to = base_to_number_system(to_base);
+pub fn convert_number_system(
+    value: String,
+    from_base: u32,
+    to_base: u32,
+) -> basic::NumberConversionResult {
+    let Some(from) = base_to_number_system(from_base) else {
+        return basic::NumberConversionResult {
+            success: false,
+            value: String::new(),
+            error: Some(format!("Unsupported source base {from_base}")),
+        };
+    };
+    let Some(to) = base_to_number_system(to_base) else {
+        return basic::NumberConversionResult {
+            success: false,
+            value: String::new(),
+            error: Some(format!("Unsupported target base {to_base}")),
+        };
+    };
     basic::convert_number_system(&value, from, to)
 }
 
-fn base_to_number_system(base: u32) -> basic::NumberSystem {
+fn base_to_number_system(base: u32) -> Option<basic::NumberSystem> {
     match base {
-        2 => basic::NumberSystem::Binary,
-        8 => basic::NumberSystem::Octal,
-        16 => basic::NumberSystem::Hexadecimal,
-        _ => basic::NumberSystem::Decimal,
+        2 => Some(basic::NumberSystem::Binary),
+        8 => Some(basic::NumberSystem::Octal),
+        10 => Some(basic::NumberSystem::Decimal),
+        16 => Some(basic::NumberSystem::Hexadecimal),
+        _ => None,
     }
 }
 
@@ -108,7 +125,7 @@ pub async fn matrix_decomposition(
         .unwrap_or_else(|_| MatrixDecomposition::error("Task panicked"))
 }
 
-/// Compute matrix properties (determinant, rank, trace, eigenvalues)
+/// Compute matrix properties (rank, determinant, trace and Frobenius norm)
 pub async fn matrix_properties(data: Vec<f64>, rows: usize, cols: usize) -> MatrixResult {
     tokio::task::spawn_blocking(move || matrix::compute_properties(&data, rows, cols))
         .await
@@ -216,12 +233,12 @@ pub async fn taylor_coefficients(
     variable: String,
     around: f64,
     num_terms: u32,
-) -> Vec<f64> {
+) -> calculus::TaylorSeriesResult {
     tokio::task::spawn_blocking(move || {
         calculus::taylor_coefficients(&expression, &variable, around, num_terms)
     })
     .await
-    .unwrap_or_else(|_| vec![])
+    .unwrap_or_else(|_| calculus::TaylorSeriesResult::error("Taylor series task panicked"))
 }
 
 /// Compute partial derivative with respect to one variable
@@ -259,14 +276,14 @@ pub async fn gradient(
     expression: String,
     variables: Vec<String>,
     point: Vec<(String, f64)>,
-) -> Vec<f64> {
+) -> GradientResult {
     tokio::task::spawn_blocking(move || {
         let var_refs: Vec<&str> = variables.iter().map(|s| s.as_str()).collect();
         let point_refs: Vec<(&str, f64)> = point.iter().map(|(k, v)| (k.as_str(), *v)).collect();
         calculus::gradient(&expression, &var_refs, point_refs)
     })
     .await
-    .unwrap_or_else(|_| vec![])
+    .unwrap_or_else(|_| GradientResult::error("Gradient task panicked"))
 }
 
 /// Compute double integral ∫∫ f(x,y) dx dy
@@ -414,13 +431,23 @@ pub async fn two_sample_t_test(
         .unwrap_or_else(|_| HypothesisTestResult::error("Task panicked"))
 }
 
-/// Chi-squared test
+/// Chi-squared goodness-of-fit test.
 pub async fn chi_squared_test(
     observed: Vec<f64>,
     expected: Vec<f64>,
     alpha: f64,
 ) -> HypothesisTestResult {
     tokio::task::spawn_blocking(move || statistics::chi_squared_test(&observed, &expected, alpha))
+        .await
+        .unwrap_or_else(|_| HypothesisTestResult::error("Task panicked"))
+}
+
+/// Chi-squared test of independence for a contingency table.
+pub async fn chi_squared_independence_test(
+    observed: Vec<Vec<f64>>,
+    alpha: f64,
+) -> HypothesisTestResult {
+    tokio::task::spawn_blocking(move || statistics::chi_squared_independence_test(&observed, alpha))
         .await
         .unwrap_or_else(|_| HypothesisTestResult::error("Task panicked"))
 }
@@ -518,7 +545,7 @@ pub fn gcd(a: u64, b: u64) -> u64 {
 
 /// Compute LCM
 #[frb(sync)]
-pub fn lcm(a: u64, b: u64) -> u64 {
+pub fn lcm(a: u64, b: u64) -> DiscreteResult {
     discrete::lcm(a, b)
 }
 

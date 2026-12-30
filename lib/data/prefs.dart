@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_canvas_background_painter.dart';
 import 'package:kivixa/components/navbar/responsive_navbar.dart';
 import 'package:kivixa/data/flavor_config.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/tools/_tool.dart';
 import 'package:kivixa/data/tools/highlighter.dart';
 import 'package:kivixa/data/tools/pen.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stow/stow.dart';

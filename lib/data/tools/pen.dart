@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/data/editor/page.dart';
@@ -7,6 +6,7 @@ import 'package:kivixa/data/tools/_tool.dart';
 import 'package:kivixa/data/tools/highlighter.dart';
 import 'package:kivixa/data/tools/pencil.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 
 class Pen extends Tool {

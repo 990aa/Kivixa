@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/math/math_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Statistics tab - Comprehensive statistical analysis
 /// Features: Descriptive stats, 13+ distributions, regression, hypothesis testing
@@ -80,7 +80,7 @@ class _DescriptiveStatsState extends State<_DescriptiveStats> {
     super.dispose();
   }
 
-  void _compute() {
+  Future<void> _compute() async {
     final text = _dataController.text.trim();
     if (text.isEmpty) {
       setState(() => _result = 'Please enter data');
@@ -1116,9 +1116,8 @@ class _DistributionCalculatorState extends State<_DistributionCalculator> {
 
   double _lowerIncompleteGamma(double a, double x) {
     if (x == 0) return 0;
-    var sum = 0.0;
     var term = 1.0 / a;
-    sum = term;
+    var sum = term;
     for (var n = 1; n < 100; n++) {
       term *= x / (a + n);
       sum += term;
@@ -1865,7 +1864,7 @@ class _HypothesisCalculatorState extends State<_HypothesisCalculator> {
     );
   }
 
-  void _compute() {
+  Future<void> _compute() async {
     setState(() {
       _isComputing = true;
       _result = '';
@@ -1893,20 +1892,22 @@ class _HypothesisCalculatorState extends State<_HypothesisCalculator> {
         case 't_paired':
           resultText = _tTestPaired(alpha);
         case 'chi_square_gof':
-          resultText = _chiSquareGoF(alpha);
+          resultText = await _chiSquareGoF(alpha);
         case 'chi_square_ind':
-          resultText = _chiSquareIndependence(alpha);
+          resultText = await _chiSquareIndependence(alpha);
         case 'anova_one_way':
           resultText = _anovaOneWay(alpha);
         default:
           throw Exception('Unknown test type');
       }
 
+      if (!mounted) return;
       setState(() {
         _result = resultText;
         _isComputing = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _result = 'Error: ${e.toString().replaceAll('Exception: ', '')}';
         _isComputing = false;
@@ -2233,8 +2234,11 @@ Decision: ${reject ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
 ''';
   }
 
-  String _chiSquareGoF(double alpha) {
+  Future<String> _chiSquareGoF(double alpha) async {
     final observed = _parseData(_controllers['observed']!.text);
+    if (observed.length < 2) {
+      throw Exception('Enter at least two observed category counts');
+    }
     final expected = _controllers['expected']!.text.trim().isEmpty
         ? List<double>.filled(
             observed.length,
@@ -2246,18 +2250,16 @@ Decision: ${reject ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
       throw Exception('Observed and expected must have equal length');
     }
 
-    final df = observed.length - 1;
-    var chiSquare = 0.0;
-    for (var i = 0; i < observed.length; i++) {
-      chiSquare +=
-          (observed[i] - expected[i]) *
-          (observed[i] - expected[i]) /
-          expected[i];
+    final result = await MathService.instance.chiSquaredTest(
+      observed,
+      expected,
+      alpha,
+    );
+    if (!result.success) {
+      throw Exception(result.error ?? 'Chi-square goodness-of-fit test failed');
     }
 
-    final pValue = 1 - _chiSquareCdf(chiSquare, df.toDouble());
-    final criticalValue = _chiSquareInvCdf(1 - alpha, df.toDouble());
-    final reject = pValue < alpha;
+    final df = observed.length - 1;
 
     return '''
 CHI-SQUARE TEST (GOODNESS OF FIT)
@@ -2271,17 +2273,17 @@ Observed: ${observed.map(_formatNumber).join(', ')}
 Expected: ${expected.map(_formatNumber).join(', ')}
 
 Test Statistic:
-  χ² = ${_formatNumber(chiSquare)}
+  χ² = ${_formatNumber(result.testStatistic)}
 
 Degrees of Freedom: $df
-P-Value: ${_formatNumber(pValue)}
-Critical Value: ${_formatNumber(criticalValue)}
+P-Value: ${_formatNumber(result.pValue)}
+Critical Value: ${_formatNumber(result.criticalValue)}
 
-Decision: ${reject ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
+Decision: ${result.rejectNull ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
 ''';
   }
 
-  String _chiSquareIndependence(double alpha) {
+  Future<String> _chiSquareIndependence(double alpha) async {
     final rows = _controllers['contingency']!.text
         .split(';')
         .map(
@@ -2290,28 +2292,26 @@ Decision: ${reject ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
         .toList();
 
     final nRows = rows.length;
+    if (nRows < 2 ||
+        rows.first.isEmpty ||
+        rows.any((row) => row.length != rows.first.length)) {
+      throw Exception(
+        'Enter a rectangular contingency table with at least two rows and columns',
+      );
+    }
     final nCols = rows[0].length;
 
     final rowTotals = rows.map((row) => row.reduce((a, b) => a + b)).toList();
-    final colTotals = List.generate(
-      nCols,
-      (j) => rows.map((row) => row[j]).reduce((a, b) => a + b),
-    );
     final total = rowTotals.reduce((a, b) => a + b);
-
-    var chiSquare = 0.0;
-    for (var i = 0; i < nRows; i++) {
-      for (var j = 0; j < nCols; j++) {
-        final expected = rowTotals[i] * colTotals[j] / total;
-        chiSquare +=
-            (rows[i][j] - expected) * (rows[i][j] - expected) / expected;
-      }
+    final result = await MathService.instance.chiSquaredIndependenceTest(
+      rows,
+      alpha,
+    );
+    if (!result.success) {
+      throw Exception(result.error ?? 'Chi-square independence test failed');
     }
 
     final df = (nRows - 1) * (nCols - 1);
-    final pValue = 1 - _chiSquareCdf(chiSquare, df.toDouble());
-    final criticalValue = _chiSquareInvCdf(1 - alpha, df.toDouble());
-    final reject = pValue < alpha;
 
     return '''
 CHI-SQUARE TEST (INDEPENDENCE)
@@ -2325,13 +2325,13 @@ Contingency Table: $nRows×$nCols
 Total Observations: ${_formatNumber(total)}
 
 Test Statistic:
-  χ² = ${_formatNumber(chiSquare)}
+  χ² = ${_formatNumber(result.testStatistic)}
 
 Degrees of Freedom: $df
-P-Value: ${_formatNumber(pValue)}
-Critical Value: ${_formatNumber(criticalValue)}
+P-Value: ${_formatNumber(result.pValue)}
+Critical Value: ${_formatNumber(result.criticalValue)}
 
-Decision: ${reject ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
+Decision: ${result.rejectNull ? 'REJECT H₀' : 'FAIL TO REJECT H₀'}
 ''';
   }
 
@@ -2552,31 +2552,6 @@ ${reject ? 'At least one group mean is significantly different.' : 'No significa
     return (sum * h).clamp(0.0, 1.0);
   }
 
-  double _chiSquareCdf(double x, double k) {
-    if (x <= 0) return 0;
-    return _lowerIncompleteGamma(k / 2, x / 2) / _gammaFunc(k / 2);
-  }
-
-  double _chiSquareInvCdf(double p, double k) {
-    var x = k;
-    for (var i = 0; i < 50; i++) {
-      final cdf = _chiSquareCdf(x, k);
-      final pdf = _chiSquarePdf(x, k);
-      if (pdf.abs() < 1e-15) break;
-      final newX = x - (cdf - p) / pdf;
-      if ((newX - x).abs() < 1e-10) break;
-      x = math.max(0.001, newX);
-    }
-    return x;
-  }
-
-  double _chiSquarePdf(double x, double k) {
-    if (x < 0) return 0;
-    return math.pow(x, k / 2 - 1) *
-        math.exp(-x / 2) /
-        (math.pow(2, k / 2) * _gammaFunc(k / 2));
-  }
-
   double _fCdf(double x, double d1, double d2) {
     if (x <= 0) return 0;
     return _incompleteBeta(d1 * x / (d1 * x + d2), d1 / 2, d2 / 2);
@@ -2632,19 +2607,6 @@ ${reject ? 'At least one group mean is significantly different.' : 'No significa
 
   double _betaFunc(double a, double b) {
     return _gammaFunc(a) * _gammaFunc(b) / _gammaFunc(a + b);
-  }
-
-  double _lowerIncompleteGamma(double a, double x) {
-    if (x == 0) return 0;
-    var sum = 0.0;
-    var term = 1.0 / a;
-    sum = term;
-    for (var n = 1; n < 100; n++) {
-      term *= x / (a + n);
-      sum += term;
-      if (term.abs() < 1e-10) break;
-    }
-    return math.pow(x, a) * math.exp(-x) * sum;
   }
 
   double _incompleteBeta(double x, double a, double b) {

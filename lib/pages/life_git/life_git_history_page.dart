@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/life_git/life_git.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page showing the full commit history
 class LifeGitHistoryPage extends StatefulWidget {

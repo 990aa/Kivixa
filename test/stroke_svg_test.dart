@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/data/editor/page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 
 const _pageSize = Size(100, 100);

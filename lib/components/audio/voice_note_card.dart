@@ -6,11 +6,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-
 import 'package:kivixa/services/audio/audio_neural_engine.dart';
 import 'package:kivixa/services/audio/audio_playback_service.dart';
 import 'package:kivixa/services/audio/audio_recording_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Speaker information for diarization
 class SpeakerInfo {

@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/pages/home/math/algebra_tab.dart';
 import 'package:kivixa/pages/home/math/calculus_tab.dart';
 import 'package:kivixa/pages/home/math/discrete_tab.dart';
@@ -9,6 +8,7 @@ import 'package:kivixa/pages/home/math/graphing_tab.dart';
 import 'package:kivixa/pages/home/math/statistics_tab.dart';
 import 'package:kivixa/pages/home/math/tools_tab.dart';
 import 'package:kivixa/services/math/math_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Main Math page with 7 tabs for different math domains.
 /// Uses native Rust backend via flutter_rust_bridge for high-performance

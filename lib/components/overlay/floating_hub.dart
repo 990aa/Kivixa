@@ -2,8 +2,8 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/overlay/overlay_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Layout style for the hub menu.
 enum HubMenuLayout {

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:kivixa/components/canvas/_circle_stroke.dart';
 import 'package:kivixa/components/canvas/_rectangle_stroke.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/tools/_tool.dart';
 import 'package:kivixa/data/tools/pen.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
 
 class ShapePen extends Pen {

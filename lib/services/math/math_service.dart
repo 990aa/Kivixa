@@ -117,7 +117,11 @@ class MathService {
   }
 
   /// Convert between number systems
-  String convertNumberSystem(String value, int fromBase, int toBase) {
+  NumberConversionResult convertNumberSystem(
+    String value,
+    int fromBase,
+    int toBase,
+  ) {
     _ensureInitialized();
     return math_api.convertNumberSystem(
       value: value,
@@ -141,9 +145,9 @@ class MathService {
   }
 
   /// Calculate LCM of two numbers
-  int lcm(int a, int b) {
+  DiscreteResult lcm(int a, int b) {
     _ensureInitialized();
-    return math_api.lcm(a: BigInt.from(a), b: BigInt.from(b)).toInt();
+    return math_api.lcm(a: BigInt.from(a), b: BigInt.from(b));
   }
 
   /// Modular addition: (a + b) mod m
@@ -324,7 +328,7 @@ class MathService {
     );
   }
 
-  /// Chi-squared test
+  /// Chi-squared goodness-of-fit test
   Future<HypothesisTestResult> chiSquaredTest(
     List<double> observed,
     List<double> expected,
@@ -334,6 +338,21 @@ class MathService {
     return await math_api.chiSquaredTest(
       observed: observed,
       expected: expected,
+      alpha: alpha,
+    );
+  }
+
+  /// Chi-squared test of independence for a contingency table
+  Future<HypothesisTestResult> chiSquaredIndependenceTest(
+    List<List<double>> observed,
+    double alpha,
+  ) async {
+    _ensureInitialized();
+    final float64Rows = observed
+        .map((row) => Float64List.fromList(row))
+        .toList();
+    return await math_api.chiSquaredIndependenceTest(
+      observed: float64Rows,
       alpha: alpha,
     );
   }
@@ -510,7 +529,7 @@ class MathService {
   }
 
   /// Get Taylor series coefficients
-  Future<Float64List> taylorCoefficients(
+  Future<TaylorSeriesResult> taylorCoefficients(
     String expression,
     String variable,
     double around,
@@ -560,7 +579,7 @@ class MathService {
   }
 
   /// Compute gradient vector
-  Future<Float64List> gradient(
+  Future<GradientResult> gradient(
     String expression,
     List<String> variables,
     Map<String, double> point,

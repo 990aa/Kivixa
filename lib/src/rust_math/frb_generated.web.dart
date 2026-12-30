@@ -69,6 +69,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   double dco_decode_f_64(dynamic raw);
 
   @protected
+  GradientResult dco_decode_gradient_result(dynamic raw);
+
+  @protected
   GraphPoint dco_decode_graph_point(dynamic raw);
 
   @protected
@@ -117,6 +120,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   MatrixResult dco_decode_matrix_result(dynamic raw);
 
   @protected
+  NumberConversionResult dco_decode_number_conversion_result(dynamic raw);
+
+  @protected
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
@@ -149,6 +155,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
 
   @protected
   StatisticsResult dco_decode_statistics_result(dynamic raw);
+
+  @protected
+  TaylorSeriesResult dco_decode_taylor_series_result(dynamic raw);
 
   @protected
   int dco_decode_u_32(dynamic raw);
@@ -212,6 +221,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
+  GradientResult sse_decode_gradient_result(SseDeserializer deserializer);
+
+  @protected
   GraphPoint sse_decode_graph_point(SseDeserializer deserializer);
 
   @protected
@@ -272,6 +284,11 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   MatrixResult sse_decode_matrix_result(SseDeserializer deserializer);
 
   @protected
+  NumberConversionResult sse_decode_number_conversion_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
@@ -308,6 +325,11 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
 
   @protected
   StatisticsResult sse_decode_statistics_result(SseDeserializer deserializer);
+
+  @protected
+  TaylorSeriesResult sse_decode_taylor_series_result(
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
@@ -445,6 +467,16 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   }
 
   @protected
+  JSAny cst_encode_gradient_result(GradientResult raw) {
+    // Codec=Cst (C-struct based), see doc to use other codecs
+    return [
+      cst_encode_bool(raw.success),
+      cst_encode_list_prim_f_64_strict(raw.values),
+      cst_encode_opt_String(raw.error),
+    ].jsify()!;
+  }
+
+  @protected
   JSAny cst_encode_graph_point(GraphPoint raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return [
@@ -574,6 +606,16 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   }
 
   @protected
+  JSAny cst_encode_number_conversion_result(NumberConversionResult raw) {
+    // Codec=Cst (C-struct based), see doc to use other codecs
+    return [
+      cst_encode_bool(raw.success),
+      cst_encode_String(raw.value),
+      cst_encode_opt_String(raw.error),
+    ].jsify()!;
+  }
+
+  @protected
   String? cst_encode_opt_String(String? raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw == null ? null : cst_encode_String(raw);
@@ -655,6 +697,16 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
     return [
       cst_encode_bool(raw.success),
       cst_encode_list_record_string_f_64(raw.values),
+      cst_encode_opt_String(raw.error),
+    ].jsify()!;
+  }
+
+  @protected
+  JSAny cst_encode_taylor_series_result(TaylorSeriesResult raw) {
+    // Codec=Cst (C-struct based), see doc to use other codecs
+    return [
+      cst_encode_bool(raw.success),
+      cst_encode_list_prim_f_64_strict(raw.coefficients),
       cst_encode_opt_String(raw.error),
     ].jsify()!;
   }
@@ -757,6 +809,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
+  void sse_encode_gradient_result(
+    GradientResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_graph_point(GraphPoint self, SseSerializer serializer);
 
   @protected
@@ -841,6 +899,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   void sse_encode_matrix_result(MatrixResult self, SseSerializer serializer);
 
   @protected
+  void sse_encode_number_conversion_result(
+    NumberConversionResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
@@ -892,6 +956,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   );
 
   @protected
+  void sse_encode_taylor_series_result(
+    TaylorSeriesResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
 
   @protected
@@ -923,6 +993,16 @@ class MathRustLibWire implements BaseWire {
     JSAny groups,
     double alpha,
   ) => wasmModule.wire__crate__api__anova(port_, groups, alpha);
+
+  void wire__crate__api__chi_squared_independence_test(
+    NativePortType port_,
+    JSAny observed,
+    double alpha,
+  ) => wasmModule.wire__crate__api__chi_squared_independence_test(
+    port_,
+    observed,
+    alpha,
+  );
 
   void wire__crate__api__chi_squared_test(
     NativePortType port_,
@@ -1532,6 +1612,12 @@ extension type MathRustLibWasmModule._(JSObject _) implements JSObject {
   external void wire__crate__api__anova(
     NativePortType port_,
     JSAny groups,
+    double alpha,
+  );
+
+  external void wire__crate__api__chi_squared_independence_test(
+    NativePortType port_,
+    JSAny observed,
     double alpha,
   );
 

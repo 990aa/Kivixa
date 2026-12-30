@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/extensions/color_extensions.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow_codecs/stow_codecs.dart';
 
 class CanvasBackgroundPainter extends CustomPainter {

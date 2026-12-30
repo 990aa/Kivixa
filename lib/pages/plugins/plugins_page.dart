@@ -3,8 +3,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/plugins/plugins.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page for managing Lua plugins
 class PluginsPage extends StatefulWidget {

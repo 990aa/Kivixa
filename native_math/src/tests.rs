@@ -82,6 +82,47 @@ mod basic_tests {
         assert!(!result.success);
         assert!(result.error.is_some());
     }
+
+    #[test]
+    fn test_atan2_is_tokenized_as_one_function() {
+        let result = evaluate_expression("atan2(1, 1)");
+        assert!(result.success, "{:?}", result.error);
+        assert!((result.value - std::f64::consts::FRAC_PI_4).abs() < 1e-10);
+    }
+
+    #[test]
+    fn test_factorial_rejects_non_integer_and_negative_inputs() {
+        assert!(!evaluate_expression("fact(-1)").success);
+        assert!(!evaluate_expression("fact(2.5)").success);
+        assert_eq!(evaluate_expression("fact(0)").value, 1.0);
+        assert_eq!(evaluate_expression("fact(5)").value, 120.0);
+    }
+
+    #[test]
+    fn test_formula_substitution_respects_identifier_boundaries() {
+        let result = evaluate_formula(
+            "max(x, 2) + xx",
+            &["x".to_string(), "xx".to_string()],
+            &[3.0, 4.0],
+        );
+        assert!(result.success, "{:?}", result.error);
+        assert_eq!(result.value, 7.0);
+    }
+
+    #[test]
+    fn test_gravitational_constant_is_distinct_from_gravity() {
+        assert_eq!(get_constant("G"), 6.67430e-11);
+        assert_eq!(get_constant("g"), 9.80665);
+    }
+
+    #[test]
+    fn test_number_conversion_reports_invalid_bases_and_values() {
+        assert!(!crate::api::convert_number_system("10".to_string(), 3, 10).success);
+        assert!(!crate::api::convert_number_system("102".to_string(), 2, 10).success);
+        let result = crate::api::convert_number_system("0b101".to_string(), 2, 16);
+        assert!(result.success);
+        assert_eq!(result.value, "5");
+    }
 }
 
 #[cfg(test)]
@@ -139,8 +180,8 @@ mod matrix_tests {
         let data = vec![1.0, 2.0, 3.0, 4.0];
         let result = matrix_operation(&data, 2, 2, None, None, None, "transpose");
         assert!(result.success);
-        // Expected: [[1, 3], [2, 4]]
-        assert_eq!(result.data.len(), 4);
+        // Expected row-major: [[1, 3], [2, 4]]
+        assert_eq!(result.data, vec![1.0, 3.0, 2.0, 4.0]);
     }
 
     #[test]
@@ -159,10 +200,7 @@ mod matrix_tests {
         let b = vec![5.0, 6.0, 7.0, 8.0]; // [[5,6],[7,8]]
         let result = matrix_operation(&a, 2, 2, Some(&b), Some(2), Some(2), "add");
         assert!(result.success);
-        // Output from nalgebra is in column-major, so [[6,8],[10,12]] comes as [6, 10, 8, 12]
-        // But from_matrix converts back - let's just verify the sums are correct
-        let sum: f64 = result.data.iter().sum();
-        assert!((sum - 36.0).abs() < 1e-10); // 6+8+10+12 = 36
+        assert_eq!(result.data, vec![6.0, 8.0, 10.0, 12.0]);
     }
 
     #[test]
@@ -173,9 +211,7 @@ mod matrix_tests {
         let result = matrix_operation(&a, 2, 2, Some(&b), Some(2), Some(2), "multiply");
         assert!(result.success);
         // [[1,2],[3,4]] * [[5,6],[7,8]] = [[19,22],[43,50]]
-        // Verify the sum: 19+22+43+50 = 134
-        let sum: f64 = result.data.iter().sum();
-        assert!((sum - 134.0).abs() < 1e-10);
+        assert_eq!(result.data, vec![19.0, 22.0, 43.0, 50.0]);
     }
 
     #[test]
@@ -184,17 +220,39 @@ mod matrix_tests {
         let data = vec![4.0, 7.0, 2.0, 6.0];
         let result = matrix_operation(&data, 2, 2, None, None, None, "inverse");
         assert!(result.success);
-        assert!((result.data[0] - 0.6).abs() < 1e-10);
+        assert_eq!(result.data, vec![0.6, -0.7, -0.2, 0.4]);
     }
 
     #[test]
     fn test_lu_decomposition() {
-        let data = vec![4.0, 6.0, 3.0, 3.0]; // column-major [[4,3],[6,3]]
+        let data = vec![0.0, 1.0, 2.0, 3.0]; // row-major [[0,1],[2,3]]
         let result = decompose(&data, 2, 2, "lu");
         assert!(result.success);
         assert_eq!(result.decomposition_type, "LU");
-        // We now only return L and U (no P)
-        assert_eq!(result.labels.len(), 2);
+        assert_eq!(result.labels, vec!["P", "L", "U"]);
+        assert_eq!(result.matrices[0].data, vec![0.0, 1.0, 1.0, 0.0]);
+    }
+
+    #[test]
+    fn test_eigen_decomposition_rejects_non_symmetric_input() {
+        let result = decompose(&[1.0, 2.0, 0.0, 1.0], 2, 2, "eigen");
+        assert!(!result.success);
+    }
+
+    #[test]
+    fn test_matrix_rejects_invalid_dimensions_and_fractional_power() {
+        let empty = matrix_operation(&[], 0, 0, None, None, None, "transpose");
+        assert!(!empty.success);
+        let fractional = matrix_operation(
+            &[1.0, 0.0, 0.0, 1.0],
+            2,
+            2,
+            Some(&[1.5]),
+            None,
+            None,
+            "power",
+        );
+        assert!(!fractional.success);
     }
 }
 
@@ -257,6 +315,21 @@ mod calculus_tests {
         let result = find_roots_in_interval("sin(x)", "x", 0.1, 4.0, 100);
         assert!(result.success);
         assert!(!result.roots.is_empty());
+
+        let even_root = find_roots_in_interval("(x - 0.123)^2", "x", -1.0, 1.0, 101);
+        assert!(even_root.success);
+        assert!(even_root
+            .roots
+            .iter()
+            .any(|root| (root - 0.123).abs() < 1e-6));
+        let endpoint_roots = find_roots_in_interval("x * (x - 1)", "x", 0.0, 1.0, 100);
+        assert!(endpoint_roots.success);
+        assert!(endpoint_roots.roots.iter().any(|root| root.abs() < 1e-10));
+        assert!(endpoint_roots
+            .roots
+            .iter()
+            .any(|root| (root - 1.0).abs() < 1e-10));
+        assert!(!find_roots_in_interval("x", "x", 1.0, 1.0, 100).success);
     }
 
     #[test]
@@ -292,11 +365,14 @@ mod calculus_tests {
     }
 
     #[test]
-    fn test_taylor_coefficients_more_than_ten_terms() {
-        let coefficients = taylor_coefficients("x^2", "x", 0.0, 16);
-        assert_eq!(coefficients.len(), 16);
-        assert!(coefficients[0].abs() < 1e-6);
-        assert!((coefficients[2] - 1.0).abs() < 0.1);
+    fn test_taylor_coefficients_report_invalid_and_finite_results() {
+        let coefficients = taylor_coefficients("x^2", "x", 0.0, 3);
+        assert!(coefficients.success);
+        assert_eq!(coefficients.coefficients.len(), 3);
+        assert!(coefficients.coefficients[0].abs() < 1e-6);
+        assert!((coefficients.coefficients[2] - 1.0).abs() < 0.1);
+        assert!(!taylor_coefficients("x^2", "x", 0.0, 16).success);
+        assert!(!taylor_coefficients("x^2", "x", f64::NAN, 3).success);
     }
 
     #[test]
@@ -313,8 +389,11 @@ mod calculus_tests {
         // ∇(x^2 + y^2) at (1, 2) = (2x, 2y) = (2, 4)
         let point = vec![("x", 1.0), ("y", 2.0)];
         let grad = gradient("x^2 + y^2", &["x", "y"], point);
-        assert!((grad[0] - 2.0).abs() < 1e-4);
-        assert!((grad[1] - 4.0).abs() < 1e-4);
+        assert!(grad.success);
+        assert!((grad.values[0] - 2.0).abs() < 1e-4);
+        assert!((grad.values[1] - 4.0).abs() < 1e-4);
+        assert!(!gradient("x + y", &["x", "y"], vec![("x", 1.0)]).success);
+        assert!(!gradient("x + y", &["x", "x"], vec![("x", 1.0), ("y", 2.0)]).success);
     }
 
     #[test]
@@ -370,12 +449,46 @@ mod statistics_tests {
     }
 
     #[test]
+    fn test_statistics_quantiles_modes_and_invalid_values() {
+        let result = compute_statistics(&[1.0, 2.0, 3.0, 4.0]);
+        let value = |name: &str| {
+            result
+                .values
+                .iter()
+                .find(|(key, _)| key == name)
+                .map(|(_, value)| *value)
+                .unwrap()
+        };
+        assert!((value("q1") - 1.75).abs() < 1e-12);
+        assert!((value("q3") - 3.25).abs() < 1e-12);
+        assert!(value("mode").is_nan());
+
+        let multimodal = compute_statistics(&[1.0, 1.0, 2.0, 2.0, 3.0]);
+        assert_eq!(
+            multimodal
+                .values
+                .iter()
+                .filter(|(key, _)| key.starts_with("mode"))
+                .count(),
+            2
+        );
+        assert!(!compute_statistics(&[1.0, f64::NAN]).success);
+    }
+
+    #[test]
     fn test_normal_distribution() {
         let result = distribution_compute("normal", &[0.0, 1.0], 0.0);
         assert!(result.success);
         // PDF at mean of standard normal
         assert!((result.pdf - 0.3989).abs() < 0.001);
         assert!((result.cdf - 0.5).abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_discrete_distribution_rejects_fractional_inputs() {
+        assert!(!distribution_compute("binomial", &[10.5, 0.5], 2.0).success);
+        assert!(!distribution_compute("poisson", &[2.0], 1.5).success);
+        assert!(!distribution_compute("bernoulli", &[0.5], -1.0).success);
     }
 
     #[test]
@@ -387,6 +500,9 @@ mod statistics_tests {
         assert!((result.coefficients[1] - 2.0).abs() < 1e-10); // slope
         assert!((result.coefficients[0]).abs() < 1e-10); // intercept
         assert!((result.r_squared - 1.0).abs() < 1e-10);
+        assert!(!linear_regression(&[1.0, 1.0], &[2.0, 3.0]).success);
+        assert!(!linear_regression(&[1.0, f64::INFINITY], &[2.0, 3.0]).success);
+        assert!(!polynomial_regression(&[1.0, 2.0], &[2.0, 4.0], 2).success);
     }
 
     #[test]
@@ -396,6 +512,8 @@ mod statistics_tests {
         assert!(result.success);
         // Mean is close to 5.0, so shouldn't reject null
         assert!(!result.reject_null);
+        assert!(!t_test(&data, 5.0, f64::NAN).success);
+        assert!(!t_test(&[1.0, 1.0, 1.0], 1.0, 0.05).success);
     }
 
     #[test]
@@ -495,6 +613,22 @@ mod statistics_tests {
     }
 
     #[test]
+    fn test_chi_squared_goodness_of_fit_validates_inputs() {
+        assert!(!chi_squared_test(&[10.0], &[10.0], 0.05).success);
+        assert!(!chi_squared_test(&[10.0, 5.0], &[10.0, 0.0], 0.05).success);
+        assert!(!chi_squared_test(&[10.0, f64::NAN], &[10.0, 5.0], 0.05).success);
+    }
+
+    #[test]
+    fn test_chi_squared_independence() {
+        let result = chi_squared_independence_test(&[vec![10.0, 20.0], vec![20.0, 10.0]], 0.05);
+        assert!(result.success);
+        assert!((result.test_statistic - 6.6666666667).abs() < 1e-9);
+        assert!(!chi_squared_independence_test(&[vec![1.0, 2.0], vec![3.0]], 0.05).success);
+        assert!(!chi_squared_independence_test(&[vec![0.0, 0.0], vec![3.0, 1.0]], 0.05).success);
+    }
+
+    #[test]
     fn test_chi_squared() {
         // Observed vs expected frequencies
         let observed = vec![10.0, 20.0, 30.0, 40.0];
@@ -523,6 +657,8 @@ mod discrete_tests {
         assert!(!is_prime(4));
         assert!(!is_prime(9));
         assert!(!is_prime(100));
+        assert!(!is_prime(341_550_071_728_321));
+        assert!(is_prime(18_446_744_073_709_551_557));
     }
 
     #[test]
@@ -534,8 +670,9 @@ mod discrete_tests {
 
     #[test]
     fn test_lcm() {
-        assert_eq!(lcm(4, 6), 12);
-        assert_eq!(lcm(3, 5), 15);
+        assert_eq!(lcm(4, 6).value, 12);
+        assert_eq!(lcm(3, 5).value, 15);
+        assert!(!lcm(u64::MAX, 2).success);
     }
 
     #[test]
@@ -574,6 +711,8 @@ mod discrete_tests {
         let result = euler_totient(10);
         assert!(result.success);
         assert_eq!(result.value, 4);
+        assert!(!mod_inverse(3, 0).success);
+        assert_eq!(mod_inverse(u64::MAX, 11).value, 3);
     }
 
     #[test]
@@ -672,6 +811,13 @@ mod graphing_tests {
         // x² - 1 = 0 has roots at ±1
         let roots = find_zeros("x^2 - 1", "x", -2.0, 2.0, 100);
         assert_eq!(roots.len(), 2);
+
+        let even_root = find_zeros("(x - 0.123)^2", "x", -1.0, 1.0, 101);
+        assert!(even_root.iter().any(|root| (root - 0.123).abs() < 1e-6));
+        assert!(find_zeros("x", "x", 0.0, 1.0, 101)
+            .iter()
+            .any(|root| root.abs() < 1e-10));
+        assert_eq!(find_zeros("x", "x", 1.0, -1.0, 100), Vec::<f64>::new());
     }
 
     #[test]
@@ -680,6 +826,10 @@ mod graphing_tests {
         let (minima, _maxima) = find_extrema("x^2", "x", -2.0, 2.0, 100);
         assert!(!minima.is_empty());
         assert!((minima[0].0).abs() < 0.1);
+        let (_minima, maxima) = find_extrema("-1 * x^2", "x", -2.0, 2.0, 100);
+        assert!(!maxima.is_empty());
+        assert!(maxima[0].0.abs() < 0.1);
+        assert!(find_extrema("x^2", "x", -1.0, 1.0, 2).0.is_empty());
     }
 }
 
@@ -729,6 +879,36 @@ mod units_tests {
         // Cannot convert length to mass
         let result = convert_unit(1.0, "m", "kg");
         assert!(!result.success);
+        assert!(!convert_unit(f64::NAN, "m", "cm").success);
+        assert!(!convert_unit(f64::MAX, "au", "m").success);
+    }
+
+    #[test]
+    fn test_reference_conversions_across_categories() {
+        let cases = [
+            (180.0, "deg", "rad", std::f64::consts::PI),
+            (1.0, "acre", "m2", 4046.8564224),
+            (1.0, "gal", "l", 3.785411784),
+            (1.0, "gal_imp", "l", 4.54609),
+            (60.0, "mph", "mps", 26.8224),
+            (1.0, "atm", "pa", 101325.0),
+            (1.0, "kwh", "j", 3.6e6),
+            (1.0, "hp", "w", 745.6998715822702),
+            (1.0, "kb", "b", 1000.0),
+            (1.0, "kib", "b", 1024.0),
+            (1.0, "kbit", "bit", 1000.0),
+            (1.0, "kibit", "bit", 1024.0),
+            (1.0, "day", "hour", 24.0),
+        ];
+        for (value, from, to, expected) in cases {
+            let result = convert_unit(value, from, to);
+            assert!(result.success, "{from} to {to}: {:?}", result.error);
+            assert!(
+                (result.value - expected).abs() <= expected.abs().max(1.0) * 1e-10,
+                "{value} {from} -> {} {to}, expected {expected}",
+                result.value
+            );
+        }
     }
 
     #[test]

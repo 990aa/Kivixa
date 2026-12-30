@@ -1,5 +1,4 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_canvas_background_painter.dart';
 import 'package:kivixa/components/canvas/canvas_background_preview.dart';
 import 'package:kivixa/components/canvas/canvas_image_dialog.dart';
@@ -8,6 +7,7 @@ import 'package:kivixa/data/editor/editor_core_info.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/data/extensions/list_extensions.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A sidebar widget that displays editor options (background pattern, line height, etc.)
 /// This is a refactored version of EditorBottomSheet designed for sidebar display.

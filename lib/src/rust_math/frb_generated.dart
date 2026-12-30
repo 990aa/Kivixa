@@ -77,7 +77,7 @@ class MathRustLib
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1164624636;
+  int get rustContentHash => 229774322;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -91,6 +91,11 @@ class MathRustLib
 abstract class MathRustLibApi extends BaseApi {
   Future<HypothesisTestResult> crateApiAnova({
     required List<Float64List> groups,
+    required double alpha,
+  });
+
+  Future<HypothesisTestResult> crateApiChiSquaredIndependenceTest({
+    required List<Float64List> observed,
     required double alpha,
   });
 
@@ -142,7 +147,7 @@ abstract class MathRustLibApi extends BaseApi {
     required double confidenceLevel,
   });
 
-  String crateApiConvertNumberSystem({
+  NumberConversionResult crateApiConvertNumberSystem({
     required String value,
     required int fromBase,
     required int toBase,
@@ -252,7 +257,7 @@ abstract class MathRustLibApi extends BaseApi {
 
   List<String> crateApiGetUnitsForCategory({required String category});
 
-  Future<Float64List> crateApiGradient({
+  Future<GradientResult> crateApiGradient({
     required String expression,
     required List<String> variables,
     required List<(String, double)> point,
@@ -279,7 +284,7 @@ abstract class MathRustLibApi extends BaseApi {
 
   bool crateApiIsPrime({required BigInt n});
 
-  BigInt crateApiLcm({required BigInt a, required BigInt b});
+  DiscreteResult crateApiLcm({required BigInt a, required BigInt b});
 
   Future<CalculusResult> crateApiLineIntegral({
     required String expression,
@@ -399,7 +404,7 @@ abstract class MathRustLibApi extends BaseApi {
     required double alpha,
   });
 
-  Future<Float64List> crateApiTaylorCoefficients({
+  Future<TaylorSeriesResult> crateApiTaylorCoefficients({
     required String expression,
     required String variable,
     required double around,
@@ -476,6 +481,39 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
 
   TaskConstMeta get kCrateApiAnovaConstMeta =>
       const TaskConstMeta(debugName: 'anova', argNames: ['groups', 'alpha']);
+
+  @override
+  Future<HypothesisTestResult> crateApiChiSquaredIndependenceTest({
+    required List<Float64List> observed,
+    required double alpha,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final arg0 = cst_encode_list_list_prim_f_64_strict(observed);
+          final arg1 = cst_encode_f_64(alpha);
+          return wire.wire__crate__api__chi_squared_independence_test(
+            port_,
+            arg0,
+            arg1,
+          );
+        },
+        codec: DcoCodec(
+          decodeSuccessData: dco_decode_hypothesis_test_result,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiChiSquaredIndependenceTestConstMeta,
+        argValues: [observed, alpha],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiChiSquaredIndependenceTestConstMeta =>
+      const TaskConstMeta(
+        debugName: 'chi_squared_independence_test',
+        argNames: ['observed', 'alpha'],
+      );
 
   @override
   Future<HypothesisTestResult> crateApiChiSquaredTest({
@@ -755,7 +793,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
       );
 
   @override
-  String crateApiConvertNumberSystem({
+  NumberConversionResult crateApiConvertNumberSystem({
     required String value,
     required int fromBase,
     required int toBase,
@@ -769,7 +807,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
           return wire.wire__crate__api__convert_number_system(arg0, arg1, arg2);
         },
         codec: DcoCodec(
-          decodeSuccessData: dco_decode_String,
+          decodeSuccessData: dco_decode_number_conversion_result,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiConvertNumberSystemConstMeta,
@@ -1456,7 +1494,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
       );
 
   @override
-  Future<Float64List> crateApiGradient({
+  Future<GradientResult> crateApiGradient({
     required String expression,
     required List<String> variables,
     required List<(String, double)> point,
@@ -1470,7 +1508,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
           return wire.wire__crate__api__gradient(port_, arg0, arg1, arg2);
         },
         codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_prim_f_64_strict,
+          decodeSuccessData: dco_decode_gradient_result,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiGradientConstMeta,
@@ -1630,7 +1668,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
       const TaskConstMeta(debugName: 'is_prime', argNames: ['n']);
 
   @override
-  BigInt crateApiLcm({required BigInt a, required BigInt b}) {
+  DiscreteResult crateApiLcm({required BigInt a, required BigInt b}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -1639,7 +1677,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
           return wire.wire__crate__api__lcm(arg0, arg1);
         },
         codec: DcoCodec(
-          decodeSuccessData: dco_decode_u_64,
+          decodeSuccessData: dco_decode_discrete_result,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiLcmConstMeta,
@@ -2344,7 +2382,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   );
 
   @override
-  Future<Float64List> crateApiTaylorCoefficients({
+  Future<TaylorSeriesResult> crateApiTaylorCoefficients({
     required String expression,
     required String variable,
     required double around,
@@ -2366,7 +2404,7 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
           );
         },
         codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_prim_f_64_strict,
+          decodeSuccessData: dco_decode_taylor_series_result,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiTaylorCoefficientsConstMeta,
@@ -2720,6 +2758,19 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  GradientResult dco_decode_gradient_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return GradientResult(
+      success: dco_decode_bool(arr[0]),
+      values: dco_decode_list_prim_f_64_strict(arr[1]),
+      error: dco_decode_opt_String(arr[2]),
+    );
+  }
+
+  @protected
   GraphPoint dco_decode_graph_point(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2866,6 +2917,19 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  NumberConversionResult dco_decode_number_conversion_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return NumberConversionResult(
+      success: dco_decode_bool(arr[0]),
+      value: dco_decode_String(arr[1]),
+      error: dco_decode_opt_String(arr[2]),
+    );
+  }
+
+  @protected
   String? dco_decode_opt_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_String(raw);
@@ -2967,6 +3031,19 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
     return StatisticsResult(
       success: dco_decode_bool(arr[0]),
       values: dco_decode_list_record_string_f_64(arr[1]),
+      error: dco_decode_opt_String(arr[2]),
+    );
+  }
+
+  @protected
+  TaylorSeriesResult dco_decode_taylor_series_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return TaylorSeriesResult(
+      success: dco_decode_bool(arr[0]),
+      coefficients: dco_decode_list_prim_f_64_strict(arr[1]),
       error: dco_decode_opt_String(arr[2]),
     );
   }
@@ -3192,6 +3269,19 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  GradientResult sse_decode_gradient_result(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_success = sse_decode_bool(deserializer);
+    final var_values = sse_decode_list_prim_f_64_strict(deserializer);
+    final var_error = sse_decode_opt_String(deserializer);
+    return GradientResult(
+      success: var_success,
+      values: var_values,
+      error: var_error,
+    );
+  }
+
+  @protected
   GraphPoint sse_decode_graph_point(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_x = sse_decode_f_64(deserializer);
@@ -3403,6 +3493,21 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  NumberConversionResult sse_decode_number_conversion_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_success = sse_decode_bool(deserializer);
+    final var_value = sse_decode_String(deserializer);
+    final var_error = sse_decode_opt_String(deserializer);
+    return NumberConversionResult(
+      success: var_success,
+      value: var_value,
+      error: var_error,
+    );
+  }
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -3527,6 +3632,21 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
     return StatisticsResult(
       success: var_success,
       values: var_values,
+      error: var_error,
+    );
+  }
+
+  @protected
+  TaylorSeriesResult sse_decode_taylor_series_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_success = sse_decode_bool(deserializer);
+    final var_coefficients = sse_decode_list_prim_f_64_strict(deserializer);
+    final var_error = sse_decode_opt_String(deserializer);
+    return TaylorSeriesResult(
+      success: var_success,
+      coefficients: var_coefficients,
       error: var_error,
     );
   }
@@ -3746,6 +3866,17 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  void sse_encode_gradient_result(
+    GradientResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.success, serializer);
+    sse_encode_list_prim_f_64_strict(self.values, serializer);
+    sse_encode_opt_String(self.error, serializer);
+  }
+
+  @protected
   void sse_encode_graph_point(GraphPoint self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.x, serializer);
@@ -3928,6 +4059,17 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
   }
 
   @protected
+  void sse_encode_number_conversion_result(
+    NumberConversionResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.success, serializer);
+    sse_encode_String(self.value, serializer);
+    sse_encode_opt_String(self.error, serializer);
+  }
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -4043,6 +4185,17 @@ class MathRustLibApiImpl extends MathRustLibApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bool(self.success, serializer);
     sse_encode_list_record_string_f_64(self.values, serializer);
+    sse_encode_opt_String(self.error, serializer);
+  }
+
+  @protected
+  void sse_encode_taylor_series_result(
+    TaylorSeriesResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.success, serializer);
+    sse_encode_list_prim_f_64_strict(self.coefficients, serializer);
     sse_encode_opt_String(self.error, serializer);
   }
 

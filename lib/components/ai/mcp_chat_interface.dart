@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kivixa/components/ai/chat_interface.dart';
 import 'package:kivixa/components/ai/mcp_chat_controller.dart';
@@ -13,6 +12,7 @@ import 'package:kivixa/services/ai/chat_attachment_service.dart';
 import 'package:kivixa/services/audio/audio_neural_engine.dart';
 import 'package:kivixa/services/audio/audio_recording_service.dart';
 import 'package:kivixa/services/audio/live_transcription_buffer.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MCPChatInterface extends StatefulWidget {
   final MCPChatController controller;

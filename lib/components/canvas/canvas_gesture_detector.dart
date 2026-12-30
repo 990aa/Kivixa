@@ -5,7 +5,6 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:keybinder/keybinder.dart';
 import 'package:kivixa/components/canvas/hud/canvas_hud.dart';
@@ -15,6 +14,7 @@ import 'package:kivixa/data/extensions/change_notifier_extensions.dart';
 import 'package:kivixa/data/extensions/matrix4_extensions.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/pages/editor/editor.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 class CanvasGestureDetector extends StatefulWidget {

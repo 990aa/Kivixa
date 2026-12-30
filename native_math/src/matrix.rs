@@ -16,9 +16,12 @@ pub struct MatrixResult {
 
 impl MatrixResult {
     pub fn from_matrix(m: &DMatrix<f64>) -> Self {
+        let data = (0..m.nrows())
+            .flat_map(|row| (0..m.ncols()).map(move |col| m[(row, col)]))
+            .collect();
         Self {
             success: true,
-            data: m.iter().cloned().collect(),
+            data,
             rows: m.nrows(),
             cols: m.ncols(),
             scalar: None,
@@ -84,7 +87,9 @@ impl MatrixDecomposition {
 
 /// Create a matrix from flat data
 fn create_matrix(data: &[f64], rows: usize, cols: usize) -> Option<DMatrix<f64>> {
-    if data.len() != rows * cols {
+    let element_count = rows.checked_mul(cols)?;
+    if rows == 0 || cols == 0 || data.len() != element_count || data.iter().any(|x| !x.is_finite())
+    {
         return None;
     }
     // nalgebra uses column-major, but we receive row-major data
@@ -142,27 +147,35 @@ pub fn matrix_operation(
             if a.nrows() != a.ncols() {
                 return MatrixResult::error("Matrix must be square for power");
             }
-            let n = b_data.and_then(|d| d.first().copied()).unwrap_or(2.0) as i32;
-            if n < 0 {
-                match a.clone().try_inverse() {
-                    Some(inv) => {
-                        let mut result = inv.clone();
-                        for _ in 1..(-n) {
-                            result = &result * &inv;
-                        }
-                        MatrixResult::from_matrix(&result)
-                    }
-                    None => MatrixResult::error("Matrix is singular"),
-                }
-            } else if n == 0 {
-                MatrixResult::from_matrix(&DMatrix::identity(a.nrows(), a.ncols()))
-            } else {
-                let mut result = a.clone();
-                for _ in 1..n {
-                    result = &result * &a;
-                }
-                MatrixResult::from_matrix(&result)
+            let exponent = b_data.and_then(|d| d.first().copied()).unwrap_or(2.0);
+            if !exponent.is_finite()
+                || exponent.fract() != 0.0
+                || exponent < f64::from(i32::MIN)
+                || exponent > f64::from(i32::MAX)
+            {
+                return MatrixResult::error("Matrix exponent must be an integer in the i32 range");
             }
+            let exponent = exponent as i32;
+            let mut base = if exponent < 0 {
+                match a.clone().try_inverse() {
+                    Some(inverse) => inverse,
+                    None => return MatrixResult::error("Matrix is singular"),
+                }
+            } else {
+                a
+            };
+            let mut remaining = exponent.unsigned_abs();
+            let mut result = DMatrix::identity(base.nrows(), base.ncols());
+            while remaining > 0 {
+                if remaining & 1 == 1 {
+                    result = &result * &base;
+                }
+                remaining >>= 1;
+                if remaining > 0 {
+                    base = &base * &base;
+                }
+            }
+            MatrixResult::from_matrix(&result)
         }
 
         // Scalar operations
@@ -245,18 +258,18 @@ pub fn decompose(
 
     match decomposition_type.to_lowercase().as_str() {
         "lu" => {
-            if rows != cols {
-                return MatrixDecomposition::error("LU decomposition requires square matrix");
-            }
-            let lu = m.clone().lu();
-            let l = lu.l();
-            let u = lu.u();
-            // Return just L and U for now - permutation is complex to extract
+            let (permutation, l, u) = m.lu().unpack();
+            let mut p = DMatrix::identity(rows, rows);
+            permutation.permute_rows(&mut p);
             MatrixDecomposition {
                 success: true,
                 decomposition_type: "LU".to_string(),
-                matrices: vec![MatrixResult::from_matrix(&l), MatrixResult::from_matrix(&u)],
-                labels: vec!["L".to_string(), "U".to_string()],
+                matrices: vec![
+                    MatrixResult::from_matrix(&p),
+                    MatrixResult::from_matrix(&l),
+                    MatrixResult::from_matrix(&u),
+                ],
+                labels: vec!["P".to_string(), "L".to_string(), "U".to_string()],
                 error: None,
             }
         }
@@ -305,6 +318,11 @@ pub fn decompose(
             if rows != cols {
                 return MatrixDecomposition::error("Cholesky decomposition requires square matrix");
             }
+            if !is_symmetric(&m) {
+                return MatrixDecomposition::error(
+                    "Cholesky decomposition requires a symmetric matrix",
+                );
+            }
             match m.cholesky() {
                 Some(chol) => MatrixDecomposition {
                     success: true,
@@ -322,9 +340,12 @@ pub fn decompose(
                     "Eigenvalue decomposition requires square matrix",
                 );
             }
-            // Make symmetric for guaranteed real eigenvalues
-            let sym = (&m + m.transpose()) / 2.0;
-            let eigen = SymmetricEigen::new(sym);
+            if !is_symmetric(&m) {
+                return MatrixDecomposition::error(
+                    "Real eigen decomposition requires a symmetric matrix",
+                );
+            }
+            let eigen = SymmetricEigen::new(m);
 
             MatrixDecomposition {
                 success: true,
@@ -339,6 +360,12 @@ pub fn decompose(
         }
         _ => MatrixDecomposition::error(&format!("Unknown decomposition: {}", decomposition_type)),
     }
+}
+
+fn is_symmetric(matrix: &DMatrix<f64>) -> bool {
+    matrix.nrows() == matrix.ncols()
+        && (0..matrix.nrows())
+            .all(|row| (0..row).all(|col| (matrix[(row, col)] - matrix[(col, row)]).abs() <= 1e-10))
 }
 
 /// Compute matrix properties

@@ -23,7 +23,7 @@ ExpressionResult evaluateExpression({required String expression}) =>
 
 /// Convert between number systems (binary, octal, decimal, hex)
 /// from_base and to_base: 2 = binary, 8 = octal, 10 = decimal, 16 = hex
-String convertNumberSystem({
+NumberConversionResult convertNumberSystem({
   required String value,
   required int fromBase,
   required int toBase,
@@ -96,7 +96,7 @@ Future<MatrixDecomposition> matrixDecomposition({
   decompositionType: decompositionType,
 );
 
-/// Compute matrix properties (determinant, rank, trace, eigenvalues)
+/// Compute matrix properties (rank, determinant, trace and Frobenius norm)
 Future<MatrixResult> matrixProperties({
   required List<double> data,
   required BigInt rows,
@@ -192,7 +192,7 @@ Future<CalculusResult> computeLimit({
 );
 
 /// Get Taylor series coefficients
-Future<Float64List> taylorCoefficients({
+Future<TaylorSeriesResult> taylorCoefficients({
   required String expression,
   required String variable,
   required double around,
@@ -231,7 +231,7 @@ Future<CalculusResult> mixedPartialDerivative({
 );
 
 /// Compute gradient vector
-Future<Float64List> gradient({
+Future<GradientResult> gradient({
   required String expression,
   required List<String> variables,
   required List<(String, double)> point,
@@ -365,7 +365,7 @@ Future<HypothesisTestResult> twoSampleTTest({
   alpha: alpha,
 );
 
-/// Chi-squared test
+/// Chi-squared goodness-of-fit test.
 Future<HypothesisTestResult> chiSquaredTest({
   required List<double> observed,
   required List<double> expected,
@@ -373,6 +373,15 @@ Future<HypothesisTestResult> chiSquaredTest({
 }) => MathRustLib.instance.api.crateApiChiSquaredTest(
   observed: observed,
   expected: expected,
+  alpha: alpha,
+);
+
+/// Chi-squared test of independence for a contingency table.
+Future<HypothesisTestResult> chiSquaredIndependenceTest({
+  required List<Float64List> observed,
+  required double alpha,
+}) => MathRustLib.instance.api.crateApiChiSquaredIndependenceTest(
+  observed: observed,
   alpha: alpha,
 );
 
@@ -454,7 +463,7 @@ BigInt gcd({required BigInt a, required BigInt b}) =>
     MathRustLib.instance.api.crateApiGcd(a: a, b: b);
 
 /// Compute LCM
-BigInt lcm({required BigInt a, required BigInt b}) =>
+DiscreteResult lcm({required BigInt a, required BigInt b}) =>
     MathRustLib.instance.api.crateApiLcm(a: a, b: b);
 
 /// Compute factorial

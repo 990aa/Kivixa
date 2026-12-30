@@ -1,7 +1,6 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart' hide TextStyle;
 import 'package:kivixa/components/canvas/_circle_stroke.dart';
 import 'package:kivixa/components/canvas/_rectangle_stroke.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
@@ -13,6 +12,7 @@ import 'package:kivixa/data/tools/laser_pointer.dart';
 import 'package:kivixa/data/tools/pencil.dart';
 import 'package:kivixa/data/tools/select.dart';
 import 'package:kivixa/data/tools/shape_pen.dart';
+import 'package:material_ui/material_ui.dart' hide TextStyle;
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';

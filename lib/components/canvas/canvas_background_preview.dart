@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_canvas_background_painter.dart';
 import 'package:kivixa/components/canvas/canvas_image.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/components/canvas/inner_canvas.dart';
 import 'package:kivixa/data/extensions/color_extensions.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CanvasBackgroundPreview extends StatelessWidget {
   const CanvasBackgroundPreview({

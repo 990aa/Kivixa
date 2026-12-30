@@ -9,7 +9,6 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:kivixa/components/audio/read_aloud.dart';
@@ -22,6 +21,8 @@ import 'package:kivixa/services/ai/model_manager.dart';
 import 'package:kivixa/services/audio/audio_neural_engine.dart';
 import 'package:kivixa/services/audio/audio_recording_service.dart';
 import 'package:kivixa/services/audio/live_transcription_buffer.dart';
+import 'package:material_ui/material_ui.dart' as flutter;
+import 'package:material_ui/material_ui.dart';
 
 abstract class ChatInferenceGateway {
   bool get isModelLoaded;
@@ -1383,7 +1384,7 @@ class ChatMarkdownView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = flutter.Theme.of(context);
     final baseTextStyle = compact
         ? theme.textTheme.bodySmall
         : theme.textTheme.bodyMedium;

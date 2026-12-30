@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Welcome extends StatelessWidget {
   const Welcome({super.key});

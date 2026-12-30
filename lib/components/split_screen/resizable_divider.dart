@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/split_screen/split_screen_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A draggable divider for resizing split panes
 class ResizableDivider extends StatefulWidget {

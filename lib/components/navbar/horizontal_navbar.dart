@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The minimum screen width where the navigation bar doesn't need scrolling.
 /// Below this width on Android, the navigation items become scrollable.

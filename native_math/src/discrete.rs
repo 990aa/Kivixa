@@ -85,8 +85,8 @@ pub fn is_prime(n: u64) -> bool {
         return false;
     }
 
-    // Miller-Rabin witnesses for deterministic test up to 2^64
-    let witnesses: [u64; 7] = [2, 3, 5, 7, 11, 13, 17];
+    // This witness set is deterministic for every 64-bit unsigned integer.
+    let witnesses: [u64; 7] = [2, 325, 9_375, 28_178, 450_775, 9_780_504, 1_795_265_022];
 
     // Write n-1 as 2^r * d
     let mut d = n - 1;
@@ -176,11 +176,15 @@ pub fn gcd(a: u64, b: u64) -> u64 {
 }
 
 /// Least Common Multiple
-pub fn lcm(a: u64, b: u64) -> u64 {
+/// Least common multiple, returning an error when the result does not fit u64.
+pub fn lcm(a: u64, b: u64) -> DiscreteResult {
     if a == 0 || b == 0 {
-        0
+        DiscreteResult::value(0)
     } else {
-        a / gcd(a, b) * b
+        match (a / gcd(a, b)).checked_mul(b) {
+            Some(result) => DiscreteResult::value(result),
+            None => DiscreteResult::error("Least common multiple exceeds the u64 range"),
+        }
     }
 }
 
@@ -197,13 +201,26 @@ pub fn extended_gcd(a: i64, b: i64) -> (i64, i64, i64) {
 
 /// Modular inverse using extended Euclidean algorithm
 pub fn mod_inverse(a: u64, m: u64) -> DiscreteResult {
-    let (g, x, _) = extended_gcd(a as i64, m as i64);
+    if m == 0 {
+        return DiscreteResult::error("Modulus cannot be zero");
+    }
+
+    let (g, x, _) = extended_gcd_i128(a as i128, m as i128);
 
     if g != 1 {
         DiscreteResult::error("Modular inverse does not exist")
     } else {
-        let result = ((x % m as i64) + m as i64) as u64 % m;
+        let result = x.rem_euclid(m as i128) as u64;
         DiscreteResult::value(result)
+    }
+}
+
+fn extended_gcd_i128(a: i128, b: i128) -> (i128, i128, i128) {
+    if b == 0 {
+        (a, 1, 0)
+    } else {
+        let (g, x, y) = extended_gcd_i128(b, a % b);
+        (g, y, x - (a / b) * y)
     }
 }
 
@@ -274,7 +291,7 @@ pub fn prime_factors(mut n: u64) -> DiscreteResult {
 
     // Factor out odd primes
     let mut i = 3u64;
-    while i * i <= n {
+    while i <= n / i {
         while n.is_multiple_of(i) {
             factors.push(i);
             n /= i;
@@ -305,7 +322,7 @@ pub fn sieve_of_eratosthenes(n: u64) -> DiscreteResult {
     is_prime[1] = false;
 
     let mut i = 2;
-    while i * i <= n {
+    while i <= n / i {
         if is_prime[i] {
             let mut j = i * i;
             while j <= n {
@@ -328,24 +345,25 @@ pub fn sieve_of_eratosthenes(n: u64) -> DiscreteResult {
 
 /// Nth Fibonacci number using matrix exponentiation
 pub fn fibonacci(n: u64) -> DiscreteResult {
-    if n == 0 {
-        return DiscreteResult::value(0);
-    }
-    if n == 1 || n == 2 {
-        return DiscreteResult::value(1);
+    if n > 100_000 {
+        return DiscreteResult::error("Fibonacci index too large (max 100000)");
     }
 
-    // Use BigUint for large Fibonacci numbers
-    let mut a = BigUint::zero();
-    let mut b = BigUint::one();
-
-    for _ in 0..n {
-        let temp = a.clone() + &b;
-        a = b;
-        b = temp;
+    fn fast_doubling(n: u64) -> (BigUint, BigUint) {
+        if n == 0 {
+            return (BigUint::zero(), BigUint::one());
+        }
+        let (a, b) = fast_doubling(n / 2);
+        let c = &a * ((&b << 1usize) - &a);
+        let d = &a * &a + &b * &b;
+        if n.is_multiple_of(2) {
+            (c, d)
+        } else {
+            (d.clone(), c + d)
+        }
     }
 
-    DiscreteResult::big(a)
+    DiscreteResult::big(fast_doubling(n).0)
 }
 
 /// Euler's totient function φ(n)
@@ -376,7 +394,7 @@ pub fn num_divisors(n: u64) -> DiscreteResult {
 
     let mut count = 0u64;
     let mut i = 1u64;
-    while i * i <= n {
+    while i <= n / i {
         if n.is_multiple_of(i) {
             count += 1;
             if i != n / i {
@@ -397,11 +415,17 @@ pub fn sum_divisors(n: u64) -> DiscreteResult {
 
     let mut sum = 0u64;
     let mut i = 1u64;
-    while i * i <= n {
+    while i <= n / i {
         if n.is_multiple_of(i) {
-            sum += i;
+            let Some(next_sum) = sum.checked_add(i) else {
+                return DiscreteResult::error("Sum of divisors exceeds the u64 range");
+            };
+            sum = next_sum;
             if i != n / i {
-                sum += n / i;
+                let Some(next_sum) = sum.checked_add(n / i) else {
+                    return DiscreteResult::error("Sum of divisors exceeds the u64 range");
+                };
+                sum = next_sum;
             }
         }
         i += 1;
@@ -418,7 +442,7 @@ pub fn list_divisors(n: u64) -> DiscreteResult {
 
     let mut divisors = Vec::new();
     let mut i = 1u64;
-    while i * i <= n {
+    while i <= n / i {
         if n.is_multiple_of(i) {
             divisors.push(i);
             if i != n / i {
@@ -448,6 +472,9 @@ pub fn stirling2(n: u64, k: u64) -> DiscreteResult {
     }
     if k == n {
         return DiscreteResult::value(1);
+    }
+    if n > 500 || k > 500 {
+        return DiscreteResult::error("Stirling numbers are limited to n <= 500");
     }
 
     // Use recurrence S(n,k) = k*S(n-1,k) + S(n-1,k-1)
@@ -492,5 +519,8 @@ pub fn is_perfect(n: u64) -> DiscreteResult {
     }
 
     let sum = sum_divisors(n);
+    if !sum.success {
+        return sum;
+    }
     DiscreteResult::bool_val(sum.value - n == n)
 }

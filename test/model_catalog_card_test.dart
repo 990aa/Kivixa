@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/ai/model_catalog_card.dart';
 import 'package:kivixa/services/ai/model_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   AIModel buildModel({bool isDefault = false}) {

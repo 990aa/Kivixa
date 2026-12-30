@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:kivixa/components/theming/adaptive_icon.dart';
 import 'package:kivixa/components/theming/font_fallbacks.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 final logsHistory = _LogsHistory();
 

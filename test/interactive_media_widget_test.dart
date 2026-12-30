@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/media/interactive_media_widget.dart';
 import 'package:kivixa/data/models/media_element.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('InteractiveMediaWidget', () {

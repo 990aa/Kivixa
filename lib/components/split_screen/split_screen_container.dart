@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/split_screen/pane_wrapper.dart';
 import 'package:kivixa/components/split_screen/resizable_divider.dart';
 import 'package:kivixa/components/split_screen/split_screen_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The main split screen container widget
 class SplitScreenContainer extends StatefulWidget {

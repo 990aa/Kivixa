@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/ai/model_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that displays the AI model download progress and controls
 class ModelDownloadWidget extends StatefulWidget {

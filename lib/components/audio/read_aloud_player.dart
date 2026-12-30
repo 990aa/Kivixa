@@ -5,10 +5,9 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:kivixa/services/audio/audio_neural_engine.dart';
 import 'package:kivixa/services/audio/audio_playback_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sentence information for highlighting
 class SentenceInfo {

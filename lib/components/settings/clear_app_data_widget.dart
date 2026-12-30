@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/app_data_clear_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget for clearing app data in settings
 class ClearAppDataWidget extends StatefulWidget {

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/pages/editor/editor.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('getPageIndexFromScrollPosition', () {

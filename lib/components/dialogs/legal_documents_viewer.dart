@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/terms_and_conditions_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A dialog for viewing Terms and Conditions and Privacy Policy
 /// This is a read-only version for users who have already accepted the terms.

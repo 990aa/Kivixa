@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueNom,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1164624636;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 229774322;
 
 // Section: executor
 
@@ -66,6 +66,35 @@ fn wire__crate__api__anova_impl(
                     (move || async move {
                         let output_ok =
                             Ok::<_, ()>(crate::api::anova(api_groups, api_alpha).await)?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__chi_squared_independence_test_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    observed: impl CstDecode<Vec<Vec<f64>>>,
+    alpha: impl CstDecode<f64>,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::DcoCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "chi_squared_independence_test",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let api_observed = observed.cst_decode();
+            let api_alpha = alpha.cst_decode();
+            move |context| async move {
+                transform_result_dco::<_, _, ()>(
+                    (move || async move {
+                        let output_ok = Ok::<_, ()>(
+                            crate::api::chi_squared_independence_test(api_observed, api_alpha)
+                                .await,
+                        )?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -2119,6 +2148,20 @@ impl SseDecode for f64 {
     }
 }
 
+impl SseDecode for crate::calculus::GradientResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_success = <bool>::sse_decode(deserializer);
+        let mut var_values = <Vec<f64>>::sse_decode(deserializer);
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        return crate::calculus::GradientResult {
+            success: var_success,
+            values: var_values,
+            error: var_error,
+        };
+    }
+}
+
 impl SseDecode for crate::graphing::GraphPoint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2335,6 +2378,20 @@ impl SseDecode for crate::matrix::MatrixResult {
     }
 }
 
+impl SseDecode for crate::basic::NumberConversionResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_success = <bool>::sse_decode(deserializer);
+        let mut var_value = <String>::sse_decode(deserializer);
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        return crate::basic::NumberConversionResult {
+            success: var_success,
+            value: var_value,
+            error: var_error,
+        };
+    }
+}
+
 impl SseDecode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2460,6 +2517,20 @@ impl SseDecode for crate::statistics::StatisticsResult {
         return crate::statistics::StatisticsResult {
             success: var_success,
             values: var_values,
+            error: var_error,
+        };
+    }
+}
+
+impl SseDecode for crate::calculus::TaylorSeriesResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_success = <bool>::sse_decode(deserializer);
+        let mut var_coefficients = <Vec<f64>>::sse_decode(deserializer);
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        return crate::calculus::TaylorSeriesResult {
+            success: var_success,
+            coefficients: var_coefficients,
             error: var_error,
         };
     }
@@ -2724,6 +2795,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::basic::ExpressionResult>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::calculus::GradientResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.success.into_into_dart().into_dart(),
+            self.values.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::calculus::GradientResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::calculus::GradientResult>
+    for crate::calculus::GradientResult
+{
+    fn into_into_dart(self) -> crate::calculus::GradientResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::graphing::GraphPoint {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2838,6 +2931,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::matrix::MatrixResult>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::basic::NumberConversionResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.success.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::basic::NumberConversionResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::basic::NumberConversionResult>
+    for crate::basic::NumberConversionResult
+{
+    fn into_into_dart(self) -> crate::basic::NumberConversionResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::statistics::RegressionResult {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2900,6 +3015,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::statistics::StatisticsResult>
     for crate::statistics::StatisticsResult
 {
     fn into_into_dart(self) -> crate::statistics::StatisticsResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::calculus::TaylorSeriesResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.success.into_into_dart().into_dart(),
+            self.coefficients.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::calculus::TaylorSeriesResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::calculus::TaylorSeriesResult>
+    for crate::calculus::TaylorSeriesResult
+{
+    fn into_into_dart(self) -> crate::calculus::TaylorSeriesResult {
         self
     }
 }
@@ -3025,6 +3162,15 @@ impl SseEncode for f64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_f64::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for crate::calculus::GradientResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.success, serializer);
+        <Vec<f64>>::sse_encode(self.values, serializer);
+        <Option<String>>::sse_encode(self.error, serializer);
     }
 }
 
@@ -3186,6 +3332,15 @@ impl SseEncode for crate::matrix::MatrixResult {
     }
 }
 
+impl SseEncode for crate::basic::NumberConversionResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.success, serializer);
+        <String>::sse_encode(self.value, serializer);
+        <Option<String>>::sse_encode(self.error, serializer);
+    }
+}
+
 impl SseEncode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3286,6 +3441,15 @@ impl SseEncode for crate::statistics::StatisticsResult {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.success, serializer);
         <Vec<(String, f64)>>::sse_encode(self.values, serializer);
+        <Option<String>>::sse_encode(self.error, serializer);
+    }
+}
+
+impl SseEncode for crate::calculus::TaylorSeriesResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.success, serializer);
+        <Vec<f64>>::sse_encode(self.coefficients, serializer);
         <Option<String>>::sse_encode(self.error, serializer);
     }
 }
@@ -3482,6 +3646,16 @@ mod io {
             }
         }
     }
+    impl CstDecode<crate::calculus::GradientResult> for wire_cst_gradient_result {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::calculus::GradientResult {
+            crate::calculus::GradientResult {
+                success: self.success.cst_decode(),
+                values: self.values.cst_decode(),
+                error: self.error.cst_decode(),
+            }
+        }
+    }
     impl CstDecode<crate::graphing::GraphPoint> for wire_cst_graph_point {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> crate::graphing::GraphPoint {
@@ -3651,6 +3825,16 @@ mod io {
             }
         }
     }
+    impl CstDecode<crate::basic::NumberConversionResult> for wire_cst_number_conversion_result {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::basic::NumberConversionResult {
+            crate::basic::NumberConversionResult {
+                success: self.success.cst_decode(),
+                value: self.value.cst_decode(),
+                error: self.error.cst_decode(),
+            }
+        }
+    }
     impl CstDecode<(f64, f64)> for wire_cst_record_f_64_f_64 {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> (f64, f64) {
@@ -3700,6 +3884,16 @@ mod io {
             crate::statistics::StatisticsResult {
                 success: self.success.cst_decode(),
                 values: self.values.cst_decode(),
+                error: self.error.cst_decode(),
+            }
+        }
+    }
+    impl CstDecode<crate::calculus::TaylorSeriesResult> for wire_cst_taylor_series_result {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::calculus::TaylorSeriesResult {
+            crate::calculus::TaylorSeriesResult {
+                success: self.success.cst_decode(),
+                coefficients: self.coefficients.cst_decode(),
                 error: self.error.cst_decode(),
             }
         }
@@ -3835,6 +4029,20 @@ mod io {
             Self::new_with_null_ptr()
         }
     }
+    impl NewWithNullPtr for wire_cst_gradient_result {
+        fn new_with_null_ptr() -> Self {
+            Self {
+                success: Default::default(),
+                values: core::ptr::null_mut(),
+                error: core::ptr::null_mut(),
+            }
+        }
+    }
+    impl Default for wire_cst_gradient_result {
+        fn default() -> Self {
+            Self::new_with_null_ptr()
+        }
+    }
     impl NewWithNullPtr for wire_cst_graph_point {
         fn new_with_null_ptr() -> Self {
             Self {
@@ -3914,6 +4122,20 @@ mod io {
         }
     }
     impl Default for wire_cst_matrix_result {
+        fn default() -> Self {
+            Self::new_with_null_ptr()
+        }
+    }
+    impl NewWithNullPtr for wire_cst_number_conversion_result {
+        fn new_with_null_ptr() -> Self {
+            Self {
+                success: Default::default(),
+                value: core::ptr::null_mut(),
+                error: core::ptr::null_mut(),
+            }
+        }
+    }
+    impl Default for wire_cst_number_conversion_result {
         fn default() -> Self {
             Self::new_with_null_ptr()
         }
@@ -4002,6 +4224,20 @@ mod io {
             Self::new_with_null_ptr()
         }
     }
+    impl NewWithNullPtr for wire_cst_taylor_series_result {
+        fn new_with_null_ptr() -> Self {
+            Self {
+                success: Default::default(),
+                coefficients: core::ptr::null_mut(),
+                error: core::ptr::null_mut(),
+            }
+        }
+    }
+    impl Default for wire_cst_taylor_series_result {
+        fn default() -> Self {
+            Self::new_with_null_ptr()
+        }
+    }
     impl NewWithNullPtr for wire_cst_unit_result {
         fn new_with_null_ptr() -> Self {
             Self {
@@ -4027,6 +4263,15 @@ mod io {
         alpha: f64,
     ) {
         wire__crate__api__anova_impl(port_, groups, alpha)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_kivixa_wire__crate__api__chi_squared_independence_test(
+        port_: i64,
+        observed: *mut wire_cst_list_list_prim_f_64_strict,
+        alpha: f64,
+    ) {
+        wire__crate__api__chi_squared_independence_test_impl(port_, observed, alpha)
     }
 
     #[unsafe(no_mangle)]
@@ -4918,6 +5163,13 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
+    pub struct wire_cst_gradient_result {
+        success: bool,
+        values: *mut wire_cst_list_prim_f_64_strict,
+        error: *mut wire_cst_list_prim_u_8_strict,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
     pub struct wire_cst_graph_point {
         x: f64,
         y: f64,
@@ -5032,6 +5284,13 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
+    pub struct wire_cst_number_conversion_result {
+        success: bool,
+        value: *mut wire_cst_list_prim_u_8_strict,
+        error: *mut wire_cst_list_prim_u_8_strict,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
     pub struct wire_cst_record_f_64_f_64 {
         field0: f64,
         field1: f64,
@@ -5070,6 +5329,13 @@ mod io {
     pub struct wire_cst_statistics_result {
         success: bool,
         values: *mut wire_cst_list_record_string_f_64,
+        error: *mut wire_cst_list_prim_u_8_strict,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    pub struct wire_cst_taylor_series_result {
+        success: bool,
+        coefficients: *mut wire_cst_list_prim_f_64_strict,
         error: *mut wire_cst_list_prim_u_8_strict,
     }
     #[repr(C)]
@@ -5279,6 +5545,27 @@ mod web {
                 value: self_.get(1).cst_decode(),
                 error: self_.get(2).cst_decode(),
                 formatted: self_.get(3).cst_decode(),
+            }
+        }
+    }
+    impl CstDecode<crate::calculus::GradientResult>
+        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
+    {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::calculus::GradientResult {
+            let self_ = self
+                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
+                .unwrap();
+            assert_eq!(
+                self_.length(),
+                3,
+                "Expected 3 elements, got {}",
+                self_.length()
+            );
+            crate::calculus::GradientResult {
+                success: self_.get(0).cst_decode(),
+                values: self_.get(1).cst_decode(),
+                error: self_.get(2).cst_decode(),
             }
         }
     }
@@ -5494,6 +5781,27 @@ mod web {
             }
         }
     }
+    impl CstDecode<crate::basic::NumberConversionResult>
+        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
+    {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::basic::NumberConversionResult {
+            let self_ = self
+                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
+                .unwrap();
+            assert_eq!(
+                self_.length(),
+                3,
+                "Expected 3 elements, got {}",
+                self_.length()
+            );
+            crate::basic::NumberConversionResult {
+                success: self_.get(0).cst_decode(),
+                value: self_.get(1).cst_decode(),
+                error: self_.get(2).cst_decode(),
+            }
+        }
+    }
     impl CstDecode<Option<String>> for Option<String> {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Option<String> {
@@ -5619,6 +5927,27 @@ mod web {
             }
         }
     }
+    impl CstDecode<crate::calculus::TaylorSeriesResult>
+        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
+    {
+        // Codec=Cst (C-struct based), see doc to use other codecs
+        fn cst_decode(self) -> crate::calculus::TaylorSeriesResult {
+            let self_ = self
+                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
+                .unwrap();
+            assert_eq!(
+                self_.length(),
+                3,
+                "Expected 3 elements, got {}",
+                self_.length()
+            );
+            crate::calculus::TaylorSeriesResult {
+                success: self_.get(0).cst_decode(),
+                coefficients: self_.get(1).cst_decode(),
+                error: self_.get(2).cst_decode(),
+            }
+        }
+    }
     impl CstDecode<crate::units::UnitResult>
         for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
     {
@@ -5719,6 +6048,15 @@ mod web {
         alpha: f64,
     ) {
         wire__crate__api__anova_impl(port_, groups, alpha)
+    }
+
+    #[wasm_bindgen]
+    pub fn wire__crate__api__chi_squared_independence_test(
+        port_: flutter_rust_bridge::for_generated::MessagePort,
+        observed: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
+        alpha: f64,
+    ) {
+        wire__crate__api__chi_squared_independence_test_impl(port_, observed, alpha)
     }
 
     #[wasm_bindgen]

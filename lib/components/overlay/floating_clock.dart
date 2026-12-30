@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/overlay/floating_window.dart';
 import 'package:kivixa/data/models/notification_settings.dart';
 import 'package:kivixa/data/notification_settings_storage.dart';
 import 'package:kivixa/services/overlay/overlay_controller.dart';
 import 'package:kivixa/services/productivity/productivity_timer_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 /// Floating clock widget that shows in the overlay

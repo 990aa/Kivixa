@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/math/math_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Discrete Math tab - Number theory and sequences
 class MathDiscreteTab extends StatefulWidget {

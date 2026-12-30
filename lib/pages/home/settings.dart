@@ -1,9 +1,8 @@
 import 'dart:io';
 
 import 'package:collapsible/collapsible.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/audio/audio_settings_page.dart';
@@ -35,6 +34,7 @@ import 'package:kivixa/services/life_git/life_git_service.dart';
 import 'package:kivixa/services/productivity/chained_routine_service.dart';
 import 'package:kivixa/services/productivity/productivity_timer_service.dart';
 import 'package:kivixa/services/quick_notes/quick_notes_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow/stow.dart';
 import 'package:url_launcher/url_launcher.dart';
 

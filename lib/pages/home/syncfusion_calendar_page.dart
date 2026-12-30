@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:kivixa/data/calendar_storage.dart';
 import 'package:kivixa/data/models/calendar_event.dart' as model;
@@ -8,6 +7,7 @@ import 'package:kivixa/data/models/project.dart';
 import 'package:kivixa/data/project_storage.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/services/notification_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:url_launcher/url_launcher.dart';
 

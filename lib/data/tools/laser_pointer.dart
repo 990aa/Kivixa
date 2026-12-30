@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/data/extensions/list_extensions.dart';
 import 'package:kivixa/data/tools/_tool.dart';
 import 'package:kivixa/data/tools/pen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 
 class LaserPointer extends Tool {

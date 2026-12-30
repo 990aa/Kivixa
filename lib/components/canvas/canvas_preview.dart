@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/inner_canvas.dart';
 import 'package:kivixa/data/editor/editor_core_info.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/data/extensions/list_extensions.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef _CacheItem = (EditorCoreInfo coreInfo, double pageHeight);
 

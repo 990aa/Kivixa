@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/theming/adaptive_switch_list_tile.dart';
 import 'package:kivixa/pages/home/settings.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow/stow.dart';
 
 class SettingsSwitch extends StatefulWidget {

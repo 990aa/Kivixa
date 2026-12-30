@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/data/tools/_tool.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Select extends Tool {
   Select._();

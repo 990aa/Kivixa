@@ -3,7 +3,6 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' show FragmentShader;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:kivixa/components/canvas/_asset_cache.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
@@ -13,6 +12,7 @@ import 'package:kivixa/components/canvas/pencil_shader.dart';
 import 'package:kivixa/data/editor/text_box.dart';
 import 'package:kivixa/data/tools/highlighter.dart';
 import 'package:kivixa/data/tools/laser_pointer.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef CanvasKey = GlobalKey<State<InnerCanvas>>;
 

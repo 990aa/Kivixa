@@ -35,6 +35,31 @@ class CalculusResult {
           error == other.error;
 }
 
+/// Result of evaluating a gradient in the requested variable order.
+class GradientResult {
+  final bool success;
+  final Float64List values;
+  final String? error;
+
+  const GradientResult({
+    required this.success,
+    required this.values,
+    this.error,
+  });
+
+  @override
+  int get hashCode => success.hashCode ^ values.hashCode ^ error.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GradientResult &&
+          runtimeType == other.runtimeType &&
+          success == other.success &&
+          values == other.values &&
+          error == other.error;
+}
+
 /// Result of equation solving
 class SolveResult {
   final bool success;
@@ -61,5 +86,30 @@ class SolveResult {
           success == other.success &&
           roots == other.roots &&
           iterations == other.iterations &&
+          error == other.error;
+}
+
+/// Result of computing a Taylor series with finite, usable coefficients.
+class TaylorSeriesResult {
+  final bool success;
+  final Float64List coefficients;
+  final String? error;
+
+  const TaylorSeriesResult({
+    required this.success,
+    required this.coefficients,
+    this.error,
+  });
+
+  @override
+  int get hashCode => success.hashCode ^ coefficients.hashCode ^ error.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TaylorSeriesResult &&
+          runtimeType == other.runtimeType &&
+          success == other.success &&
+          coefficients == other.coefficients &&
           error == other.error;
 }

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kivixa/components/home/preview_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MasonryFiles extends StatefulWidget {
   const MasonryFiles({

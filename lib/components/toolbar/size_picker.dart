@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/tools/pen.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SizePicker extends StatefulWidget {
   const SizePicker({super.key, required this.axis, required this.pen});

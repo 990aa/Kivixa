@@ -7,7 +7,6 @@ import 'dart:ui' as ui;
 
 import 'package:fast_image_resizer/fast_image_resizer.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kivixa/components/canvas/_asset_cache.dart';
 import 'package:kivixa/components/canvas/canvas_image.dart';
@@ -16,6 +15,7 @@ import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/pages/editor/editor.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta/meta.dart';
 import 'package:pdfrx/pdfrx.dart';
 

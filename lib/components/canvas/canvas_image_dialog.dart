@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/components/theming/adaptive_icon.dart';
@@ -9,6 +8,7 @@ import 'package:kivixa/components/theming/adaptive_switch.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CanvasImageDialog extends StatefulWidget {
   const CanvasImageDialog({

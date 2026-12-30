@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/components/theming/adaptive_icon.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/pages/home/home.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_to_regexp/path_to_regexp.dart';
 
 // workaround to assign strings as enum values

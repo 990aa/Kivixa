@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:fixnum/fixnum.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_circle_stroke.dart';
 import 'package:kivixa/components/canvas/_rectangle_stroke.dart';
 import 'package:kivixa/data/editor/page.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/extensions/list_extensions.dart';
 import 'package:kivixa/data/extensions/point_extensions.dart';
 import 'package:kivixa/data/tools/pen.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 

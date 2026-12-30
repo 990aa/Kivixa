@@ -1,9 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/components/theming/adaptive_alert_dialog.dart';
 import 'package:kivixa/components/theming/adaptive_icon.dart';
 import 'package:kivixa/components/theming/adaptive_text_field.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NewFolderDialog extends StatefulWidget {
   const NewFolderDialog({

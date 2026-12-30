@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/audio/voice_note_block.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('TranscriptSegment', () {

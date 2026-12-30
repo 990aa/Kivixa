@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/media/embedded_media_renderer.dart';
 import 'package:kivixa/data/models/media_element.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builder widget for embedding media in markdown content.
 ///

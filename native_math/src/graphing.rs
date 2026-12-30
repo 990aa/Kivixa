@@ -1,5 +1,6 @@
 //! Graphing utilities: evaluate functions in parallel for plotting
 
+use crate::basic::preprocess_expression;
 use fasteval::{Compiler, Evaler, Slab};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -41,7 +42,7 @@ impl GraphResult {
 
 /// Evaluate a function at multiple x values in parallel
 pub fn evaluate_graph_points(expression: &str, variable: &str, x_values: &[f64]) -> GraphResult {
-    if x_values.is_empty() {
+    if x_values.is_empty() || variable.is_empty() || x_values.iter().any(|x| !x.is_finite()) {
         return GraphResult::error("No x values provided");
     }
 
@@ -49,7 +50,8 @@ pub fn evaluate_graph_points(expression: &str, variable: &str, x_values: &[f64])
     let parser = fasteval::Parser::new();
     let mut slab = Slab::new();
 
-    let compiled = match parser.parse(expression, &mut slab.ps) {
+    let normalized_expression = preprocess_expression(expression);
+    let compiled = match parser.parse(&normalized_expression, &mut slab.ps) {
         Ok(expr) => expr.from(&slab.ps).compile(&slab.ps, &mut slab.cs),
         Err(e) => return GraphResult::error(&format!("Parse error: {:?}", e)),
     };
@@ -109,7 +111,10 @@ pub fn evaluate_graph_points(expression: &str, variable: &str, x_values: &[f64])
 
 /// Generate evenly spaced x values
 pub fn generate_x_range(start: f64, end: f64, num_points: usize) -> Vec<f64> {
-    if num_points < 2 {
+    if !start.is_finite() || !end.is_finite() || num_points == 0 {
+        return vec![];
+    }
+    if num_points == 1 {
         return vec![start];
     }
 
@@ -137,10 +142,19 @@ pub fn find_zeros(
     x_end: f64,
     num_samples: usize,
 ) -> Vec<f64> {
+    if !x_start.is_finite()
+        || !x_end.is_finite()
+        || x_start >= x_end
+        || !(2..=1_000_000).contains(&num_samples)
+    {
+        return vec![];
+    }
+
     let parser = fasteval::Parser::new();
     let mut slab = Slab::new();
 
-    let compiled = match parser.parse(expression, &mut slab.ps) {
+    let normalized_expression = preprocess_expression(expression);
+    let compiled = match parser.parse(&normalized_expression, &mut slab.ps) {
         Ok(expr) => expr.from(&slab.ps).compile(&slab.ps, &mut slab.cs),
         Err(_) => return vec![],
     };
@@ -154,21 +168,66 @@ pub fn find_zeros(
     let x_vals = generate_x_range(x_start, x_end, num_samples);
     let mut zeros = Vec::new();
 
+    let add_root = |roots: &mut Vec<f64>, root: f64| {
+        if root.is_finite()
+            && roots.iter().all(|existing| {
+                (existing - root).abs() > 1e-8 * existing.abs().max(root.abs()).max(1.0)
+            })
+        {
+            roots.push(root);
+        }
+    };
+
+    let sampled_values: Vec<Option<f64>> = x_vals.iter().map(|&x| eval(x)).collect();
+    for (index, (&x, y)) in x_vals.iter().zip(&sampled_values).enumerate() {
+        if y.is_some_and(|value| value.is_finite() && value.abs() <= 1e-10) {
+            add_root(&mut zeros, x);
+        }
+
+        if index > 0 && index + 1 < x_vals.len() {
+            let previous_abs = sampled_values[index - 1]
+                .filter(|value| value.is_finite())
+                .map(f64::abs);
+            let current_abs = y.filter(|value| value.is_finite()).map(f64::abs);
+            let next_abs = sampled_values[index + 1]
+                .filter(|value| value.is_finite())
+                .map(f64::abs);
+            if let (Some(previous), Some(current), Some(next)) =
+                (previous_abs, current_abs, next_abs)
+            {
+                if current <= previous && current <= next && current > 1e-10 {
+                    let minimum = golden_section_min(
+                        |point| {
+                            eval(point)
+                                .filter(|value| value.is_finite())
+                                .map_or(f64::INFINITY, f64::abs)
+                        },
+                        x_vals[index - 1],
+                        x_vals[index + 1],
+                    );
+                    if eval(minimum).is_some_and(|value| value.is_finite() && value.abs() <= 1e-8) {
+                        add_root(&mut zeros, minimum);
+                    }
+                }
+            }
+        }
+    }
+
     for i in 0..x_vals.len() - 1 {
         let x1 = x_vals[i];
         let x2 = x_vals[i + 1];
 
-        let y1 = match eval(x1) {
+        let y1 = match sampled_values[i].filter(|value| value.is_finite()) {
             Some(y) => y,
             None => continue,
         };
-        let y2 = match eval(x2) {
+        let y2 = match sampled_values[i + 1].filter(|value| value.is_finite()) {
             Some(y) => y,
             None => continue,
         };
 
         // Sign change indicates a root
-        if y1 * y2 < 0.0 {
+        if y1.is_sign_negative() != y2.is_sign_negative() {
             // Bisection to refine
             let mut a = x1;
             let mut b = x2;
@@ -181,8 +240,8 @@ pub fn find_zeros(
                     None => break,
                 };
 
-                if fm.abs() < 1e-10 || (b - a) < 1e-12 {
-                    zeros.push(mid);
+                if fm.abs() < 1e-10 || (b - a).abs() < 1e-12 {
+                    add_root(&mut zeros, mid);
                     break;
                 }
 
@@ -196,6 +255,7 @@ pub fn find_zeros(
         }
     }
 
+    zeros.sort_by(f64::total_cmp);
     zeros
 }
 
@@ -211,10 +271,19 @@ pub fn find_extrema(
     x_end: f64,
     num_samples: usize,
 ) -> ExtremaResult {
+    if !x_start.is_finite()
+        || !x_end.is_finite()
+        || x_start >= x_end
+        || !(3..=1_000_000).contains(&num_samples)
+    {
+        return (vec![], vec![]);
+    }
+
     let parser = fasteval::Parser::new();
     let mut slab = Slab::new();
 
-    let compiled = match parser.parse(expression, &mut slab.ps) {
+    let normalized_expression = preprocess_expression(expression);
+    let compiled = match parser.parse(&normalized_expression, &mut slab.ps) {
         Ok(expr) => expr.from(&slab.ps).compile(&slab.ps, &mut slab.cs),
         Err(_) => return (vec![], vec![]),
     };
@@ -247,25 +316,37 @@ pub fn find_extrema(
             None => continue,
         };
 
-        if y_curr < y_prev && y_curr < y_next {
+        if !y_prev.is_finite() || !y_curr.is_finite() || !y_next.is_finite() {
+            continue;
+        }
+
+        if y_curr <= y_prev && y_curr <= y_next && (y_curr < y_prev || y_curr < y_next) {
             // Local minimum - refine using golden section
             let refined = golden_section_min(|x| eval(x).unwrap_or(f64::INFINITY), x_prev, x_next);
-            minima.push((refined, eval(refined).unwrap_or(f64::NAN)));
-        } else if y_curr > y_prev && y_curr > y_next {
+            if let Some(value) = eval(refined).filter(|value| value.is_finite()) {
+                minima.push((refined, value));
+            }
+        } else if y_curr >= y_prev && y_curr >= y_next && (y_curr > y_prev || y_curr > y_next) {
             // Local maximum
             let refined =
                 golden_section_min(|x| -eval(x).unwrap_or(f64::NEG_INFINITY), x_prev, x_next);
-            maxima.push((refined, eval(refined).unwrap_or(f64::NAN)));
+            if let Some(value) = eval(refined).filter(|value| value.is_finite()) {
+                maxima.push((refined, value));
+            }
         }
     }
 
+    minima.sort_by(|left, right| left.0.total_cmp(&right.0));
+    minima.dedup_by(|left, right| (left.0 - right.0).abs() <= 1e-8);
+    maxima.sort_by(|left, right| left.0.total_cmp(&right.0));
+    maxima.dedup_by(|left, right| (left.0 - right.0).abs() <= 1e-8);
     (minima, maxima)
 }
 
 /// Golden section search for minimum
 fn golden_section_min<F: Fn(f64) -> f64>(f: F, mut a: f64, mut b: f64) -> f64 {
     let phi = (1.0 + 5.0_f64.sqrt()) / 2.0;
-    let resphi = 2.0 - phi;
+    let resphi = 1.0 / phi;
 
     let mut c = b - resphi * (b - a);
     let mut d = a + resphi * (b - a);
@@ -305,7 +386,8 @@ pub fn derivative_graph(expression: &str, variable: &str, x_values: &[f64]) -> G
     let parser = fasteval::Parser::new();
     let mut slab = Slab::new();
 
-    let compiled = match parser.parse(expression, &mut slab.ps) {
+    let normalized_expression = preprocess_expression(expression);
+    let compiled = match parser.parse(&normalized_expression, &mut slab.ps) {
         Ok(expr) => expr.from(&slab.ps).compile(&slab.ps, &mut slab.cs),
         Err(e) => return GraphResult::error(&format!("Parse error: {:?}", e)),
     };
@@ -390,7 +472,8 @@ pub fn integral_graph(
     let parser = fasteval::Parser::new();
     let mut slab = Slab::new();
 
-    let compiled = match parser.parse(expression, &mut slab.ps) {
+    let normalized_expression = preprocess_expression(expression);
+    let compiled = match parser.parse(&normalized_expression, &mut slab.ps) {
         Ok(expr) => expr.from(&slab.ps).compile(&slab.ps, &mut slab.cs),
         Err(e) => return GraphResult::error(&format!("Parse error: {:?}", e)),
     };

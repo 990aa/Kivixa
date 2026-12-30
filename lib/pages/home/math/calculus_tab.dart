@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/math/math_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Calculus tab - Derivatives, integrals, limits, series, partial derivatives, multiple integrals
 class MathCalculusTab extends StatefulWidget {
@@ -1140,17 +1140,21 @@ class _SeriesCalculatorState extends State<_SeriesCalculator> {
       final variable = _variableCtrl.text;
       final a = double.parse(_centerCtrl.text);
       final terms = int.parse(_termsCtrl.text);
-      if (terms < 1) {
-        throw const FormatException('Number of terms must be positive');
+      if (terms < 1 || terms > 13) {
+        throw const FormatException('Number of terms must be between 1 and 13');
       }
 
       // Use Rust backend for Taylor coefficients
-      final coefficients = await MathService.instance.taylorCoefficients(
+      final result = await MathService.instance.taylorCoefficients(
         expr,
         variable,
         a,
         terms,
       );
+      if (!result.success) {
+        throw Exception(result.error ?? 'Taylor series calculation failed');
+      }
+      final coefficients = result.coefficients;
       if (coefficients.length != terms) {
         throw Exception('Taylor series calculation returned incomplete data');
       }

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/theming/dynamic_material_app.dart';
 import 'package:kivixa/data/flavor_config.dart';
 import 'package:kivixa/data/prefs.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('Theme', () {

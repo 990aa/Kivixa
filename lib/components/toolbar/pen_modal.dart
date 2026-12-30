@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:kivixa/components/toolbar/size_picker.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/tools/pen.dart';
 import 'package:kivixa/data/tools/pencil.dart';
 import 'package:kivixa/data/tools/shape_pen.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PenModal extends StatefulWidget {
   const PenModal({super.key, required this.getTool, required this.setTool});

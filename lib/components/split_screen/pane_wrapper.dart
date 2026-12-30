@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/split_screen/embedded_file_browser.dart';
 import 'package:kivixa/components/split_screen/split_screen_state.dart';
 import 'package:kivixa/pages/editor/editor.dart';
 import 'package:kivixa/pages/markdown/advanced_markdown_editor.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A wrapper widget for a single pane in the split screen
 class PaneWrapper extends StatelessWidget {

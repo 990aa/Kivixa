@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:kivixa/components/settings/update_dialog.dart';
 import 'package:kivixa/data/flavor_config.dart';
@@ -12,6 +11,7 @@ import 'package:kivixa/data/kivixa_version.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/data/version.dart' as version;
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 

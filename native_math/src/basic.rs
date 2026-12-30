@@ -11,6 +11,32 @@ pub struct ExpressionResult {
     pub formatted: String,
 }
 
+/// Result of converting an integer between supported number systems.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NumberConversionResult {
+    pub success: bool,
+    pub value: String,
+    pub error: Option<String>,
+}
+
+impl NumberConversionResult {
+    fn converted(value: String) -> Self {
+        Self {
+            success: true,
+            value,
+            error: None,
+        }
+    }
+
+    fn error(error: String) -> Self {
+        Self {
+            success: false,
+            value: String::new(),
+            error: Some(error),
+        }
+    }
+}
+
 impl ExpressionResult {
     pub fn ok(value: f64) -> Self {
         let formatted = format_number(value);
@@ -119,11 +145,14 @@ pub fn evaluate_expression(expression: &str) -> ExpressionResult {
 
             // Factorial (for small numbers)
             "fact" | "factorial" => {
-                let n = args.first()?.round() as u64;
-                if n > 170 {
+                let value = *args.first()?;
+                if !value.is_finite() || value < 0.0 || value.fract() != 0.0 {
+                    return None;
+                }
+                if value > 170.0 {
                     Some(f64::INFINITY)
                 } else {
-                    Some((1..=n).fold(1u64, |a, b| a.saturating_mul(b)) as f64)
+                    Some((2..=value as u32).fold(1.0, |acc, n| acc * f64::from(n)))
                 }
             }
 
@@ -149,6 +178,7 @@ enum Token {
 fn tokenize(mut s: &str) -> Vec<Token> {
     let mut tokens = Vec::new();
     let funcs_and_consts = [
+        "atan2",
         "asin",
         "acos",
         "atan",
@@ -243,7 +273,7 @@ fn tokenize(mut s: &str) -> Vec<Token> {
     tokens
 }
 
-fn preprocess_expression(expr: &str) -> String {
+pub(crate) fn preprocess_expression(expr: &str) -> String {
     let clean_expr = expr
         .replace("×", "*")
         .replace("÷", "/")
@@ -320,29 +350,46 @@ fn preprocess_expression(expr: &str) -> String {
     result
 }
 
-/// Convert between number systems
-pub fn convert_number_system(value: &str, from: NumberSystem, to: NumberSystem) -> String {
-    // Parse input to decimal
-    let decimal: Result<i64, _> = match from {
-        NumberSystem::Binary => i64::from_str_radix(value.trim_start_matches("0b"), 2),
-        NumberSystem::Octal => i64::from_str_radix(value.trim_start_matches("0o"), 8),
-        NumberSystem::Decimal => value.parse(),
-        NumberSystem::Hexadecimal => i64::from_str_radix(value.trim_start_matches("0x"), 16),
+/// Convert between supported integer number systems.
+pub fn convert_number_system(
+    value: &str,
+    from: NumberSystem,
+    to: NumberSystem,
+) -> NumberConversionResult {
+    let value = value.trim();
+    let decimal: Result<i64, String> = match from {
+        NumberSystem::Binary => i64::from_str_radix(value.strip_prefix("0b").unwrap_or(value), 2)
+            .map_err(|error| error.to_string()),
+        NumberSystem::Octal => i64::from_str_radix(value.strip_prefix("0o").unwrap_or(value), 8)
+            .map_err(|error| error.to_string()),
+        NumberSystem::Decimal => value
+            .parse()
+            .map_err(|error: std::num::ParseIntError| error.to_string()),
+        NumberSystem::Hexadecimal => {
+            i64::from_str_radix(value.strip_prefix("0x").unwrap_or(value), 16)
+                .map_err(|error| error.to_string())
+        }
     };
 
     match decimal {
-        Ok(dec) => match to {
-            NumberSystem::Binary => format!("{:b}", dec),
-            NumberSystem::Octal => format!("{:o}", dec),
+        Ok(dec) => NumberConversionResult::converted(match to {
+            NumberSystem::Binary => format!("{dec:b}"),
+            NumberSystem::Octal => format!("{dec:o}"),
             NumberSystem::Decimal => dec.to_string(),
-            NumberSystem::Hexadecimal => format!("{:X}", dec),
-        },
-        Err(_) => "Error".to_string(),
+            NumberSystem::Hexadecimal => format!("{dec:X}"),
+        }),
+        Err(error) => NumberConversionResult::error(format!(
+            "Invalid input for the selected source base: {error}"
+        )),
     }
 }
 
 /// Get a mathematical constant by name
 pub fn get_constant(name: &str) -> f64 {
+    if name == "G" {
+        return 6.67430e-11;
+    }
+
     match name.to_lowercase().as_str() {
         "pi" | "π" => std::f64::consts::PI,
         "e" => std::f64::consts::E,
@@ -461,11 +508,38 @@ pub fn evaluate_formula(formula: &str, variables: &[String], values: &[f64]) -> 
         return ExpressionResult::error("Variable count mismatch");
     }
 
-    // Build expression with substituted values
-    let mut expr = formula.to_string();
-    for (var, val) in variables.iter().zip(values.iter()) {
-        // Simple replacement - works for single-letter variables
-        expr = expr.replace(var, &format!("({})", val));
+    if variables.iter().any(|variable| variable.is_empty()) {
+        return ExpressionResult::error("Variable names cannot be empty");
+    }
+
+    let replacements: std::collections::HashMap<&str, f64> = variables
+        .iter()
+        .map(String::as_str)
+        .zip(values.iter().copied())
+        .collect();
+    let mut expr = String::with_capacity(formula.len());
+    let mut chars = formula.char_indices().peekable();
+
+    while let Some((start, ch)) = chars.next() {
+        if ch.is_alphabetic() || ch == '_' {
+            let mut end = start + ch.len_utf8();
+            while let Some(&(index, next)) = chars.peek() {
+                if next.is_alphanumeric() || next == '_' {
+                    chars.next();
+                    end = index + next.len_utf8();
+                } else {
+                    break;
+                }
+            }
+            let identifier = &formula[start..end];
+            if let Some(value) = replacements.get(identifier) {
+                expr.push_str(&format!("({value})"));
+            } else {
+                expr.push_str(identifier);
+            }
+        } else {
+            expr.push(ch);
+        }
     }
 
     evaluate_expression(&expr)

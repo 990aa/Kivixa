@@ -1,14 +1,13 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kivixa/components/home/delete_folder_button.dart';
 import 'package:kivixa/components/home/folder_picker_dialog.dart';
 import 'package:kivixa/components/home/new_folder_dialog.dart';
 import 'package:kivixa/components/home/rename_folder_button.dart';
-
 import 'package:kivixa/data/extensions/list_extensions.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/services/folder_color_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GridFolders extends StatelessWidget {
   const GridFolders({

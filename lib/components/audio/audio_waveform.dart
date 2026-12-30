@@ -5,9 +5,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/audio/audio_neural_engine.dart';
 import 'package:kivixa/services/sleep_wake_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Waveform display style
 enum WaveformStyle {

@@ -5,7 +5,6 @@ import 'package:archive/archive_io.dart';
 import 'package:bson/bson.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kivixa/components/canvas/_asset_cache.dart';
 import 'package:kivixa/components/canvas/_canvas_background_painter.dart';
@@ -18,6 +17,7 @@ import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/data/tools/stroke_properties.dart';
 import 'package:kivixa/pages/editor/editor.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:worker_manager/worker_manager.dart';
 
 class EditorCoreInfo {

@@ -3,7 +3,6 @@
 // Extends the base AIChatController to add MCP tool execution capabilities
 // with automatic model switching based on task classification.
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/ai/chat_interface.dart';
 import 'package:kivixa/services/ai/chat_attachment_service.dart';
 import 'package:kivixa/services/ai/chat_context_service.dart';
@@ -11,6 +10,7 @@ import 'package:kivixa/services/ai/inference_service.dart';
 import 'package:kivixa/services/ai/mcp_service.dart';
 import 'package:kivixa/services/ai/model_router.dart';
 import 'package:kivixa/services/plugins/plugin_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tool execution status for messages
 enum ToolStatus {

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/media/image_preview_widget.dart';
 import 'package:kivixa/components/media/media_comment_overlay.dart';
 import 'package:kivixa/components/media/media_video_player.dart';
 import 'package:kivixa/data/models/media_element.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 void main() {

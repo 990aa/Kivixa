@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/ai/chat_interface.dart';
 import 'package:kivixa/components/ai/mcp_chat_controller.dart';
 import 'package:kivixa/components/ai/mcp_chat_interface.dart';
 import 'package:kivixa/components/overlay/floating_window.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/services/overlay/overlay_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A floating AI assistant window that provides quick access to AI chat.
 ///

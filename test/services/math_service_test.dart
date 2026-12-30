@@ -7,13 +7,21 @@ void main() {
       expect(() => MathService.instance, returnsNormally);
     });
 
-    // We can't easily run full FFI bindings in standard dart unit tests without
-    // loading the dynamic library explicitly. So we mock or skip the deep FFI tests
-    // if the library is not found. Let's do a basic structure check instead.
+    test(
+      'contingency-table independence test reaches the Rust backend',
+      () async {
+        final service = MathService.instance;
+        await service.initialize();
 
-    test('NumberSystem enum has correct values', () {
-      // Just a placeholder test to ensure math_service compiles correctly.
-      expect(true, isTrue);
-    });
+        final result = await service.chiSquaredIndependenceTest([
+          [10, 20],
+          [20, 10],
+        ], 0.05);
+
+        expect(result.success, isTrue);
+        expect(result.testStatistic, closeTo(6.6666666667, 1e-9));
+        expect(result.rejectNull, isTrue);
+      },
+    );
   });
 }

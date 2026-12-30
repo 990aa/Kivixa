@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/overlay/floating_window.dart';
 import 'package:kivixa/pages/home/math/algebra_tab.dart';
 import 'package:kivixa/pages/home/math/calculus_tab.dart';
@@ -9,6 +8,7 @@ import 'package:kivixa/pages/home/math/statistics_tab.dart';
 import 'package:kivixa/pages/home/math/tools_tab.dart';
 import 'package:kivixa/services/math/math_service.dart';
 import 'package:kivixa/services/overlay/overlay_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Floating math widget that shows in the overlay.
 /// Contains all math tabs: General, Algebra, Calculus, Statistics, Discrete, Graphing, Tools

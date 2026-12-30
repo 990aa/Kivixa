@@ -147,6 +147,9 @@ pub fn compute_statistics(data: &[f64]) -> StatisticsResult {
     if data.is_empty() {
         return StatisticsResult::error("No data provided");
     }
+    if data.iter().any(|value| !value.is_finite()) {
+        return StatisticsResult::error("Data must contain only finite numbers");
+    }
 
     let mut sorted = data.to_vec();
     sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
@@ -157,6 +160,9 @@ pub fn compute_statistics(data: &[f64]) -> StatisticsResult {
     let std_dev = variance.sqrt();
     let min = data.min();
     let max = data.max();
+    if !mean.is_finite() || !variance.is_finite() || !min.is_finite() || !max.is_finite() {
+        return StatisticsResult::error("Statistics overflowed for the supplied data");
+    }
 
     // Median
     let median = if sorted.len().is_multiple_of(2) {
@@ -166,14 +172,12 @@ pub fn compute_statistics(data: &[f64]) -> StatisticsResult {
     };
 
     // Quartiles
-    let q1_idx = (0.25 * (n - 1.0)) as usize;
-    let q3_idx = (0.75 * (n - 1.0)) as usize;
-    let q1 = sorted.get(q1_idx).copied().unwrap_or(f64::NAN);
-    let q3 = sorted.get(q3_idx).copied().unwrap_or(f64::NAN);
+    let q1 = quantile(&sorted, 0.25);
+    let q3 = quantile(&sorted, 0.75);
     let iqr = q3 - q1;
 
     // Mode (most frequent value, approximate for floats)
-    let mode = find_mode(&sorted);
+    let modes = find_modes(&sorted);
 
     // Skewness and kurtosis
     let skewness = if n > 2.0 && std_dev > 0.0 {
@@ -198,55 +202,86 @@ pub fn compute_statistics(data: &[f64]) -> StatisticsResult {
         f64::NAN
     };
 
-    StatisticsResult::new(vec![
-        ("count".to_string(), n),
-        ("mean".to_string(), mean),
-        ("median".to_string(), median),
-        ("mode".to_string(), mode),
-        ("variance".to_string(), variance),
-        ("std_dev".to_string(), std_dev),
-        ("min".to_string(), min),
-        ("max".to_string(), max),
-        ("range".to_string(), max - min),
-        ("q1".to_string(), q1),
-        ("q3".to_string(), q3),
-        ("iqr".to_string(), iqr),
-        ("skewness".to_string(), skewness),
-        ("kurtosis".to_string(), kurtosis),
-    ])
+    StatisticsResult::new(
+        vec![
+            ("count".to_string(), n),
+            ("mean".to_string(), mean),
+            ("median".to_string(), median),
+            (
+                "mode".to_string(),
+                modes.first().copied().unwrap_or(f64::NAN),
+            ),
+            ("variance".to_string(), variance),
+            ("std_dev".to_string(), std_dev),
+            ("min".to_string(), min),
+            ("max".to_string(), max),
+            ("range".to_string(), max - min),
+            ("q1".to_string(), q1),
+            ("q3".to_string(), q3),
+            ("iqr".to_string(), iqr),
+            ("skewness".to_string(), skewness),
+            ("kurtosis".to_string(), kurtosis),
+        ]
+        .into_iter()
+        .chain(
+            modes
+                .iter()
+                .skip(1)
+                .enumerate()
+                .map(|(index, mode)| (format!("mode_{}", index + 2), *mode)),
+        )
+        .collect(),
+    )
 }
 
-/// Find mode of sorted data
-fn find_mode(sorted: &[f64]) -> f64 {
+fn quantile(sorted: &[f64], probability: f64) -> f64 {
+    let position = probability * (sorted.len() - 1) as f64;
+    let lower = position.floor() as usize;
+    let upper = position.ceil() as usize;
+    if lower == upper {
+        sorted[lower]
+    } else {
+        sorted[lower] + (position - lower as f64) * (sorted[upper] - sorted[lower])
+    }
+}
+
+/// Return every mode; an empty vector means all observations are unique.
+fn find_modes(sorted: &[f64]) -> Vec<f64> {
     if sorted.is_empty() {
-        return f64::NAN;
+        return vec![];
     }
 
-    let mut max_count = 1;
+    let mut runs = Vec::new();
+    let mut current_value = sorted[0];
     let mut current_count = 1;
-    let mut mode = sorted[0];
-
-    for i in 1..sorted.len() {
-        if (sorted[i] - sorted[i - 1]).abs() < 1e-10 {
+    for &value in sorted.iter().skip(1) {
+        if (value - current_value).abs() < 1e-10 {
             current_count += 1;
         } else {
-            if current_count > max_count {
-                max_count = current_count;
-                mode = sorted[i - 1];
-            }
+            runs.push((current_value, current_count));
+            current_value = value;
             current_count = 1;
         }
     }
+    runs.push((current_value, current_count));
 
-    if current_count > max_count {
-        mode = *sorted.last().unwrap();
+    let max_count = runs.iter().map(|(_, count)| *count).max().unwrap_or(1);
+    if max_count == 1 {
+        return vec![];
     }
 
-    mode
+    runs.into_iter()
+        .filter(|(_, count)| *count == max_count)
+        .map(|(value, _)| value)
+        .collect()
 }
 
 /// Compute distribution values
 pub fn distribution_compute(distribution_type: &str, params: &[f64], x: f64) -> DistributionResult {
+    if !x.is_finite() || params.iter().any(|value| !value.is_finite()) {
+        return DistributionResult::error("Distribution inputs must be finite");
+    }
+
     match distribution_type.to_lowercase().as_str() {
         "normal" | "gaussian" => {
             let mean = params.first().copied().unwrap_or(0.0);
@@ -321,41 +356,97 @@ pub fn distribution_compute(distribution_type: &str, params: &[f64], x: f64) -> 
             }
         }
         "binomial" => {
-            let n = params.first().copied().unwrap_or(10.0) as u64;
+            let n = match nonnegative_integer(params.first().copied().unwrap_or(10.0)) {
+                Some(n) => n,
+                None => {
+                    return DistributionResult::error("Binomial n must be a non-negative integer")
+                }
+            };
             let p = params.get(1).copied().unwrap_or(0.5);
+            let x = match nonnegative_integer(x) {
+                Some(x) => x,
+                None => {
+                    return DistributionResult::error("Discrete x must be a non-negative integer")
+                }
+            };
             match Binomial::new(p, n) {
-                Ok(dist) => DistributionResult::discrete(&dist, x as u64),
+                Ok(dist) => DistributionResult::discrete(&dist, x),
                 Err(e) => DistributionResult::error(&format!("Invalid parameters: {:?}", e)),
             }
         }
         "poisson" => {
             let lambda = params.first().copied().unwrap_or(1.0);
+            let x = match nonnegative_integer(x) {
+                Some(x) => x,
+                None => {
+                    return DistributionResult::error("Discrete x must be a non-negative integer")
+                }
+            };
             match Poisson::new(lambda) {
-                Ok(dist) => DistributionResult::discrete(&dist, x as u64),
+                Ok(dist) => DistributionResult::discrete(&dist, x),
                 Err(e) => DistributionResult::error(&format!("Invalid parameters: {:?}", e)),
             }
         }
         "geometric" => {
             let p = params.first().copied().unwrap_or(0.5);
+            let x = match nonnegative_integer(x) {
+                Some(x) => x,
+                None => {
+                    return DistributionResult::error("Discrete x must be a non-negative integer")
+                }
+            };
             match Geometric::new(p) {
-                Ok(dist) => DistributionResult::discrete(&dist, x as u64),
+                Ok(dist) => DistributionResult::discrete(&dist, x),
                 Err(e) => DistributionResult::error(&format!("Invalid parameters: {:?}", e)),
             }
         }
         "bernoulli" => {
             let p = params.first().copied().unwrap_or(0.5);
+            let x = match nonnegative_integer(x) {
+                Some(x) => x,
+                None => {
+                    return DistributionResult::error("Discrete x must be a non-negative integer")
+                }
+            };
             match Bernoulli::new(p) {
-                Ok(dist) => DistributionResult::discrete(&dist, x as u64),
+                Ok(dist) => DistributionResult::discrete(&dist, x),
                 Err(e) => DistributionResult::error(&format!("Invalid parameters: {:?}", e)),
             }
         }
         "hypergeometric" => {
             // N = population size, K = success states in population, n = draws
-            let big_n = params.first().copied().unwrap_or(50.0) as u64;
-            let big_k = params.get(1).copied().unwrap_or(10.0) as u64;
-            let n = params.get(2).copied().unwrap_or(5.0) as u64;
+            let big_n = match nonnegative_integer(params.first().copied().unwrap_or(50.0)) {
+                Some(value) => value,
+                None => {
+                    return DistributionResult::error(
+                        "Hypergeometric N must be a non-negative integer",
+                    )
+                }
+            };
+            let big_k = match nonnegative_integer(params.get(1).copied().unwrap_or(10.0)) {
+                Some(value) => value,
+                None => {
+                    return DistributionResult::error(
+                        "Hypergeometric K must be a non-negative integer",
+                    )
+                }
+            };
+            let n = match nonnegative_integer(params.get(2).copied().unwrap_or(5.0)) {
+                Some(value) => value,
+                None => {
+                    return DistributionResult::error(
+                        "Hypergeometric draws must be a non-negative integer",
+                    )
+                }
+            };
+            let x = match nonnegative_integer(x) {
+                Some(x) => x,
+                None => {
+                    return DistributionResult::error("Discrete x must be a non-negative integer")
+                }
+            };
             match Hypergeometric::new(big_n, big_k, n) {
-                Ok(dist) => DistributionResult::discrete(&dist, x as u64),
+                Ok(dist) => DistributionResult::discrete(&dist, x),
                 Err(e) => DistributionResult::error(&format!("Invalid parameters: {:?}", e)),
             }
         }
@@ -363,22 +454,45 @@ pub fn distribution_compute(distribution_type: &str, params: &[f64], x: f64) -> 
     }
 }
 
+fn nonnegative_integer(value: f64) -> Option<u64> {
+    if value.is_finite() && value >= 0.0 && value.fract() == 0.0 && value < u64::MAX as f64 {
+        Some(value as u64)
+    } else {
+        None
+    }
+}
+
+fn valid_alpha(alpha: f64) -> bool {
+    alpha.is_finite() && alpha > 0.0 && alpha < 1.0
+}
+
+fn finite_values(values: &[f64]) -> bool {
+    values.iter().all(|value| value.is_finite())
+}
+
 /// Linear regression (y = mx + b)
 pub fn linear_regression(x: &[f64], y: &[f64]) -> RegressionResult {
-    if x.len() != y.len() || x.is_empty() {
-        return RegressionResult::error("X and Y must have same non-zero length");
+    if x.len() != y.len() || x.len() < 2 {
+        return RegressionResult::error("X and Y must have the same length of at least two");
+    }
+    if x.iter().chain(y).any(|value| !value.is_finite()) {
+        return RegressionResult::error("Regression data must contain only finite numbers");
     }
 
     let n = x.len() as f64;
-    let sum_x: f64 = x.iter().sum();
-    let sum_y: f64 = y.iter().sum();
-    let sum_xy: f64 = x.iter().zip(y.iter()).map(|(xi, yi)| xi * yi).sum();
-    let sum_x2: f64 = x.iter().map(|xi| xi * xi).sum();
-
-    let mean_x = sum_x / n;
-    let mean_y = sum_y / n;
-
-    let slope = (n * sum_xy - sum_x * sum_y) / (n * sum_x2 - sum_x * sum_x);
+    let mean_x = x.iter().sum::<f64>() / n;
+    let mean_y = y.iter().sum::<f64>() / n;
+    let centered_x = x.iter().map(|xi| xi - mean_x);
+    let ss_xx: f64 = centered_x.clone().map(|dx| dx * dx).sum();
+    if !ss_xx.is_finite() || ss_xx == 0.0 {
+        return RegressionResult::error("Regression requires at least two distinct x values");
+    }
+    let ss_xy: f64 = x
+        .iter()
+        .zip(y)
+        .map(|(xi, yi)| (xi - mean_x) * (yi - mean_y))
+        .sum();
+    let slope = ss_xy / ss_xx;
     let intercept = mean_y - slope * mean_x;
 
     // R-squared
@@ -389,7 +503,18 @@ pub fn linear_regression(x: &[f64], y: &[f64]) -> RegressionResult {
         .map(|(xi, yi)| yi - (slope * xi + intercept))
         .collect();
     let ss_res: f64 = residuals.iter().map(|r| r * r).sum();
-    let r_squared = 1.0 - ss_res / ss_tot;
+    let r_squared = if ss_tot == 0.0 {
+        if ss_res <= f64::EPSILON {
+            1.0
+        } else {
+            0.0
+        }
+    } else {
+        1.0 - ss_res / ss_tot
+    };
+    if !slope.is_finite() || !intercept.is_finite() || !r_squared.is_finite() {
+        return RegressionResult::error("Regression produced a non-finite result");
+    }
 
     RegressionResult {
         success: true,
@@ -402,8 +527,11 @@ pub fn linear_regression(x: &[f64], y: &[f64]) -> RegressionResult {
 
 /// Polynomial regression
 pub fn polynomial_regression(x: &[f64], y: &[f64], degree: usize) -> RegressionResult {
-    if x.len() != y.len() || x.is_empty() || degree == 0 {
+    if x.len() != y.len() || degree == 0 || degree > 20 || x.len() <= degree {
         return RegressionResult::error("Invalid input data");
+    }
+    if x.iter().chain(y).any(|value| !value.is_finite()) {
+        return RegressionResult::error("Regression data must contain only finite numbers");
     }
 
     let n = x.len();
@@ -447,7 +575,18 @@ pub fn polynomial_regression(x: &[f64], y: &[f64], degree: usize) -> RegressionR
         .collect();
 
     let ss_res: f64 = residuals.iter().map(|r| r * r).sum();
-    let r_squared = 1.0 - ss_res / ss_tot;
+    let r_squared = if ss_tot == 0.0 {
+        if ss_res <= f64::EPSILON {
+            1.0
+        } else {
+            0.0
+        }
+    } else {
+        1.0 - ss_res / ss_tot
+    };
+    if coeffs.iter().any(|coefficient| !coefficient.is_finite()) || !r_squared.is_finite() {
+        return RegressionResult::error("Regression produced a non-finite result");
+    }
 
     RegressionResult {
         success: true,
@@ -511,10 +650,20 @@ pub fn t_test(data: &[f64], hypothesized_mean: f64, alpha: f64) -> HypothesisTes
     if data.len() < 2 {
         return HypothesisTestResult::error("Need at least 2 data points");
     }
+    if !finite_values(data) || !hypothesized_mean.is_finite() || !valid_alpha(alpha) {
+        return HypothesisTestResult::error(
+            "Data and hypothesized mean must be finite; alpha must be between 0 and 1",
+        );
+    }
 
     let n = data.len() as f64;
     let mean = data.mean();
     let std_dev = data.std_dev();
+    if !std_dev.is_finite() || std_dev == 0.0 {
+        return HypothesisTestResult::error(
+            "A one-sample t-test requires non-zero sample variance",
+        );
+    }
     let se = std_dev / n.sqrt();
     let df = n - 1.0;
 
@@ -549,6 +698,11 @@ pub fn two_sample_t_test(data1: &[f64], data2: &[f64], alpha: f64) -> Hypothesis
     if data1.len() < 2 || data2.len() < 2 {
         return HypothesisTestResult::error("Need at least 2 data points in each sample");
     }
+    if !finite_values(data1) || !finite_values(data2) || !valid_alpha(alpha) {
+        return HypothesisTestResult::error(
+            "Samples must be finite and alpha must be between 0 and 1",
+        );
+    }
 
     let n1 = data1.len() as f64;
     let n2 = data2.len() as f64;
@@ -559,6 +713,11 @@ pub fn two_sample_t_test(data1: &[f64], data2: &[f64], alpha: f64) -> Hypothesis
 
     // Welch's t-test (unequal variances)
     let se = (var1 / n1 + var2 / n2).sqrt();
+    if !se.is_finite() || se == 0.0 {
+        return HypothesisTestResult::error(
+            "Two-sample t-test requires non-zero combined variance",
+        );
+    }
     let t_stat = (mean1 - mean2) / se;
 
     // Welch-Satterthwaite degrees of freedom
@@ -589,17 +748,30 @@ pub fn two_sample_t_test(data1: &[f64], data2: &[f64], alpha: f64) -> Hypothesis
     }
 }
 
-/// Chi-squared test for independence
+/// Chi-squared goodness-of-fit test for observed and expected category counts.
 pub fn chi_squared_test(observed: &[f64], expected: &[f64], alpha: f64) -> HypothesisTestResult {
-    if observed.len() != expected.len() || observed.is_empty() {
-        return HypothesisTestResult::error("Observed and expected must have same non-zero length");
+    if observed.len() != expected.len() || observed.len() < 2 {
+        return HypothesisTestResult::error(
+            "Observed and expected must have the same length of at least two",
+        );
+    }
+    if !finite_values(observed)
+        || !finite_values(expected)
+        || observed.iter().any(|value| *value < 0.0)
+        || expected.iter().any(|value| *value <= 0.0)
+        || !valid_alpha(alpha)
+    {
+        return HypothesisTestResult::error("Counts must be finite and non-negative, expected counts positive, and alpha between 0 and 1");
     }
 
     let chi_sq: f64 = observed
         .iter()
         .zip(expected.iter())
-        .map(|(o, e)| if *e > 0.0 { (o - e).powi(2) / e } else { 0.0 })
+        .map(|(o, e)| (o - e).powi(2) / e)
         .sum();
+    if !chi_sq.is_finite() {
+        return HypothesisTestResult::error("Chi-squared statistic is not finite");
+    }
 
     let df = (observed.len() - 1) as f64;
 
@@ -622,6 +794,70 @@ pub fn chi_squared_test(observed: &[f64], expected: &[f64], alpha: f64) -> Hypot
     }
 }
 
+/// Chi-squared test of independence for a rectangular contingency table.
+pub fn chi_squared_independence_test(observed: &[Vec<f64>], alpha: f64) -> HypothesisTestResult {
+    if observed.len() < 2 || observed.iter().any(|row| row.len() != observed[0].len()) {
+        return HypothesisTestResult::error(
+            "Contingency table must be rectangular with at least two rows",
+        );
+    }
+    let columns = observed[0].len();
+    if columns < 2 || !valid_alpha(alpha) {
+        return HypothesisTestResult::error(
+            "Contingency table must have at least two columns and alpha must be between 0 and 1",
+        );
+    }
+    if observed
+        .iter()
+        .flatten()
+        .any(|value| !value.is_finite() || *value < 0.0)
+    {
+        return HypothesisTestResult::error("Contingency counts must be finite and non-negative");
+    }
+
+    let row_totals: Vec<f64> = observed.iter().map(|row| row.iter().sum()).collect();
+    let column_totals: Vec<f64> = (0..columns)
+        .map(|column| observed.iter().map(|row| row[column]).sum())
+        .collect();
+    let total: f64 = row_totals.iter().sum();
+    if !total.is_finite() || total <= 0.0 {
+        return HypothesisTestResult::error("Contingency table must have a positive finite total");
+    }
+
+    let mut chi_sq = 0.0;
+    for (row_index, row) in observed.iter().enumerate() {
+        for (column_index, value) in row.iter().enumerate() {
+            let expected = row_totals[row_index] * column_totals[column_index] / total;
+            if expected <= 0.0 || !expected.is_finite() {
+                return HypothesisTestResult::error(
+                    "Every row and column must have a positive total",
+                );
+            }
+            chi_sq += (value - expected).powi(2) / expected;
+        }
+    }
+    if !chi_sq.is_finite() {
+        return HypothesisTestResult::error("Chi-squared statistic is not finite");
+    }
+
+    let degrees_of_freedom = (observed.len() - 1) * (columns - 1);
+    let chi_dist = match ChiSquared::new(degrees_of_freedom as f64) {
+        Ok(distribution) => distribution,
+        Err(_) => return HypothesisTestResult::error("Failed to create chi-squared distribution"),
+    };
+    let p_value = 1.0 - chi_dist.cdf(chi_sq);
+    let critical = chi_dist.inverse_cdf(1.0 - alpha);
+    HypothesisTestResult {
+        success: true,
+        test_statistic: chi_sq,
+        p_value,
+        critical_value: critical,
+        reject_null: chi_sq > critical,
+        confidence_interval: (f64::NAN, f64::NAN),
+        error: None,
+    }
+}
+
 /// One-sample z-test (known population standard deviation)
 pub fn z_test(
     data: &[f64],
@@ -632,8 +868,14 @@ pub fn z_test(
     if data.is_empty() {
         return HypothesisTestResult::error("Need at least 1 data point");
     }
-    if population_std <= 0.0 {
+    if !finite_values(data) || !hypothesized_mean.is_finite() {
+        return HypothesisTestResult::error("Data and hypothesized mean must be finite");
+    }
+    if !population_std.is_finite() || population_std <= 0.0 {
         return HypothesisTestResult::error("Population standard deviation must be positive");
+    }
+    if !valid_alpha(alpha) {
+        return HypothesisTestResult::error("Alpha must be between 0 and 1");
     }
 
     let n = data.len() as f64;
@@ -677,8 +919,15 @@ pub fn two_sample_z_test(
     if data1.is_empty() || data2.is_empty() {
         return HypothesisTestResult::error("Need at least 1 data point in each sample");
     }
-    if std1 <= 0.0 || std2 <= 0.0 {
-        return HypothesisTestResult::error("Standard deviations must be positive");
+    if !finite_values(data1)
+        || !finite_values(data2)
+        || !std1.is_finite()
+        || !std2.is_finite()
+        || std1 <= 0.0
+        || std2 <= 0.0
+        || !valid_alpha(alpha)
+    {
+        return HypothesisTestResult::error("Samples and standard deviations must be finite and positive; alpha must be between 0 and 1");
     }
 
     let n1 = data1.len() as f64;
@@ -718,6 +967,9 @@ pub fn anova(groups: &[Vec<f64>], alpha: f64) -> HypothesisTestResult {
     if groups.len() < 2 {
         return HypothesisTestResult::error("Need at least 2 groups for ANOVA");
     }
+    if !valid_alpha(alpha) {
+        return HypothesisTestResult::error("Alpha must be between 0 and 1");
+    }
 
     for (i, group) in groups.iter().enumerate() {
         if group.len() < 2 {
@@ -725,6 +977,9 @@ pub fn anova(groups: &[Vec<f64>], alpha: f64) -> HypothesisTestResult {
                 "Group {} needs at least 2 observations",
                 i + 1
             ));
+        }
+        if !finite_values(group) {
+            return HypothesisTestResult::error("ANOVA data must contain only finite numbers");
         }
     }
 
@@ -817,6 +1072,9 @@ pub fn correlation_covariance(x: &[f64], y: &[f64]) -> CorrelationResult {
     if x.len() < 3 {
         return CorrelationResult::error("Need at least 3 data points");
     }
+    if !finite_values(x) || !finite_values(y) {
+        return CorrelationResult::error("Correlation data must contain only finite numbers");
+    }
 
     let n = x.len() as f64;
     let mean_x: f64 = x.iter().sum::<f64>() / n;
@@ -842,14 +1100,21 @@ pub fn correlation_covariance(x: &[f64], y: &[f64]) -> CorrelationResult {
     if denom < 1e-12 {
         return CorrelationResult::error("Variance is zero - cannot compute correlation");
     }
-    let correlation = sum_xy / denom;
+    let correlation = (sum_xy / denom).clamp(-1.0, 1.0);
+    if !covariance.is_finite() || !correlation.is_finite() {
+        return CorrelationResult::error("Correlation calculation overflowed");
+    }
 
     // P-value using t-distribution transformation
     let df = n - 2.0;
     let t_stat = correlation * (df / (1.0 - correlation * correlation)).sqrt();
 
     let p_value = if let Ok(t_dist) = StudentsT::new(0.0, 1.0, df) {
-        2.0 * (1.0 - t_dist.cdf(t_stat.abs()))
+        if t_stat.is_infinite() {
+            0.0
+        } else {
+            2.0 * (1.0 - t_dist.cdf(t_stat.abs()))
+        }
     } else {
         f64::NAN
     };
@@ -892,7 +1157,10 @@ pub fn confidence_interval_mean(data: &[f64], confidence_level: f64) -> Confiden
     if data.len() < 2 {
         return ConfidenceIntervalResult::error("Need at least 2 data points");
     }
-    if confidence_level <= 0.0 || confidence_level >= 1.0 {
+    if !finite_values(data) {
+        return ConfidenceIntervalResult::error("Data must contain only finite numbers");
+    }
+    if !confidence_level.is_finite() || confidence_level <= 0.0 || confidence_level >= 1.0 {
         return ConfidenceIntervalResult::error("Confidence level must be between 0 and 1");
     }
 
@@ -933,7 +1201,7 @@ pub fn confidence_interval_proportion(
     if successes > n {
         return ConfidenceIntervalResult::error("Successes cannot exceed sample size");
     }
-    if confidence_level <= 0.0 || confidence_level >= 1.0 {
+    if !confidence_level.is_finite() || confidence_level <= 0.0 || confidence_level >= 1.0 {
         return ConfidenceIntervalResult::error("Confidence level must be between 0 and 1");
     }
 
@@ -968,7 +1236,10 @@ pub fn confidence_interval_variance(
     if data.len() < 2 {
         return ConfidenceIntervalResult::error("Need at least 2 data points");
     }
-    if confidence_level <= 0.0 || confidence_level >= 1.0 {
+    if !finite_values(data) {
+        return ConfidenceIntervalResult::error("Data must contain only finite numbers");
+    }
+    if !confidence_level.is_finite() || confidence_level <= 0.0 || confidence_level >= 1.0 {
         return ConfidenceIntervalResult::error("Confidence level must be between 0 and 1");
     }
 

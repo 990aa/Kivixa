@@ -34,3 +34,28 @@ class ExpressionResult {
           error == other.error &&
           formatted == other.formatted;
 }
+
+/// Result of converting an integer between supported number systems.
+class NumberConversionResult {
+  final bool success;
+  final String value;
+  final String? error;
+
+  const NumberConversionResult({
+    required this.success,
+    required this.value,
+    this.error,
+  });
+
+  @override
+  int get hashCode => success.hashCode ^ value.hashCode ^ error.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NumberConversionResult &&
+          runtimeType == other.runtimeType &&
+          success == other.success &&
+          value == other.value &&
+          error == other.error;
+}

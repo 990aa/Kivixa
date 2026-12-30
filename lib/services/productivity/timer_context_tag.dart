@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/productivity/material_icon_codec.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Context tags for categorizing timer sessions
 class TimerContextTag {

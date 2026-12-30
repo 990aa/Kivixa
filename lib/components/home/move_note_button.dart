@@ -1,11 +1,11 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/components/home/grid_folders.dart';
 import 'package:kivixa/components/theming/adaptive_alert_dialog.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/pages/editor/editor.dart';
 import 'package:kivixa/services/folder_color_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MoveNoteButton extends StatelessWidget {
   const MoveNoteButton({

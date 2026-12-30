@@ -8,9 +8,9 @@
 // - Viewport navigation (pan, zoom, recenter)
 // - Physics simulation
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/pages/home/knowledge_graph.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('NodeShape enum', () {

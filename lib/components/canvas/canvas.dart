@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/components/canvas/inner_canvas.dart';
 import 'package:kivixa/data/editor/editor_core_info.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/data/tools/select.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
 
 class Canvas extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/prefs.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow_codecs/stow_codecs.dart';
 
 abstract class Tool {

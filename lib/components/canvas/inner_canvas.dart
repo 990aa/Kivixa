@@ -1,5 +1,4 @@
 import 'package:defer_pointer/defer_pointer.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:kivixa/components/canvas/_canvas_background_painter.dart';
 import 'package:kivixa/components/canvas/_canvas_painter.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/editor/editor_core_info.dart';
 import 'package:kivixa/data/editor/text_box.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/data/tools/select.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
 
 class InnerCanvas extends StatefulWidget {

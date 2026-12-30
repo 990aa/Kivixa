@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/data/tools/_tool.dart';
 import 'package:kivixa/data/tools/pen.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Pencil extends Pen {
   Pencil()

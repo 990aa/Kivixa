@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
@@ -10,7 +9,8 @@ import 'package:kivixa/components/overlay/global_overlay.dart';
 import 'package:kivixa/components/theming/custom_title_bar.dart';
 import 'package:kivixa/components/theming/kivixa_theme.dart';
 import 'package:kivixa/data/prefs.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:window_manager/legacy.dart';
 
 class DynamicMaterialApp extends StatefulWidget {
   const DynamicMaterialApp({

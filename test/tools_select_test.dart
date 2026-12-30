@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/canvas/_asset_cache.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/data/tools/select.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfect_freehand/perfect_freehand.dart';
 
 void main() {

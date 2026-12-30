@@ -1,7 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/components/navbar/responsive_navbar.dart';
-
 import 'package:kivixa/pages/home/ai_chat.dart';
 import 'package:kivixa/pages/home/browse.dart';
 import 'package:kivixa/pages/home/browser.dart';
@@ -11,6 +9,7 @@ import 'package:kivixa/pages/home/math_page.dart';
 import 'package:kivixa/pages/home/settings.dart';
 import 'package:kivixa/pages/home/syncfusion_calendar_page.dart';
 import 'package:kivixa/pages/project_manager/project_manager_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.subpage, required this.path});

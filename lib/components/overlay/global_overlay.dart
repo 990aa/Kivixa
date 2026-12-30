@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/overlay/assistant_window.dart';
 import 'package:kivixa/components/overlay/browser_window.dart';
 import 'package:kivixa/components/overlay/floating_clock.dart';
@@ -9,6 +8,7 @@ import 'package:kivixa/components/quick_notes/floating_quick_notes.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/services/overlay/overlay_controller.dart';
 import 'package:kivixa/services/quick_notes/quick_notes_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The main global overlay widget that provides floating tools.
 ///

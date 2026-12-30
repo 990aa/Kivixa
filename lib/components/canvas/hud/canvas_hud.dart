@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/canvas/hud/canvas_gesture_lock_btn.dart';
 import 'package:kivixa/components/canvas/hud/canvas_zoom_indicator.dart';
 import 'package:kivixa/data/extensions/matrix4_extensions.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CanvasHud extends StatefulWidget {
   const CanvasHud({

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/settings/settings_subtitle.dart';
 import 'package:kivixa/components/settings/settings_switch.dart';
 import 'package:kivixa/components/theming/adaptive_toggle_buttons.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/services/media_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Settings widget for media-related preferences.
 ///

@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:args/args.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/canvas/pencil_shader.dart';
@@ -31,10 +30,11 @@ import 'package:kivixa/services/notification_service.dart';
 import 'package:kivixa/services/plugins/plugins.dart';
 import 'package:kivixa/services/terms_and_conditions_service.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_to_regexp/path_to_regexp.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:printing/printing.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 import 'package:worker_manager/worker_manager.dart';
 
 Future<void> main(List<String> args) async {

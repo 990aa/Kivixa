@@ -1,5 +1,6 @@
 //! Calculus operations: differentiation, integration, equation solving
 
+use crate::basic::preprocess_expression;
 use fasteval::{Compiler, Evaler, Slab};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -51,6 +52,58 @@ impl CalculusResult {
     }
 }
 
+/// Result of evaluating a gradient in the requested variable order.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GradientResult {
+    pub success: bool,
+    pub values: Vec<f64>,
+    pub error: Option<String>,
+}
+
+impl GradientResult {
+    fn values(values: Vec<f64>) -> Self {
+        Self {
+            success: true,
+            values,
+            error: None,
+        }
+    }
+
+    pub fn error(msg: &str) -> Self {
+        Self {
+            success: false,
+            values: vec![],
+            error: Some(msg.to_string()),
+        }
+    }
+}
+
+/// Result of computing a Taylor series with finite, usable coefficients.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaylorSeriesResult {
+    pub success: bool,
+    pub coefficients: Vec<f64>,
+    pub error: Option<String>,
+}
+
+impl TaylorSeriesResult {
+    fn coefficients(coefficients: Vec<f64>) -> Self {
+        Self {
+            success: true,
+            coefficients,
+            error: None,
+        }
+    }
+
+    pub fn error(msg: &str) -> Self {
+        Self {
+            success: false,
+            coefficients: vec![],
+            error: Some(msg.to_string()),
+        }
+    }
+}
+
 /// Result of equation solving
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SolveResult {
@@ -86,7 +139,7 @@ fn eval_at(expr: &str, var: &str, val: f64) -> Result<f64, String> {
     let mut slab = Slab::new();
 
     let compiled = parser
-        .parse(expr, &mut slab.ps)
+        .parse(&preprocess_expression(expr), &mut slab.ps)
         .map_err(|e| format!("Parse error: {:?}", e))?
         .from(&slab.ps)
         .compile(&slab.ps, &mut slab.cs);
@@ -106,6 +159,12 @@ pub fn differentiate(
     at_value: f64,
     order: u32,
 ) -> CalculusResult {
+    if !at_value.is_finite() || order > 12 {
+        return CalculusResult::error(
+            "Point must be finite and derivative order must be at most 12",
+        );
+    }
+
     if order == 0 {
         match eval_at(expression, variable, at_value) {
             Ok(val) => return CalculusResult::value(val),
@@ -163,7 +222,7 @@ pub fn differentiate(
     }
 }
 
-/// Numerical integration using adaptive Simpson's rule
+/// Numerical integration using composite Simpson's 1/3 rule.
 pub fn integrate(
     expression: &str,
     variable: &str,
@@ -171,9 +230,21 @@ pub fn integrate(
     upper_bound: f64,
     num_intervals: u32,
 ) -> CalculusResult {
-    if lower_bound >= upper_bound {
-        return CalculusResult::error("Lower bound must be less than upper bound");
+    if !lower_bound.is_finite() || !upper_bound.is_finite() {
+        return CalculusResult::error("Integration bounds must be finite");
     }
+    if lower_bound == upper_bound {
+        return CalculusResult::value(0.0);
+    }
+
+    if num_intervals > 1_000_000 {
+        return CalculusResult::error("Too many integration intervals (max 1000000)");
+    }
+    let (lower_bound, upper_bound, sign) = if lower_bound < upper_bound {
+        (lower_bound, upper_bound, 1.0)
+    } else {
+        (upper_bound, lower_bound, -1.0)
+    };
 
     let n = if num_intervals < 2 {
         100
@@ -189,7 +260,8 @@ pub fn integrate(
     for i in 0..=n {
         let x = lower_bound + i as f64 * h;
         let y = match eval_at(expression, variable, x) {
-            Ok(v) => v,
+            Ok(v) if v.is_finite() => v,
+            Ok(_) => return CalculusResult::error("Integrand returned a non-finite value"),
             Err(e) => return CalculusResult::error(&e),
         };
 
@@ -204,7 +276,7 @@ pub fn integrate(
         sum += coeff * y;
     }
 
-    let result = (h / 3.0) * sum;
+    let result = sign * (h / 3.0) * sum;
     CalculusResult::value(result)
 }
 
@@ -216,6 +288,9 @@ pub fn solve_equation(
     tolerance: f64,
     max_iterations: u32,
 ) -> SolveResult {
+    if !initial_guess.is_finite() || !tolerance.is_finite() {
+        return SolveResult::error("Initial guess and tolerance must be finite");
+    }
     let tol = if tolerance <= 0.0 { 1e-10 } else { tolerance };
     let max_iter = if max_iterations == 0 {
         100
@@ -230,7 +305,8 @@ pub fn solve_equation(
         let iterations = i + 1;
 
         let fx = match eval_at(expression, variable, x) {
-            Ok(v) => v,
+            Ok(v) if v.is_finite() => v,
+            Ok(_) => return SolveResult::error("Function returned a non-finite value"),
             Err(e) => return SolveResult::error(&e),
         };
 
@@ -249,11 +325,14 @@ pub fn solve_equation(
         };
         let fpx = (fx_plus - fx_minus) / (2.0 * h);
 
-        if fpx.abs() < 1e-15 {
+        if !fpx.is_finite() || fpx.abs() < 1e-15 {
             return SolveResult::error("Derivative near zero, cannot continue");
         }
 
         let x_new = x - fx / fpx;
+        if !x_new.is_finite() {
+            return SolveResult::error("Newton iteration produced a non-finite value");
+        }
 
         if (x_new - x).abs() < tol {
             return SolveResult::roots(vec![x_new], iterations as usize);
@@ -276,63 +355,138 @@ pub fn find_roots_in_interval(
     end: f64,
     num_samples: u32,
 ) -> SolveResult {
+    if !start.is_finite() || !end.is_finite() || start >= end {
+        return SolveResult::error("Root-search bounds must be finite and start before end");
+    }
+    if num_samples > 1_000_000 {
+        return SolveResult::error("Too many root-search samples (max 1000000)");
+    }
     let samples = if num_samples < 10 { 100 } else { num_samples };
     let step = (end - start) / samples as f64;
-    let mut roots: Vec<f64> = Vec::new();
-    #[allow(unused_assignments)]
+    let x_values: Vec<f64> = (0..=samples)
+        .map(|index| start + index as f64 * step)
+        .collect();
+    let y_values: Vec<Option<f64>> = x_values
+        .iter()
+        .map(|&x| {
+            eval_at(expression, variable, x)
+                .ok()
+                .filter(|value| value.is_finite())
+        })
+        .collect();
+    let mut roots = Vec::new();
     let mut iterations = 0;
 
-    let mut prev_x = start;
-    let mut prev_y = eval_at(expression, variable, prev_x).unwrap_or(f64::NAN);
+    for (index, (&x, y)) in x_values.iter().zip(&y_values).enumerate() {
+        if y.is_some_and(|value| value.abs() <= 1e-10) {
+            add_unique_root(&mut roots, x);
+        }
 
-    for i in 1..=samples {
-        let x = start + i as f64 * step;
-        let y = match eval_at(expression, variable, x) {
-            Ok(v) => v,
-            Err(_) => {
-                prev_x = x;
-                prev_y = f64::NAN;
-                continue;
-            }
-        };
-
-        // Sign change detected
-        if !prev_y.is_nan() && !y.is_nan() && prev_y * y < 0.0 {
-            // Bisection to find exact root
-            let mut a = prev_x;
-            let mut b = x;
-            let mut fa = prev_y;
-
-            for _ in 0..50 {
-                iterations += 1;
-                let mid = (a + b) / 2.0;
-                let fm = match eval_at(expression, variable, mid) {
-                    Ok(v) => v,
-                    Err(_) => break,
-                };
-
-                if fm.abs() < 1e-10 || (b - a) / 2.0 < 1e-10 {
-                    // Avoid duplicates
-                    if roots.is_empty() || (mid - roots.last().unwrap()).abs() > 1e-8 {
-                        roots.push(mid);
+        if index > 0 && index + 1 < x_values.len() {
+            if let (Some(previous), Some(current), Some(next)) = (
+                y_values[index - 1].map(f64::abs),
+                y.map(f64::abs),
+                y_values[index + 1].map(f64::abs),
+            ) {
+                if current <= previous && current <= next && current > 1e-10 {
+                    if let Some(candidate) = minimize_absolute_value(
+                        expression,
+                        variable,
+                        x_values[index - 1],
+                        x_values[index + 1],
+                    ) {
+                        if eval_at(expression, variable, candidate)
+                            .is_ok_and(|value| value.is_finite() && value.abs() <= 1e-8)
+                        {
+                            add_unique_root(&mut roots, candidate);
+                        }
                     }
-                    break;
-                }
-
-                if fa * fm < 0.0 {
-                    b = mid;
-                } else {
-                    a = mid;
-                    fa = fm;
                 }
             }
         }
 
-        prev_x = x;
-        prev_y = y;
+        if index == 0 {
+            continue;
+        }
+        let (Some(mut fa), Some(fb)) = (y_values[index - 1], *y) else {
+            continue;
+        };
+        if fa.is_sign_negative() == fb.is_sign_negative() || fa.abs() <= 1e-10 || fb.abs() <= 1e-10
+        {
+            continue;
+        }
+
+        let (mut a, mut b) = (x_values[index - 1], x);
+        for _ in 0..50 {
+            iterations += 1;
+            let mid = (a + b) / 2.0;
+            let Ok(fm) = eval_at(expression, variable, mid) else {
+                break;
+            };
+            if !fm.is_finite() {
+                break;
+            }
+            if fm.abs() <= 1e-10 || (b - a).abs() / 2.0 <= 1e-10 {
+                add_unique_root(&mut roots, mid);
+                break;
+            }
+            if fa.is_sign_negative() != fm.is_sign_negative() {
+                b = mid;
+            } else {
+                a = mid;
+                fa = fm;
+            }
+        }
     }
 
+    roots.sort_by(f64::total_cmp);
     SolveResult::roots(roots, iterations)
+}
+
+fn add_unique_root(roots: &mut Vec<f64>, candidate: f64) {
+    if candidate.is_finite()
+        && roots
+            .iter()
+            .all(|root| (root - candidate).abs() > 1e-8 * root.abs().max(candidate.abs()).max(1.0))
+    {
+        roots.push(candidate);
+    }
+}
+
+fn minimize_absolute_value(
+    expression: &str,
+    variable: &str,
+    mut left: f64,
+    mut right: f64,
+) -> Option<f64> {
+    let ratio = (5.0_f64.sqrt() - 1.0) / 2.0;
+    let mut x1 = right - ratio * (right - left);
+    let mut x2 = left + ratio * (right - left);
+    let abs_value = |x| {
+        eval_at(expression, variable, x)
+            .ok()
+            .filter(|value| value.is_finite())
+            .map_or(f64::INFINITY, f64::abs)
+    };
+    let mut y1 = abs_value(x1);
+    let mut y2 = abs_value(x2);
+    for _ in 0..64 {
+        if y1 <= y2 {
+            right = x2;
+            x2 = x1;
+            y2 = y1;
+            x1 = right - ratio * (right - left);
+            y1 = abs_value(x1);
+        } else {
+            left = x1;
+            x1 = x2;
+            y1 = y2;
+            x2 = left + ratio * (right - left);
+            y2 = abs_value(x2);
+        }
+    }
+    let candidate = (left + right) / 2.0;
+    abs_value(candidate).is_finite().then_some(candidate)
 }
 
 /// Compute limit numerically
@@ -343,6 +497,12 @@ pub fn compute_limit(
     from_left: bool,
     from_right: bool,
 ) -> CalculusResult {
+    if !approach_value.is_finite() || (!from_left && !from_right) {
+        return CalculusResult::error(
+            "Limit point must be finite and at least one direction is required",
+        );
+    }
+
     let hs = [1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8];
     let mut values = Vec::new();
 
@@ -353,20 +513,22 @@ pub fn compute_limit(
             let right = eval_at(expression, variable, approach_value + h).ok();
 
             match (left, right) {
-                (Some(l), Some(r)) => {
-                    if (l - r).abs() < 1e-6 {
+                (Some(l), Some(r)) if l.is_finite() && r.is_finite() => {
+                    if (l - r).abs() <= 1e-6 * l.abs().max(r.abs()).max(1.0) {
                         values.push((l + r) / 2.0);
                     }
                 }
                 _ => continue,
             }
         } else if from_left {
-            if let Ok(v) = eval_at(expression, variable, approach_value - h) {
-                values.push(v);
+            match eval_at(expression, variable, approach_value - h) {
+                Ok(value) if value.is_finite() => values.push(value),
+                _ => {}
             }
         } else if from_right {
-            if let Ok(v) = eval_at(expression, variable, approach_value + h) {
-                values.push(v);
+            match eval_at(expression, variable, approach_value + h) {
+                Ok(value) if value.is_finite() => values.push(value),
+                _ => {}
             }
         }
     }
@@ -376,13 +538,16 @@ pub fn compute_limit(
     }
 
     // Check convergence
-    let last = *values.last().unwrap();
+    let Some(&last) = values.last() else {
+        return CalculusResult::error("Could not compute a finite limit");
+    };
     let second_last = values
         .get(values.len().saturating_sub(2))
         .copied()
         .unwrap_or(last);
 
-    if (last - second_last).abs() < 1e-6 {
+    let tolerance = 1e-6 * last.abs().max(second_last.abs()).max(1.0);
+    if last.is_finite() && second_last.is_finite() && (last - second_last).abs() <= tolerance {
         CalculusResult::value(last)
     } else if last.is_infinite() {
         CalculusResult::with_both(last, if last > 0.0 { "+∞" } else { "-∞" })
@@ -397,7 +562,14 @@ pub fn taylor_coefficients(
     variable: &str,
     around: f64,
     num_terms: u32,
-) -> Vec<f64> {
+) -> TaylorSeriesResult {
+    if !around.is_finite() {
+        return TaylorSeriesResult::error("Taylor expansion point must be finite");
+    }
+    if !(1..=13).contains(&num_terms) {
+        return TaylorSeriesResult::error("Taylor series must request between 1 and 13 terms");
+    }
+
     let mut coeffs = Vec::new();
     let mut factorial = 1.0_f64;
 
@@ -407,14 +579,23 @@ pub fn taylor_coefficients(
         }
 
         let deriv = differentiate(expression, variable, around, n);
-        if deriv.success {
-            coeffs.push(deriv.value / factorial);
-        } else {
-            coeffs.push(f64::NAN);
+        if !deriv.success || !deriv.value.is_finite() {
+            return TaylorSeriesResult::error(
+                &deriv
+                    .error
+                    .unwrap_or_else(|| format!("Derivative of order {n} is not finite")),
+            );
         }
+        let coefficient = deriv.value / factorial;
+        if !coefficient.is_finite() {
+            return TaylorSeriesResult::error(
+                format!("Taylor coefficient {n} is not finite").as_str(),
+            );
+        }
+        coeffs.push(coefficient);
     }
 
-    coeffs
+    TaylorSeriesResult::coefficients(coeffs)
 }
 
 // Partial Differentiation
@@ -425,7 +606,7 @@ fn eval_with_vars(expr: &str, vars: &BTreeMap<String, f64>) -> Result<f64, Strin
     let mut slab = Slab::new();
 
     let compiled = parser
-        .parse(expr, &mut slab.ps)
+        .parse(&preprocess_expression(expr), &mut slab.ps)
         .map_err(|e| format!("Parse error: {:?}", e))?
         .from(&slab.ps)
         .compile(&slab.ps, &mut slab.cs);
@@ -443,6 +624,12 @@ pub fn partial_derivative(
     point: Vec<(&str, f64)>,
     order: u32,
 ) -> CalculusResult {
+    if order > 12 {
+        return CalculusResult::error("Derivative order must be at most 12");
+    }
+    if point.iter().any(|(_, value)| !value.is_finite()) {
+        return CalculusResult::error("Evaluation point values must be finite");
+    }
     if order == 0 {
         let vars: BTreeMap<String, f64> = point.iter().map(|(k, v)| (k.to_string(), *v)).collect();
         match eval_with_vars(expression, &vars) {
@@ -453,13 +640,11 @@ pub fn partial_derivative(
 
     let h = 1e-6;
     let mut vars: BTreeMap<String, f64> = point.iter().map(|(k, v)| (k.to_string(), *v)).collect();
+    let Some(&original) = vars.get(variable) else {
+        return CalculusResult::error(&format!("Variable '{variable}' is missing from the point"));
+    };
 
     if order == 1 {
-        let original = *vars
-            .get(variable)
-            .ok_or("Variable not found")
-            .unwrap_or(&0.0);
-
         // f(x+h)
         vars.insert(variable.to_string(), original + h);
         let f_plus = match eval_with_vars(expression, &vars) {
@@ -477,11 +662,6 @@ pub fn partial_derivative(
         let derivative = (f_plus - f_minus) / (2.0 * h);
         CalculusResult::value(derivative)
     } else if order == 2 {
-        let original = *vars
-            .get(variable)
-            .ok_or("Variable not found")
-            .unwrap_or(&0.0);
-
         // f(x+h)
         vars.insert(variable.to_string(), original + h);
         let f_plus = match eval_with_vars(expression, &vars) {
@@ -547,11 +727,21 @@ pub fn mixed_partial_derivative(
     var2: &str,
     point: Vec<(&str, f64)>,
 ) -> CalculusResult {
+    if var1 == var2 {
+        return CalculusResult::error("Mixed partial variables must be distinct");
+    }
+    if point.iter().any(|(_, value)| !value.is_finite()) {
+        return CalculusResult::error("Evaluation point values must be finite");
+    }
     let h = 1e-5;
     let vars: BTreeMap<String, f64> = point.iter().map(|(k, v)| (k.to_string(), *v)).collect();
 
-    let x0 = *vars.get(var1).unwrap_or(&0.0);
-    let y0 = *vars.get(var2).unwrap_or(&0.0);
+    let Some(&x0) = vars.get(var1) else {
+        return CalculusResult::error(&format!("Variable '{var1}' is missing from the point"));
+    };
+    let Some(&y0) = vars.get(var2) else {
+        return CalculusResult::error(&format!("Variable '{var2}' is missing from the point"));
+    };
 
     // ∂²f/∂x∂y ≈ [f(x+h,y+h) - f(x+h,y-h) - f(x-h,y+h) + f(x-h,y-h)] / (4h²)
     let mut v_pp = vars.clone();
@@ -591,19 +781,36 @@ pub fn mixed_partial_derivative(
     CalculusResult::value(mixed)
 }
 
-/// Gradient vector (all first partial derivatives)
-pub fn gradient(expression: &str, variables: &[&str], point: Vec<(&str, f64)>) -> Vec<f64> {
-    variables
-        .iter()
-        .map(|var| {
-            let result = partial_derivative(expression, var, point.clone(), 1);
-            if result.success {
-                result.value
-            } else {
-                f64::NAN
-            }
-        })
-        .collect()
+/// Gradient vector (all first partial derivatives) in the requested variable order.
+pub fn gradient(expression: &str, variables: &[&str], point: Vec<(&str, f64)>) -> GradientResult {
+    if variables.is_empty() || variables.iter().any(|variable| variable.is_empty()) {
+        return GradientResult::error("At least one non-empty variable is required");
+    }
+    if point.iter().any(|(_, value)| !value.is_finite()) {
+        return GradientResult::error("Evaluation point values must be finite");
+    }
+    for (index, variable) in variables.iter().enumerate() {
+        if variables[..index].contains(variable) {
+            return GradientResult::error(&format!("Variable '{variable}' is duplicated"));
+        }
+    }
+
+    let mut values = Vec::with_capacity(variables.len());
+    for &variable in variables {
+        let result = partial_derivative(expression, variable, point.clone(), 1);
+        if !result.success {
+            return GradientResult::error(&result.error.unwrap_or_else(|| {
+                format!("Could not compute partial derivative for '{variable}'")
+            }));
+        }
+        if !result.value.is_finite() {
+            return GradientResult::error(&format!(
+                "Partial derivative for '{variable}' is not finite"
+            ));
+        }
+        values.push(result.value);
+    }
+    GradientResult::values(values)
 }
 
 // Multiple Integration
@@ -621,11 +828,22 @@ pub fn double_integral(
     y_max: f64,
     num_intervals: u32,
 ) -> CalculusResult {
-    if x_min >= x_max || y_min >= y_max {
+    if x_var == y_var {
+        return CalculusResult::error("Integration variables must be distinct");
+    }
+    if ![x_min, x_max, y_min, y_max]
+        .iter()
+        .all(|bound| bound.is_finite())
+        || x_min >= x_max
+        || y_min >= y_max
+    {
         return CalculusResult::error("Lower bounds must be less than upper bounds");
     }
 
     let n = if num_intervals < 4 { 50 } else { num_intervals };
+    if n > 500 {
+        return CalculusResult::error("Too many double-integration intervals per axis (max 500)");
+    }
     let n = if n % 2 == 1 { n + 1 } else { n }; // Must be even for Simpson's
 
     let hx = (x_max - x_min) / n as f64;
@@ -686,7 +904,16 @@ pub fn triple_integral(
     z_max: f64,
     num_intervals: u32,
 ) -> CalculusResult {
-    if x_min >= x_max || y_min >= y_max || z_min >= z_max {
+    if x_var == y_var || x_var == z_var || y_var == z_var {
+        return CalculusResult::error("Integration variables must be distinct");
+    }
+    if ![x_min, x_max, y_min, y_max, z_min, z_max]
+        .iter()
+        .all(|bound| bound.is_finite())
+        || x_min >= x_max
+        || y_min >= y_max
+        || z_min >= z_max
+    {
         return CalculusResult::error("Lower bounds must be less than upper bounds");
     }
 
@@ -764,7 +991,7 @@ pub fn line_integral(
     t_max: f64,
     num_intervals: u32,
 ) -> CalculusResult {
-    if t_min >= t_max {
+    if !t_min.is_finite() || !t_max.is_finite() || t_min >= t_max {
         return CalculusResult::error("t_min must be less than t_max");
     }
 
@@ -773,6 +1000,9 @@ pub fn line_integral(
     } else {
         num_intervals
     };
+    if n > 1_000_000 {
+        return CalculusResult::error("Too many line-integral intervals (max 1000000)");
+    }
     let h = (t_max - t_min) / n as f64;
 
     let mut sum = 0.0;
@@ -802,10 +1032,26 @@ pub fn line_integral(
         };
 
         // Compute ds = sqrt(dx² + dy²)
-        let x1 = eval_at(x_param, t_var, t).unwrap_or(0.0);
-        let x2 = eval_at(x_param, t_var, t_next).unwrap_or(0.0);
-        let y1 = eval_at(y_param, t_var, t).unwrap_or(0.0);
-        let y2 = eval_at(y_param, t_var, t_next).unwrap_or(0.0);
+        let x1 = match eval_at(x_param, t_var, t) {
+            Ok(value) if value.is_finite() => value,
+            Ok(_) => return CalculusResult::error("Path returned a non-finite value"),
+            Err(error) => return CalculusResult::error(&error),
+        };
+        let x2 = match eval_at(x_param, t_var, t_next) {
+            Ok(value) if value.is_finite() => value,
+            Ok(_) => return CalculusResult::error("Path returned a non-finite value"),
+            Err(error) => return CalculusResult::error(&error),
+        };
+        let y1 = match eval_at(y_param, t_var, t) {
+            Ok(value) if value.is_finite() => value,
+            Ok(_) => return CalculusResult::error("Path returned a non-finite value"),
+            Err(error) => return CalculusResult::error(&error),
+        };
+        let y2 = match eval_at(y_param, t_var, t_next) {
+            Ok(value) if value.is_finite() => value,
+            Ok(_) => return CalculusResult::error("Path returned a non-finite value"),
+            Err(error) => return CalculusResult::error(&error),
+        };
 
         let ds = ((x2 - x1).powi(2) + (y2 - y1).powi(2)).sqrt();
         sum += f_val * ds;

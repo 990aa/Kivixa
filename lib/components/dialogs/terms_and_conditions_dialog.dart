@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/terms_and_conditions_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A dialog that displays Terms and Conditions for first-time users
 class TermsAndConditionsDialog extends StatefulWidget {

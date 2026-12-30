@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Algebra tab - Matrix operations, complex numbers, equation solving
 /// Features: Dynamic matrices, equation solver, system of linear equations

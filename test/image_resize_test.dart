@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('Test resized image dimensions', () {

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:collapsible/collapsible.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/home/export_note_button.dart';
 import 'package:kivixa/components/home/masonry_files.dart';
@@ -15,6 +14,7 @@ import 'package:kivixa/data/routes.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/pages/editor/editor.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RecentPage extends StatefulWidget {
   const RecentPage({super.key});

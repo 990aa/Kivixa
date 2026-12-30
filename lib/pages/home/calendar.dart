@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/calendar_storage.dart';
 import 'package:kivixa/data/models/calendar_event.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/services/notification_service.dart';
 import 'package:kivixa/services/sleep_wake_controller.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 enum CalendarView { month, week, day, year }

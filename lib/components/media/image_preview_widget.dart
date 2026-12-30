@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/models/media_element.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/services/media_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget for displaying large images in a scrollable preview container.
 ///

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/split_screen/split_screen.dart';
 import 'package:kivixa/data/routes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A full-screen split view page for working with two files simultaneously
 class SplitScreenPage extends StatefulWidget {

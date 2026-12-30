@@ -2,9 +2,9 @@
 //
 // Tests for the resizable/draggable floating window component.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/overlay/floating_window.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('FloatingWindow', () {

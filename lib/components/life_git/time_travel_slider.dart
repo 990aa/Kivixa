@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/life_git/life_git.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A time travel slider widget that allows navigating through file history
 class TimeTravelSlider extends StatefulWidget {

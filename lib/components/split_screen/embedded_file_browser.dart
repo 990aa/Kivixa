@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An embedded file browser for selecting files in split screen view
 class EmbeddedFileBrowser extends StatefulWidget {

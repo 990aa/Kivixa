@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Replaces the back button as the
 /// [AppBar.leading] widget in the [AppBar]

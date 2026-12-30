@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/settings/update_manager.dart';
 import 'package:kivixa/data/flavor_config.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('getLatestDownloadUrl', () {

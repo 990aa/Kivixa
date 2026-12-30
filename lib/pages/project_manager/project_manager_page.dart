@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/data/calendar_storage.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/data/models/project.dart';
 import 'package:kivixa/data/project_storage.dart';
 import 'package:kivixa/data/routes.dart';
 import 'package:kivixa/services/notification_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Generates a random unique color for projects using HSL for vibrant colors
 Color generateRandomProjectColor() {

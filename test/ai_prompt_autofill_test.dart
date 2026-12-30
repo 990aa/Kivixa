@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/ai/chat_interface.dart';
 import 'package:kivixa/components/ai/mcp_chat_controller.dart';
@@ -10,6 +9,7 @@ import 'package:kivixa/services/ai/chat_attachment_service.dart';
 import 'package:kivixa/services/ai/inference_service.dart';
 import 'package:kivixa/services/ai/mcp_service.dart';
 import 'package:kivixa/services/ai/model_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FakeInferenceGateway implements ChatInferenceGateway {
   final response = 'stubbed-response';

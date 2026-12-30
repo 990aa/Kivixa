@@ -66,6 +66,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   double dco_decode_f_64(dynamic raw);
 
   @protected
+  GradientResult dco_decode_gradient_result(dynamic raw);
+
+  @protected
   GraphPoint dco_decode_graph_point(dynamic raw);
 
   @protected
@@ -114,6 +117,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   MatrixResult dco_decode_matrix_result(dynamic raw);
 
   @protected
+  NumberConversionResult dco_decode_number_conversion_result(dynamic raw);
+
+  @protected
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
@@ -146,6 +152,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
 
   @protected
   StatisticsResult dco_decode_statistics_result(dynamic raw);
+
+  @protected
+  TaylorSeriesResult dco_decode_taylor_series_result(dynamic raw);
 
   @protected
   int dco_decode_u_32(dynamic raw);
@@ -209,6 +218,9 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
+  GradientResult sse_decode_gradient_result(SseDeserializer deserializer);
+
+  @protected
   GraphPoint sse_decode_graph_point(SseDeserializer deserializer);
 
   @protected
@@ -269,6 +281,11 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   MatrixResult sse_decode_matrix_result(SseDeserializer deserializer);
 
   @protected
+  NumberConversionResult sse_decode_number_conversion_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
@@ -305,6 +322,11 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
 
   @protected
   StatisticsResult sse_decode_statistics_result(SseDeserializer deserializer);
+
+  @protected
+  TaylorSeriesResult sse_decode_taylor_series_result(
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
@@ -607,6 +629,16 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   }
 
   @protected
+  void cst_api_fill_to_wire_gradient_result(
+    GradientResult apiObj,
+    wire_cst_gradient_result wireObj,
+  ) {
+    wireObj.success = cst_encode_bool(apiObj.success);
+    wireObj.values = cst_encode_list_prim_f_64_strict(apiObj.values);
+    wireObj.error = cst_encode_opt_String(apiObj.error);
+  }
+
+  @protected
   void cst_api_fill_to_wire_graph_point(
     GraphPoint apiObj,
     wire_cst_graph_point wireObj,
@@ -673,6 +705,16 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   }
 
   @protected
+  void cst_api_fill_to_wire_number_conversion_result(
+    NumberConversionResult apiObj,
+    wire_cst_number_conversion_result wireObj,
+  ) {
+    wireObj.success = cst_encode_bool(apiObj.success);
+    wireObj.value = cst_encode_String(apiObj.value);
+    wireObj.error = cst_encode_opt_String(apiObj.error);
+  }
+
+  @protected
   void cst_api_fill_to_wire_record_f_64_f_64(
     (double, double) apiObj,
     wire_cst_record_f_64_f_64 wireObj,
@@ -731,6 +773,18 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   ) {
     wireObj.success = cst_encode_bool(apiObj.success);
     wireObj.values = cst_encode_list_record_string_f_64(apiObj.values);
+    wireObj.error = cst_encode_opt_String(apiObj.error);
+  }
+
+  @protected
+  void cst_api_fill_to_wire_taylor_series_result(
+    TaylorSeriesResult apiObj,
+    wire_cst_taylor_series_result wireObj,
+  ) {
+    wireObj.success = cst_encode_bool(apiObj.success);
+    wireObj.coefficients = cst_encode_list_prim_f_64_strict(
+      apiObj.coefficients,
+    );
     wireObj.error = cst_encode_opt_String(apiObj.error);
   }
 
@@ -820,6 +874,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
+  void sse_encode_gradient_result(
+    GradientResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_graph_point(GraphPoint self, SseSerializer serializer);
 
   @protected
@@ -904,6 +964,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   void sse_encode_matrix_result(MatrixResult self, SseSerializer serializer);
 
   @protected
+  void sse_encode_number_conversion_result(
+    NumberConversionResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
@@ -951,6 +1017,12 @@ abstract class MathRustLibApiImplPlatform extends BaseApiImpl<MathRustLibWire> {
   @protected
   void sse_encode_statistics_result(
     StatisticsResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_taylor_series_result(
+    TaylorSeriesResult self,
     SseSerializer serializer,
   );
 
@@ -1245,6 +1317,38 @@ class MathRustLibWire implements BaseWire {
           double,
         )
       >();
+
+  void wire__crate__api__chi_squared_independence_test(
+    int port_,
+    ffi.Pointer<wire_cst_list_list_prim_f_64_strict> observed,
+    double alpha,
+  ) {
+    return _wire__crate__api__chi_squared_independence_test(
+      port_,
+      observed,
+      alpha,
+    );
+  }
+
+  late final _wire__crate__api__chi_squared_independence_testPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Int64,
+            ffi.Pointer<wire_cst_list_list_prim_f_64_strict>,
+            ffi.Double,
+          )
+        >
+      >('frbgen_kivixa_wire__crate__api__chi_squared_independence_test');
+  late final _wire__crate__api__chi_squared_independence_test =
+      _wire__crate__api__chi_squared_independence_testPtr
+          .asFunction<
+            void Function(
+              int,
+              ffi.Pointer<wire_cst_list_list_prim_f_64_strict>,
+              double,
+            )
+          >();
 
   void wire__crate__api__chi_squared_test(
     int port_,
@@ -3290,6 +3394,25 @@ final class wire_cst_expression_result extends ffi.Struct {
     ..ref.formatted = formatted;
 }
 
+final class wire_cst_gradient_result extends ffi.Struct {
+  @ffi.Bool()
+  external bool success;
+
+  external ffi.Pointer<wire_cst_list_prim_f_64_strict> values;
+
+  external ffi.Pointer<wire_cst_list_prim_u_8_strict> error;
+
+  static ffi.Pointer<wire_cst_gradient_result> $allocate(
+    ffi.Allocator $allocator, {
+    required bool success,
+    required ffi.Pointer<wire_cst_list_prim_f_64_strict> values,
+    required ffi.Pointer<wire_cst_list_prim_u_8_strict> error,
+  }) => $allocator<wire_cst_gradient_result>()
+    ..ref.success = success
+    ..ref.values = values
+    ..ref.error = error;
+}
+
 final class wire_cst_graph_point extends ffi.Struct {
   @ffi.Double()
   external double x;
@@ -3596,6 +3719,25 @@ final class wire_cst_matrix_result extends ffi.Struct {
     ..ref.error = error;
 }
 
+final class wire_cst_number_conversion_result extends ffi.Struct {
+  @ffi.Bool()
+  external bool success;
+
+  external ffi.Pointer<wire_cst_list_prim_u_8_strict> value;
+
+  external ffi.Pointer<wire_cst_list_prim_u_8_strict> error;
+
+  static ffi.Pointer<wire_cst_number_conversion_result> $allocate(
+    ffi.Allocator $allocator, {
+    required bool success,
+    required ffi.Pointer<wire_cst_list_prim_u_8_strict> value,
+    required ffi.Pointer<wire_cst_list_prim_u_8_strict> error,
+  }) => $allocator<wire_cst_number_conversion_result>()
+    ..ref.success = success
+    ..ref.value = value
+    ..ref.error = error;
+}
+
 final class wire_cst_record_f_64_f_64 extends ffi.Struct {
   @ffi.Double()
   external double field0;
@@ -3714,6 +3856,25 @@ final class wire_cst_statistics_result extends ffi.Struct {
   }) => $allocator<wire_cst_statistics_result>()
     ..ref.success = success
     ..ref.values = values
+    ..ref.error = error;
+}
+
+final class wire_cst_taylor_series_result extends ffi.Struct {
+  @ffi.Bool()
+  external bool success;
+
+  external ffi.Pointer<wire_cst_list_prim_f_64_strict> coefficients;
+
+  external ffi.Pointer<wire_cst_list_prim_u_8_strict> error;
+
+  static ffi.Pointer<wire_cst_taylor_series_result> $allocate(
+    ffi.Allocator $allocator, {
+    required bool success,
+    required ffi.Pointer<wire_cst_list_prim_f_64_strict> coefficients,
+    required ffi.Pointer<wire_cst_list_prim_u_8_strict> error,
+  }) => $allocator<wire_cst_taylor_series_result>()
+    ..ref.success = success
+    ..ref.coefficients = coefficients
     ..ref.error = error;
 }
 

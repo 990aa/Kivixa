@@ -1,11 +1,11 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/theming/adaptive_alert_dialog.dart';
 import 'package:kivixa/components/theming/adaptive_switch.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:kivixa/i18n/strings.g.dart';
 import 'package:kivixa/pages/home/settings.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow/stow.dart';
 
 class SettingsColor extends StatefulWidget {

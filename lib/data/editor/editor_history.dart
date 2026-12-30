@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';
 import 'package:kivixa/components/canvas/image/editor_image.dart';
 import 'package:kivixa/data/editor/_color_change.dart';
 import 'package:kivixa/data/editor/page.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EditorHistory {
   static const maxHistoryLength = 100;

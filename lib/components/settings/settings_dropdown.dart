@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/theming/adaptive_toggle_buttons.dart';
 import 'package:kivixa/pages/home/settings.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stow/stow.dart';
 
 class SettingsDropdown<T> extends StatefulWidget {

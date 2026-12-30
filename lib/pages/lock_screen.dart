@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kivixa/services/app_lock_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lock screen that appears when app lock is enabled.
 /// User must enter correct PIN to access the app.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tools tab - Unit conversion
 /// Note: Constants are now in the General tab

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/quick_notes/quick_note_canvas.dart';
 import 'package:kivixa/services/quick_notes/quick_notes_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A compact inline quick notes widget for the sidebar/browse page.
 /// Shows all quick notes side by side with newest on the left.

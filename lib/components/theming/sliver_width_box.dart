@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SliverWidthBox extends StatelessWidget {
   const SliverWidthBox({super.key, required this.width, required this.sliver});

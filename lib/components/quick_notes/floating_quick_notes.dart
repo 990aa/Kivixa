@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/quick_notes/quick_note_canvas.dart';
 import 'package:kivixa/services/quick_notes/quick_notes_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A floating quick notes window that can be shown as an overlay.
 class FloatingQuickNotes extends StatefulWidget {

@@ -264,7 +264,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "ly",
         UnitDef {
             category: "length",
-            to_base: 9.461e15,
+            to_base: 9.4607304725808e15,
             offset: 0.0,
         },
     );
@@ -272,7 +272,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "lightyear",
         UnitDef {
             category: "length",
-            to_base: 9.461e15,
+            to_base: 9.4607304725808e15,
             offset: 0.0,
         },
     );
@@ -280,7 +280,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "au",
         UnitDef {
             category: "length",
-            to_base: 1.496e11,
+            to_base: 149_597_870_700.0,
             offset: 0.0,
         },
     );
@@ -688,7 +688,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "acre",
         UnitDef {
             category: "area",
-            to_base: 4046.86,
+            to_base: 4046.8564224,
             offset: 0.0,
         },
     );
@@ -696,7 +696,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "sqft",
         UnitDef {
             category: "area",
-            to_base: 0.092903,
+            to_base: 0.09290304,
             offset: 0.0,
         },
     );
@@ -712,7 +712,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "sqmi",
         UnitDef {
             category: "area",
-            to_base: 2.59e6,
+            to_base: 2_589_988.110336,
             offset: 0.0,
         },
     );
@@ -778,7 +778,23 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "gal",
         UnitDef {
             category: "volume",
-            to_base: 0.00378541,
+            to_base: 0.003785411784,
+            offset: 0.0,
+        },
+    );
+    m.insert(
+        "gal_us",
+        UnitDef {
+            category: "volume",
+            to_base: 0.003785411784,
+            offset: 0.0,
+        },
+    );
+    m.insert(
+        "gal_imp",
+        UnitDef {
+            category: "volume",
+            to_base: 0.00454609,
             offset: 0.0,
         },
     );
@@ -786,7 +802,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "gallon",
         UnitDef {
             category: "volume",
-            to_base: 0.00378541,
+            to_base: 0.003785411784,
             offset: 0.0,
         },
     );
@@ -794,7 +810,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "qt",
         UnitDef {
             category: "volume",
-            to_base: 0.000946353,
+            to_base: 0.000946352946,
             offset: 0.0,
         },
     );
@@ -802,7 +818,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "quart",
         UnitDef {
             category: "volume",
-            to_base: 0.000946353,
+            to_base: 0.000946352946,
             offset: 0.0,
         },
     );
@@ -810,7 +826,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "pt",
         UnitDef {
             category: "volume",
-            to_base: 0.000473176,
+            to_base: 0.000473176473,
             offset: 0.0,
         },
     );
@@ -818,7 +834,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "pint",
         UnitDef {
             category: "volume",
-            to_base: 0.000473176,
+            to_base: 0.000473176473,
             offset: 0.0,
         },
     );
@@ -826,7 +842,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "cup",
         UnitDef {
             category: "volume",
-            to_base: 0.000236588,
+            to_base: 0.0002365882365,
             offset: 0.0,
         },
     );
@@ -834,7 +850,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "floz",
         UnitDef {
             category: "volume",
-            to_base: 2.9574e-5,
+            to_base: 2.95735295625e-5,
             offset: 0.0,
         },
     );
@@ -842,7 +858,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "tbsp",
         UnitDef {
             category: "volume",
-            to_base: 1.4787e-5,
+            to_base: 1.478676478125e-5,
             offset: 0.0,
         },
     );
@@ -850,7 +866,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "tsp",
         UnitDef {
             category: "volume",
-            to_base: 4.9289e-6,
+            to_base: 4.92892159375e-6,
             offset: 0.0,
         },
     );
@@ -876,7 +892,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kph",
         UnitDef {
             category: "speed",
-            to_base: 0.277778,
+            to_base: 1.0 / 3.6,
             offset: 0.0,
         },
     );
@@ -884,7 +900,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "km/h",
         UnitDef {
             category: "speed",
-            to_base: 0.277778,
+            to_base: 1.0 / 3.6,
             offset: 0.0,
         },
     );
@@ -892,7 +908,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kmh",
         UnitDef {
             category: "speed",
-            to_base: 0.277778,
+            to_base: 1.0 / 3.6,
             offset: 0.0,
         },
     );
@@ -908,7 +924,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "knot",
         UnitDef {
             category: "speed",
-            to_base: 0.514444,
+            to_base: 1852.0 / 3600.0,
             offset: 0.0,
         },
     );
@@ -916,7 +932,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kn",
         UnitDef {
             category: "speed",
-            to_base: 0.514444,
+            to_base: 1852.0 / 3600.0,
             offset: 0.0,
         },
     );
@@ -1014,7 +1030,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "psi",
         UnitDef {
             category: "pressure",
-            to_base: 6894.76,
+            to_base: 6894.757293168,
             offset: 0.0,
         },
     );
@@ -1022,7 +1038,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "torr",
         UnitDef {
             category: "pressure",
-            to_base: 133.322,
+            to_base: 101325.0 / 760.0,
             offset: 0.0,
         },
     );
@@ -1030,7 +1046,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "mmhg",
         UnitDef {
             category: "pressure",
-            to_base: 133.322,
+            to_base: 101325.0 / 760.0,
             offset: 0.0,
         },
     );
@@ -1112,7 +1128,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "ev",
         UnitDef {
             category: "energy",
-            to_base: 1.602e-19,
+            to_base: 1.602176634e-19,
             offset: 0.0,
         },
     );
@@ -1120,7 +1136,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "btu",
         UnitDef {
             category: "energy",
-            to_base: 1055.06,
+            to_base: 1055.05585262,
             offset: 0.0,
         },
     );
@@ -1170,7 +1186,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "hp",
         UnitDef {
             category: "power",
-            to_base: 745.7,
+            to_base: 745.6998715822702,
             offset: 0.0,
         },
     );
@@ -1178,7 +1194,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "horsepower",
         UnitDef {
             category: "power",
-            to_base: 745.7,
+            to_base: 745.6998715822702,
             offset: 0.0,
         },
     );
@@ -1204,7 +1220,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kb",
         UnitDef {
             category: "data",
-            to_base: 1024.0,
+            to_base: 1000.0,
             offset: 0.0,
         },
     );
@@ -1212,7 +1228,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kilobyte",
         UnitDef {
             category: "data",
-            to_base: 1024.0,
+            to_base: 1000.0,
             offset: 0.0,
         },
     );
@@ -1220,7 +1236,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "mb",
         UnitDef {
             category: "data",
-            to_base: 1048576.0,
+            to_base: 1e6,
             offset: 0.0,
         },
     );
@@ -1228,7 +1244,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "megabyte",
         UnitDef {
             category: "data",
-            to_base: 1048576.0,
+            to_base: 1e6,
             offset: 0.0,
         },
     );
@@ -1236,7 +1252,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "gb",
         UnitDef {
             category: "data",
-            to_base: 1073741824.0,
+            to_base: 1e9,
             offset: 0.0,
         },
     );
@@ -1244,7 +1260,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "gigabyte",
         UnitDef {
             category: "data",
-            to_base: 1073741824.0,
+            to_base: 1e9,
             offset: 0.0,
         },
     );
@@ -1252,7 +1268,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "tb",
         UnitDef {
             category: "data",
-            to_base: 1099511627776.0,
+            to_base: 1e12,
             offset: 0.0,
         },
     );
@@ -1260,7 +1276,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "terabyte",
         UnitDef {
             category: "data",
-            to_base: 1099511627776.0,
+            to_base: 1e12,
             offset: 0.0,
         },
     );
@@ -1268,10 +1284,31 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "pb",
         UnitDef {
             category: "data",
-            to_base: 1125899906842624.0,
+            to_base: 1e15,
             offset: 0.0,
         },
     );
+    for (name, factor) in [
+        ("kib", 1024.0),
+        ("kibibyte", 1024.0),
+        ("mib", 1_048_576.0),
+        ("mebibyte", 1_048_576.0),
+        ("gib", 1_073_741_824.0),
+        ("gibibyte", 1_073_741_824.0),
+        ("tib", 1_099_511_627_776.0),
+        ("tebibyte", 1_099_511_627_776.0),
+        ("pib", 1_125_899_906_842_624.0),
+        ("pebibyte", 1_125_899_906_842_624.0),
+    ] {
+        m.insert(
+            name,
+            UnitDef {
+                category: "data",
+                to_base: factor,
+                offset: 0.0,
+            },
+        );
+    }
     m.insert(
         "bit",
         UnitDef {
@@ -1284,7 +1321,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "kbit",
         UnitDef {
             category: "data",
-            to_base: 128.0,
+            to_base: 125.0,
             offset: 0.0,
         },
     );
@@ -1292,7 +1329,7 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "mbit",
         UnitDef {
             category: "data",
-            to_base: 131072.0,
+            to_base: 125_000.0,
             offset: 0.0,
         },
     );
@@ -1300,10 +1337,24 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
         "gbit",
         UnitDef {
             category: "data",
-            to_base: 134217728.0,
+            to_base: 125_000_000.0,
             offset: 0.0,
         },
     );
+    for (name, factor) in [
+        ("kibit", 128.0),
+        ("mebit", 131_072.0),
+        ("gibit", 134_217_728.0),
+    ] {
+        m.insert(
+            name,
+            UnitDef {
+                category: "data",
+                to_base: factor,
+                offset: 0.0,
+            },
+        );
+    }
 
     // Angle - base: radian
     m.insert(
@@ -1392,6 +1443,10 @@ static UNITS: Lazy<HashMap<&'static str, UnitDef>> = Lazy::new(|| {
 
 /// Convert between units
 pub fn convert_unit(value: f64, from_unit: &str, to_unit: &str) -> UnitResult {
+    if !value.is_finite() {
+        return UnitResult::error("Conversion value must be finite");
+    }
+
     let from = from_unit.to_lowercase();
     let to = to_unit.to_lowercase();
 
@@ -1416,6 +1471,9 @@ pub fn convert_unit(value: f64, from_unit: &str, to_unit: &str) -> UnitResult {
     if from_def.category == "temperature" {
         let kelvin = convert_to_kelvin(value, &from);
         let result = convert_from_kelvin(kelvin, &to);
+        if !result.is_finite() {
+            return UnitResult::error("Unit conversion overflowed");
+        }
         let formula = format!("{} {} = {} {}", value, from_unit, result, to_unit);
         return UnitResult::converted(result, from_unit, to_unit, &formula);
     }
@@ -1423,6 +1481,9 @@ pub fn convert_unit(value: f64, from_unit: &str, to_unit: &str) -> UnitResult {
     // Standard conversion: value -> base -> target
     let base_value = value * from_def.to_base;
     let result = base_value / to_def.to_base;
+    if !result.is_finite() {
+        return UnitResult::error("Unit conversion overflowed");
+    }
 
     let formula = format!("{} {} = {} {}", value, from_unit, result, to_unit);
     UnitResult::converted(result, from_unit, to_unit, &formula)

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:kivixa/services/math/math_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// General tab - Scientific Calculator with Constants & Number Conversion
@@ -154,9 +154,13 @@ class _MathGeneralTabState extends State<MathGeneralTab> {
         _fromBase,
         _toBase,
       );
-      setState(() => _conversionResult = converted);
-    } catch (e) {
-      setState(() => _conversionResult = 'Invalid input for base $_fromBase');
+      setState(() {
+        _conversionResult = converted.success
+            ? converted.value
+            : 'Error: ${converted.error ?? 'Conversion failed'}';
+      });
+    } on StateError catch (error) {
+      setState(() => _conversionResult = 'Error: $error');
     }
   }
 

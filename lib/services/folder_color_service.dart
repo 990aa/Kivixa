@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Service to manage folder colors persistently.
 /// Colors are stored in a JSON file in the app's documents directory.

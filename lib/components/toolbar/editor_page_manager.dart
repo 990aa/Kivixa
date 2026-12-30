@@ -1,11 +1,11 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:kivixa/components/canvas/canvas_gesture_detector.dart';
 import 'package:kivixa/components/canvas/canvas_preview.dart';
 import 'package:kivixa/components/theming/adaptive_icon.dart';
 import 'package:kivixa/data/editor/editor_core_info.dart';
 import 'package:kivixa/data/editor/page.dart';
 import 'package:kivixa/i18n/strings.g.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EditorPageManager extends StatefulWidget {
   const EditorPageManager({

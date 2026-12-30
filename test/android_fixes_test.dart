@@ -6,12 +6,12 @@
 // 3. Floating hub menu display and animation
 // 4. File type tracking for browse filtering (KivixaFileType)
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/components/navbar/horizontal_navbar.dart';
 import 'package:kivixa/components/settings/update_manager.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/data/kivixa_version.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

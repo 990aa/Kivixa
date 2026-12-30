@@ -5,12 +5,11 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:kivixa/components/ai/knowledge_graph_painter.dart';
-
 // Flutter Rust Bridge generated imports
 import 'package:kivixa/src/rust/api.dart' as native;
 import 'package:kivixa/src/rust/streaming.dart' show NodePosition;
+import 'package:material_ui/material_ui.dart';
 
 /// Whether Flutter Rust Bridge bindings are available
 const kRustBridgeAvailable = true;

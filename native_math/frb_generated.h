@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
-
+// EXTRA BEGIN
 typedef struct DartCObject *WireSyncRust2DartDco;
 typedef struct WireSyncRust2DartSse {
   uint8_t *ptr;
@@ -165,6 +165,12 @@ typedef struct wire_cst_expression_result {
   struct wire_cst_list_prim_u_8_strict *formatted;
 } wire_cst_expression_result;
 
+typedef struct wire_cst_gradient_result {
+  bool success;
+  struct wire_cst_list_prim_f_64_strict *values;
+  struct wire_cst_list_prim_u_8_strict *error;
+} wire_cst_gradient_result;
+
 typedef struct wire_cst_graph_result {
   bool success;
   struct wire_cst_list_graph_point *points;
@@ -193,6 +199,12 @@ typedef struct wire_cst_matrix_decomposition {
   struct wire_cst_list_prim_u_8_strict *error;
 } wire_cst_matrix_decomposition;
 
+typedef struct wire_cst_number_conversion_result {
+  bool success;
+  struct wire_cst_list_prim_u_8_strict *value;
+  struct wire_cst_list_prim_u_8_strict *error;
+} wire_cst_number_conversion_result;
+
 typedef struct wire_cst_record_list_record_f_64_f_64_list_record_f_64_f_64 {
   struct wire_cst_list_record_f_64_f_64 *field0;
   struct wire_cst_list_record_f_64_f_64 *field1;
@@ -219,9 +231,19 @@ typedef struct wire_cst_statistics_result {
   struct wire_cst_list_prim_u_8_strict *error;
 } wire_cst_statistics_result;
 
+typedef struct wire_cst_taylor_series_result {
+  bool success;
+  struct wire_cst_list_prim_f_64_strict *coefficients;
+  struct wire_cst_list_prim_u_8_strict *error;
+} wire_cst_taylor_series_result;
+
 void frbgen_kivixa_wire__crate__api__anova(int64_t port_,
                                            struct wire_cst_list_list_prim_f_64_strict *groups,
                                            double alpha);
+
+void frbgen_kivixa_wire__crate__api__chi_squared_independence_test(int64_t port_,
+                                                                   struct wire_cst_list_list_prim_f_64_strict *observed,
+                                                                   double alpha);
 
 void frbgen_kivixa_wire__crate__api__chi_squared_test(int64_t port_,
                                                       struct wire_cst_list_prim_f_64_loose *observed,
@@ -549,6 +571,7 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_cst_new_list_record_string_f_64);
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_cst_new_list_unit_result);
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_wire__crate__api__anova);
+    dummy_var ^= ((int64_t) (void*) frbgen_kivixa_wire__crate__api__chi_squared_independence_test);
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_wire__crate__api__chi_squared_test);
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_wire__crate__api__complex_convert);
     dummy_var ^= ((int64_t) (void*) frbgen_kivixa_wire__crate__api__complex_operation);

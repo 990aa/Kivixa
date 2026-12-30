@@ -279,15 +279,14 @@ class AIChatController extends ChangeNotifier
     ChatInferenceGateway? inferenceGateway,
     ChatModelGateway? modelGateway,
     ChatContextGateway? contextGateway,
-    String? systemPrompt,
+    this._systemPrompt,
     bool autoInitialize = true,
   }) : _inferenceGateway =
            inferenceGateway ??
            _InferenceServiceGateway(inferenceService ?? InferenceService()),
        _modelGateway =
            modelGateway ?? _ModelManagerGateway(modelManager ?? ModelManager()),
-       _contextGateway = contextGateway ?? const NotesActivityContextGateway(),
-       _systemPrompt = systemPrompt {
+       _contextGateway = contextGateway ?? const NotesActivityContextGateway() {
     if (autoInitialize) {
       unawaited(_initializeModel());
     }

@@ -106,14 +106,12 @@ class MCPChatController extends ChangeNotifier {
     MCPService? mcpService,
     ModelRouterService? modelRouter,
     ChatContextGateway? contextGateway,
-    String? systemPrompt,
-    String? browseDirectory,
+    this._systemPrompt,
+    this._browseDirectory,
   }) : _inferenceService = inferenceService ?? InferenceService(),
        _mcpService = mcpService ?? MCPService.instance,
        _modelRouter = modelRouter ?? ModelRouterService.instance,
-       _contextGateway = contextGateway ?? const NotesActivityContextGateway(),
-       _systemPrompt = systemPrompt,
-       _browseDirectory = browseDirectory {
+       _contextGateway = contextGateway ?? const NotesActivityContextGateway() {
     _initialize();
   }
 

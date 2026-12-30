@@ -1130,11 +1130,10 @@ class _FeatureCard extends StatelessWidget {
 class _McpModelSwitcherController extends ChangeNotifier
     implements ModelSwitcherController {
   _McpModelSwitcherController({
-    required ModelManager modelManager,
+    required this._modelManager,
     InferenceService? inferenceService,
     ModelRouterService? modelRouter,
-  }) : _modelManager = modelManager,
-       _inferenceService = inferenceService ?? InferenceService(),
+  }) : _inferenceService = inferenceService ?? InferenceService(),
        _modelRouter = modelRouter ?? ModelRouterService.instance;
 
   final ModelManager _modelManager;

@@ -34,7 +34,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_to_regexp/path_to_regexp.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:printing/printing.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:window_manager/window_manager.dart';
 import 'package:worker_manager/worker_manager.dart';
 
 Future<void> main(List<String> args) async {
@@ -103,6 +103,18 @@ Future<void> appRunner(List<String> args) async {
   StrokeOptionsExtension.setDefaults();
   Stows.markAsOnMainIsolate();
 
+  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+    final window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      window.titleBarStyle = TitleBarStyle.hidden;
+      window.isWindowControlButtonsVisible = false;
+      window.title = 'Kivixa';
+      if (Platform.isWindows) {
+        window.maximize();
+      }
+    }
+  }
+
   // i18n system removed - using hardcoded English strings
   // LocaleSettings.setLocaleSync(AppLocale.en);
 
@@ -112,30 +124,6 @@ Future<void> appRunner(List<String> args) async {
       await FileManager.init();
       await FolderColorService.instance.initialize();
     }),
-    if (Platform.isWindows) ...[
-      windowManager.ensureInitialized().then((_) async {
-        // Hide native title bar and use custom Flutter title bar
-        await windowManager.setTitleBarStyle(
-          TitleBarStyle.hidden,
-          windowButtonVisibility: false,
-        );
-        // Set window title (for taskbar)
-        await windowManager.setTitle('Kivixa');
-      }),
-      // Enable full screen on desktop (actually maximized to keep window controls)
-      windowManager.maximize(),
-    ],
-    if (Platform.isLinux || Platform.isMacOS) ...[
-      windowManager.ensureInitialized().then((_) async {
-        // Hide native title bar on Linux/macOS too
-        await windowManager.setTitleBarStyle(
-          TitleBarStyle.hidden,
-          windowButtonVisibility: false,
-        );
-        await windowManager.setTitle('Kivixa');
-      }),
-    ],
-
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge),
     workerManager.init(),
     PencilShader.init(),

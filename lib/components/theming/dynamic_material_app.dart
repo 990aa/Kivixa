@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kivixa/components/overlay/global_overlay.dart';
@@ -10,7 +9,7 @@ import 'package:kivixa/components/theming/custom_title_bar.dart';
 import 'package:kivixa/components/theming/kivixa_theme.dart';
 import 'package:kivixa/data/prefs.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:window_manager/window_manager.dart';
 
 class DynamicMaterialApp extends StatefulWidget {
   const DynamicMaterialApp({
@@ -35,7 +34,7 @@ class DynamicMaterialApp extends StatefulWidget {
     if (!updateSystem) return;
 
     if (Platform.isWindows) {
-      windowManager.setFullScreen(value);
+      WindowManager.instance.getCurrent()?.isFullScreen = value;
     } else {
       SystemChrome.setEnabledSystemUIMode(
         value ? SystemUiMode.immersive : SystemUiMode.edgeToEdge,
@@ -52,21 +51,26 @@ class DynamicMaterialApp extends StatefulWidget {
   }
 }
 
-class DynamicMaterialAppState extends State<DynamicMaterialApp>
-    with WindowListener {
+class DynamicMaterialAppState extends State<DynamicMaterialApp> {
+  Window? _window;
+  ListenerId? _windowListenerId;
+
   @override
   void initState() {
+    super.initState();
     stows.appTheme.addListener(onChanged);
     stows.platform.addListener(onChanged);
     stows.accentColor.addListener(onChanged);
 
-    windowManager.addListener(this);
+    _window = WindowManager.instance.getCurrent();
+    final window = _window;
+    if (window != null) {
+      _windowListenerId = window.addListener(_onWindowEvent);
+    }
     SystemChrome.setSystemUIChangeCallback(_onFullscreenChange);
 
     // Update window background color to match theme on startup
     _updateWindowBackgroundColor();
-
-    super.initState();
   }
 
   void onChanged() {
@@ -101,17 +105,15 @@ class DynamicMaterialAppState extends State<DynamicMaterialApp>
     );
 
     // Set the window background color to match the app's surface
-    windowManager.setBackgroundColor(colorScheme.surface);
+    _window?.backgroundColor = colorScheme.surface.toNative();
   }
 
-  @override
-  void onWindowEnterFullScreen() {
-    DynamicMaterialApp.setFullscreen(true, updateSystem: false);
-  }
-
-  @override
-  void onWindowLeaveFullScreen() {
-    DynamicMaterialApp.setFullscreen(false, updateSystem: false);
+  void _onWindowEvent(WindowEvent event) {
+    if (event is WindowEnteredFullScreenEvent) {
+      DynamicMaterialApp.setFullscreen(true, updateSystem: false);
+    } else if (event is WindowExitedFullScreenEvent) {
+      DynamicMaterialApp.setFullscreen(false, updateSystem: false);
+    }
   }
 
   Future<void> _onFullscreenChange(bool systemOverlaysAreVisible) async {
@@ -188,7 +190,10 @@ class DynamicMaterialAppState extends State<DynamicMaterialApp>
     stows.platform.removeListener(onChanged);
     stows.accentColor.removeListener(onChanged);
 
-    windowManager.removeListener(this);
+    final listenerId = _windowListenerId;
+    if (listenerId != null) {
+      _window?.removeListener(listenerId);
+    }
     SystemChrome.setSystemUIChangeCallback(null);
 
     super.dispose();

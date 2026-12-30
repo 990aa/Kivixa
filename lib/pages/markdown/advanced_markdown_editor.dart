@@ -1697,23 +1697,24 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
 
       return markdown_plus.MarkdownBody(
         data: content,
-        styleSheet: markdown_plus.MarkdownStyleSheet.fromTheme(theme).copyWith(
-          p: theme.textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurface,
-            height: 1.6,
-          ),
-          code: theme.textTheme.bodyMedium?.copyWith(
-            fontFamily: 'FiraMono',
-            color: colorScheme.onSurfaceVariant,
-          ),
-          codeblockDecoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(6),
-          ),
-          blockquote: theme.textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-          ),
-        ),
+        styleSheet: markdown_plus.MarkdownStyleSheet.fromMaterialUiTheme(theme)
+            .copyWith(
+              p: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurface,
+                height: 1.6,
+              ),
+              code: theme.textTheme.bodyMedium?.copyWith(
+                fontFamily: 'FiraMono',
+                color: colorScheme.onSurfaceVariant,
+              ),
+              codeblockDecoration: BoxDecoration(
+                color: colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              blockquote: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
         onTapLink: (text, href, title) {
           if (href != null && href.isNotEmpty) {
             log.info('Link tapped: $href');

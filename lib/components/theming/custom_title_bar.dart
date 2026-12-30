@@ -7,7 +7,7 @@ import 'package:kivixa/main.dart';
 import 'package:kivixa/pages/home/home.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_to_regexp/path_to_regexp.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:window_manager/window_manager.dart';
 
 /// A custom title bar that matches the app's theme.
 /// Includes window controls, theme toggle, and settings quick access.
@@ -24,35 +24,42 @@ class CustomTitleBar extends StatefulWidget {
   State<CustomTitleBar> createState() => _CustomTitleBarState();
 }
 
-class _CustomTitleBarState extends State<CustomTitleBar> with WindowListener {
+class _CustomTitleBarState extends State<CustomTitleBar> {
   var _isMaximized = false;
+  Window? _window;
+  ListenerId? _windowListenerId;
 
   @override
   void initState() {
     super.initState();
-    windowManager.addListener(this);
-    _checkMaximized();
+    _window = WindowManager.instance.getCurrent();
+    final window = _window;
+    if (window != null) {
+      _windowListenerId = window.addListener(_onWindowEvent);
+      _checkMaximized();
+    }
   }
 
   @override
   void dispose() {
-    windowManager.removeListener(this);
+    final listenerId = _windowListenerId;
+    if (listenerId != null) {
+      _window?.removeListener(listenerId);
+    }
     super.dispose();
   }
 
-  Future<void> _checkMaximized() async {
-    _isMaximized = await windowManager.isMaximized();
+  void _checkMaximized() {
+    _isMaximized = _window?.isMaximized ?? false;
     if (mounted) setState(() {});
   }
 
-  @override
-  void onWindowMaximize() {
-    setState(() => _isMaximized = true);
-  }
-
-  @override
-  void onWindowUnmaximize() {
-    setState(() => _isMaximized = false);
+  void _onWindowEvent(WindowEvent event) {
+    if (event is WindowMaximizedEvent) {
+      setState(() => _isMaximized = true);
+    } else if (event is WindowRestoredEvent) {
+      setState(() => _isMaximized = false);
+    }
   }
 
   void _toggleTheme() {
@@ -92,12 +99,16 @@ class _CustomTitleBarState extends State<CustomTitleBar> with WindowListener {
         RepaintBoundary(
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onPanStart: (_) => windowManager.startDragging(),
-            onDoubleTap: () async {
-              if (await windowManager.isMaximized()) {
-                await windowManager.unmaximize();
+            onPanStart: (_) {
+              _window?.startDragging();
+            },
+            onDoubleTap: () {
+              final window = _window;
+              if (window == null) return;
+              if (window.isMaximized) {
+                window.unmaximize();
               } else {
-                await windowManager.maximize();
+                window.maximize();
               }
             },
             // OPTIMIZATION: Material widget provides ink splash surface for InkWell children
@@ -234,17 +245,21 @@ class _WindowControls extends StatelessWidget {
         _WindowButton(
           icon: Icons.remove,
           tooltip: 'Minimize',
-          onPressed: () => windowManager.minimize(),
+          onPressed: () {
+            WindowManager.instance.getCurrent()?.minimize();
+          },
           colorScheme: colorScheme,
         ),
         _WindowButton(
           icon: isMaximized ? Icons.filter_none : Icons.crop_square,
           tooltip: isMaximized ? 'Restore' : 'Maximize',
-          onPressed: () async {
+          onPressed: () {
+            final window = WindowManager.instance.getCurrent();
+            if (window == null) return;
             if (isMaximized) {
-              await windowManager.unmaximize();
+              window.unmaximize();
             } else {
-              await windowManager.maximize();
+              window.maximize();
             }
           },
           colorScheme: colorScheme,
@@ -252,7 +267,9 @@ class _WindowControls extends StatelessWidget {
         _WindowButton(
           icon: Icons.close,
           tooltip: 'Close',
-          onPressed: () => windowManager.close(),
+          onPressed: () {
+            WindowManager.instance.getCurrent()?.close();
+          },
           colorScheme: colorScheme,
           isClose: true,
         ),

@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:kivixa/components/canvas/_circle_stroke.dart';
 import 'package:kivixa/components/canvas/_rectangle_stroke.dart';
 import 'package:kivixa/components/canvas/_stroke.dart';

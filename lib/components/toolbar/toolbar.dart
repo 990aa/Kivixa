@@ -275,21 +275,12 @@ class _ToolbarState extends State<Toolbar> {
       ValueListenableBuilder(
         valueListenable: widget.quillFocus,
         builder: (context, quill, _) {
-          final baseButtonStyle =
-              IconButtonTheme.of(context).style ?? const ButtonStyle();
-
           final iconTheme = QuillIconTheme(
             iconButtonUnselectedData: IconButtonData(
-              style: baseButtonStyle.copyWith(
-                backgroundColor: WidgetStateProperty.all(Colors.transparent),
-                foregroundColor: WidgetStateProperty.all(colorScheme.primary),
-              ),
+              color: colorScheme.primary,
             ),
             iconButtonSelectedData: IconButtonData(
-              style: baseButtonStyle.copyWith(
-                backgroundColor: WidgetStateProperty.all(colorScheme.primary),
-                foregroundColor: WidgetStateProperty.all(colorScheme.onPrimary),
-              ),
+              color: colorScheme.onPrimary,
             ),
           );
           return Collapsible(

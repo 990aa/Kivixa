@@ -1388,7 +1388,7 @@ class ChatMarkdownView extends StatelessWidget {
         ? theme.textTheme.bodySmall
         : theme.textTheme.bodyMedium;
 
-    final styleSheet = MarkdownStyleSheet.fromTheme(theme).copyWith(
+    final styleSheet = MarkdownStyleSheet.fromMaterialUiTheme(theme).copyWith(
       p: baseTextStyle?.copyWith(color: textColor),
       listBullet: baseTextStyle?.copyWith(color: textColor),
       code: baseTextStyle?.copyWith(color: textColor, fontFamily: 'FiraMono'),

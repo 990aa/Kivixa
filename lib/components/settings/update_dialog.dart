@@ -92,8 +92,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
                 MarkdownBody(
                   data: englishChangelog!,
                   selectable: true,
-                  styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                      .copyWith(
+                  styleSheet:
+                      MarkdownStyleSheet.fromMaterialUiTheme(
+                        Theme.of(context),
+                      ).copyWith(
                         p: Theme.of(context).textTheme.bodyMedium,
                         h1: Theme.of(context).textTheme.titleLarge,
                         h2: Theme.of(context).textTheme.titleMedium,

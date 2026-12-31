@@ -21,7 +21,8 @@
     clippy::explicit_auto_deref,
     clippy::borrow_deref_ref,
     clippy::uninlined_format_args,
-    clippy::needless_borrow
+    clippy::needless_borrow,
+    mismatched_lifetime_syntaxes
 )]
 
 // Section: imports
@@ -38,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueNom,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1959240715;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1713613220;
 
 // Section: executor
 
@@ -46,224 +47,6 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__add_graph_edge_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    source: impl CstDecode<String>,
-    target: impl CstDecode<String>,
-    weight: impl CstDecode<f32>,
-    edge_type: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_graph_edge",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_source = source.cst_decode();
-            let api_target = target.cst_decode();
-            let api_weight = weight.cst_decode();
-            let api_edge_type = edge_type.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::add_graph_edge(
-                            api_source,
-                            api_target,
-                            api_weight,
-                            api_edge_type,
-                        )?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__add_graph_edges_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    edges: impl CstDecode<Vec<crate::graph::GraphEdge>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_graph_edges",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_edges = edges.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::add_graph_edges(api_edges)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__add_graph_node_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    id: impl CstDecode<String>,
-    label: impl CstDecode<String>,
-    node_type: impl CstDecode<String>,
-    x: impl CstDecode<f32>,
-    y: impl CstDecode<f32>,
-    color: impl CstDecode<Option<String>>,
-    metadata: impl CstDecode<Option<String>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_graph_node",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_id = id.cst_decode();
-            let api_label = label.cst_decode();
-            let api_node_type = node_type.cst_decode();
-            let api_x = x.cst_decode();
-            let api_y = y.cst_decode();
-            let api_color = color.cst_decode();
-            let api_metadata = metadata.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::add_graph_node(
-                            api_id,
-                            api_label,
-                            api_node_type,
-                            api_x,
-                            api_y,
-                            api_color,
-                            api_metadata,
-                        )?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__add_graph_nodes_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    nodes: impl CstDecode<Vec<crate::graph::GraphNode>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_graph_nodes",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_nodes = nodes.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::add_graph_nodes(api_nodes)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__add_stream_edge_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    from_id: impl CstDecode<String>,
-    to_id: impl CstDecode<String>,
-    strength: impl CstDecode<f32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_stream_edge",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_from_id = from_id.cst_decode();
-            let api_to_id = to_id.cst_decode();
-            let api_strength = strength.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok =
-                            crate::api::add_stream_edge(api_from_id, api_to_id, api_strength)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__add_stream_node_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    id: impl CstDecode<String>,
-    x: impl CstDecode<f32>,
-    y: impl CstDecode<f32>,
-    radius: impl CstDecode<f32>,
-    color: impl CstDecode<u32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "add_stream_node",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_id = id.cst_decode();
-            let api_x = x.cst_decode();
-            let api_y = y.cst_decode();
-            let api_radius = radius.cst_decode();
-            let api_color = color.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::add_stream_node(
-                            api_id, api_x, api_y, api_radius, api_color,
-                        )?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__analyze_knowledge_graph_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    k: impl CstDecode<Option<usize>>,
-    similarity_threshold: impl CstDecode<Option<f32>>,
-    existing_links: impl CstDecode<Option<Vec<(String, String)>>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "analyze_knowledge_graph",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_entries = entries.cst_decode();
-            let api_k = k.cst_decode();
-            let api_similarity_threshold = similarity_threshold.cst_decode();
-            let api_existing_links = existing_links.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::analyze_knowledge_graph(
-                            api_entries,
-                            api_k,
-                            api_similarity_threshold,
-                            api_existing_links,
-                        )?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
 fn wire__crate__api__batch_embed_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     texts: impl CstDecode<Vec<String>>,
@@ -280,7 +63,7 @@ fn wire__crate__api__batch_embed_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::batch_embed(api_texts)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -305,46 +88,10 @@ fn wire__crate__api__chat_completion_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::chat_completion(api_messages, api_max_tokens)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__clear_graph_impl() -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco
-{
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "clear_graph",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok({
-                    crate::api::clear_graph();
-                })?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__clear_stream_graph_impl(
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "clear_stream_graph",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok({
-                    crate::api::clear_stream_graph();
-                })?;
-                Ok(output_ok)
-            })())
         },
     )
 }
@@ -364,89 +111,10 @@ fn wire__crate__api__cluster_embeddings_impl(
             let api_threshold = threshold.cst_decode();
             move |context| {
                 transform_result_dco::<_, _, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok(crate::api::cluster_embeddings(
-                        api_entries,
-                        api_threshold,
-                    ))?;
-                    Ok(output_ok)
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::cluster_embeddings(api_entries, api_threshold))?;
+                    std::result::Result::Ok(output_ok)
                 })())
-            }
-        },
-    )
-}
-fn wire__crate__api__cluster_notes_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    k: impl CstDecode<Option<usize>>,
-    max_iterations: impl CstDecode<Option<usize>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "cluster_notes",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_entries = entries.cst_decode();
-            let api_k = k.cst_decode();
-            let api_max_iterations = max_iterations.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok =
-                            crate::api::cluster_notes(api_entries, api_k, api_max_iterations)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__compute_graph_layout_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    iterations: impl CstDecode<Option<u32>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "compute_graph_layout",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_iterations = iterations.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::compute_graph_layout(api_iterations)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__connect_note_to_topics_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    note_id: impl CstDecode<String>,
-    topic_ids: impl CstDecode<Vec<String>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "connect_note_to_topics",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_note_id = note_id.cst_decode();
-            let api_topic_ids = topic_ids.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok =
-                            crate::api::connect_note_to_topics(api_note_id, api_topic_ids)?;
-                        Ok(output_ok)
-                    })(),
-                )
             }
         },
     )
@@ -465,38 +133,9 @@ fn wire__crate__api__cosine_similarity_impl(
             let api_a = a.cst_decode();
             let api_b = b.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::cosine_similarity(api_a, api_b))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::cosine_similarity(api_a, api_b))?;
+                std::result::Result::Ok(output_ok)
             })())
-        },
-    )
-}
-fn wire__crate__api__discover_semantic_edges_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    threshold: impl CstDecode<Option<f32>>,
-    existing_links: impl CstDecode<Option<Vec<(String, String)>>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "discover_semantic_edges",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_entries = entries.cst_decode();
-            let api_threshold = threshold.cst_decode();
-            let api_existing_links = existing_links.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok(crate::api::discover_semantic_edges(
-                        api_entries,
-                        api_threshold,
-                        api_existing_links,
-                    ))?;
-                    Ok(output_ok)
-                })())
-            }
         },
     )
 }
@@ -518,7 +157,7 @@ fn wire__crate__api__extract_topics_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::extract_topics(api_text, api_num_topics)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -545,13 +184,13 @@ fn wire__crate__api__find_similar_impl(
             let api_threshold = threshold.cst_decode();
             move |context| {
                 transform_result_dco::<_, _, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok(crate::api::find_similar(
+                    let output_ok = Ok::<_, ()>(crate::api::find_similar(
                         api_query,
                         api_entries,
                         api_top_k,
                         api_threshold,
                     ))?;
-                    Ok(output_ok)
+                    std::result::Result::Ok(output_ok)
                 })())
             }
         },
@@ -575,7 +214,7 @@ fn wire__crate__api__generate_text_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::generate_text(api_prompt, api_max_tokens)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -598,7 +237,7 @@ fn wire__crate__api__get_embedding_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::get_embedding(api_text)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -617,28 +256,9 @@ fn wire__crate__api__get_embedding_dimension_impl(
             transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                 (move || {
                     let output_ok = crate::api::get_embedding_dimension()?;
-                    Ok(output_ok)
+                    std::result::Result::Ok(output_ok)
                 })(),
             )
-        },
-    )
-}
-fn wire__crate__api__get_graph_state_impl(port_: flutter_rust_bridge::for_generated::MessagePort) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_graph_state",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::get_graph_state()?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
         },
     )
 }
@@ -652,47 +272,8 @@ fn wire__crate__api__get_model_type_impl(
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::get_model_type())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__get_or_create_topic_hub_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    topic: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_or_create_topic_hub",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_topic = topic.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::get_or_create_topic_hub(api_topic)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__get_stream_graph_stats_impl(
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_stream_graph_stats",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::get_stream_graph_stats())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::get_model_type())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -707,28 +288,9 @@ fn wire__crate__api__get_version_impl() -> flutter_rust_bridge::for_generated::W
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::get_version())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::get_version())?;
+                std::result::Result::Ok(output_ok)
             })())
-        },
-    )
-}
-fn wire__crate__api__get_visible_graph_nodes_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_visible_graph_nodes",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            move |context| {
-                transform_result_dco::<_, _, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok(crate::api::get_visible_graph_nodes())?;
-                    Ok(output_ok)
-                })())
-            }
         },
     )
 }
@@ -742,25 +304,8 @@ fn wire__crate__api__health_check_impl() -> flutter_rust_bridge::for_generated::
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::health_check())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__init_graph_impl() -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "init_graph",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok({
-                    crate::api::init_graph();
-                })?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::health_check())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -789,7 +334,7 @@ fn wire__crate__api__init_mcp_impl(
                             api_max_file_size,
                             api_allowed_extensions,
                         )?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -810,7 +355,7 @@ fn wire__crate__api__init_model_impl(
             transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                 (move || {
                     let output_ok = crate::api::init_model(api_model_path)?;
-                    Ok(output_ok)
+                    std::result::Result::Ok(output_ok)
                 })(),
             )
         },
@@ -855,26 +400,10 @@ fn wire__crate__api__init_model_with_config_impl(
                             api_max_tokens,
                             api_model_type,
                         )?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__is_graph_stream_running_impl(
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "is_graph_stream_running",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::is_graph_stream_running())?;
-                Ok(output_ok)
-            })())
         },
     )
 }
@@ -888,8 +417,8 @@ fn wire__crate__api__is_mcp_initialized_impl(
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::is_mcp_initialized())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::is_mcp_initialized())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -904,8 +433,8 @@ fn wire__crate__api__is_model_loaded_impl(
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::is_model_loaded())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::is_model_loaded())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -922,8 +451,8 @@ fn wire__crate__api__mcp_classify_task_impl(
         move || {
             let api_message = message.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_classify_task(api_message))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_classify_task(api_message))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -944,7 +473,7 @@ fn wire__crate__api__mcp_create_folder_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_create_folder(api_path)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -967,7 +496,7 @@ fn wire__crate__api__mcp_delete_file_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_delete_file(api_path)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -988,9 +517,8 @@ fn wire__crate__api__mcp_execute_tool_call_impl(
             let api_tool_call = tool_call.cst_decode();
             move |context| {
                 transform_result_dco::<_, _, ()>((move || {
-                    let output_ok =
-                        Result::<_, ()>::Ok(crate::api::mcp_execute_tool_call(api_tool_call))?;
-                    Ok(output_ok)
+                    let output_ok = Ok::<_, ()>(crate::api::mcp_execute_tool_call(api_tool_call))?;
+                    std::result::Result::Ok(output_ok)
                 })())
             }
         },
@@ -1006,8 +534,8 @@ fn wire__crate__api__mcp_get_all_tools_impl(
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_get_all_tools())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_all_tools())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1024,9 +552,8 @@ fn wire__crate__api__mcp_get_model_for_task_impl(
         move || {
             let api_category = category.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok =
-                    Result::<_, ()>::Ok(crate::api::mcp_get_model_for_task(api_category))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_model_for_task(api_category))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1043,9 +570,8 @@ fn wire__crate__api__mcp_get_tool_description_impl(
         move || {
             let api_tool = tool.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok =
-                    Result::<_, ()>::Ok(crate::api::mcp_get_tool_description(api_tool))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_tool_description(api_tool))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1062,8 +588,8 @@ fn wire__crate__api__mcp_get_tool_name_impl(
         move || {
             let api_tool = tool.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_get_tool_name(api_tool))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_tool_name(api_tool))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1080,8 +606,8 @@ fn wire__crate__api__mcp_get_tool_parameters_impl(
         move || {
             let api_tool = tool.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_get_tool_parameters(api_tool))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_tool_parameters(api_tool))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1096,8 +622,8 @@ fn wire__crate__api__mcp_get_tool_schemas_impl(
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_get_tool_schemas())?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_get_tool_schemas())?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1118,7 +644,7 @@ fn wire__crate__api__mcp_list_files_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_list_files(api_path)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -1141,7 +667,7 @@ fn wire__crate__api__mcp_parse_tool_call_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_parse_tool_call(api_json)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -1164,7 +690,7 @@ fn wire__crate__api__mcp_read_file_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_read_file(api_path)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -1183,8 +709,8 @@ fn wire__crate__api__mcp_validate_path_impl(
         move || {
             let api_path = path.cst_decode();
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok(crate::api::mcp_validate_path(api_path))?;
-                Ok(output_ok)
+                let output_ok = Ok::<_, ()>(crate::api::mcp_validate_path(api_path))?;
+                std::result::Result::Ok(output_ok)
             })())
         },
     )
@@ -1207,103 +733,7 @@ fn wire__crate__api__mcp_write_file_impl(
                 transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let output_ok = crate::api::mcp_write_file(api_path, api_content)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__pin_stream_node_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    id: impl CstDecode<String>,
-    pinned: impl CstDecode<bool>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "pin_stream_node",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_id = id.cst_decode();
-            let api_pinned = pinned.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::pin_stream_node(api_id, api_pinned)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__remove_graph_node_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    node_id: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "remove_graph_node",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_node_id = node_id.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::remove_graph_node(api_node_id)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__remove_stream_edge_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    from_id: impl CstDecode<String>,
-    to_id: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "remove_stream_edge",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_from_id = from_id.cst_decode();
-            let api_to_id = to_id.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::remove_stream_edge(api_from_id, api_to_id)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__remove_stream_node_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    id: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "remove_stream_node",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_id = id.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::remove_stream_node(api_id)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
@@ -1331,76 +761,10 @@ fn wire__crate__api__semantic_search_impl(
                     (move || {
                         let output_ok =
                             crate::api::semantic_search(api_query_text, api_entries, api_top_k)?;
-                        Ok(output_ok)
+                        std::result::Result::Ok(output_ok)
                     })(),
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__set_stream_node_position_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    id: impl CstDecode<String>,
-    x: impl CstDecode<f32>,
-    y: impl CstDecode<f32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "set_stream_node_position",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_id = id.cst_decode();
-            let api_x = x.cst_decode();
-            let api_y = y.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::set_stream_node_position(api_id, api_x, api_y)?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__start_graph_stream_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "start_graph_stream",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::start_graph_stream()?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__stop_graph_stream_impl(
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "stop_graph_stream",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok({
-                    crate::api::stop_graph_stream();
-                })?;
-                Ok(output_ok)
-            })())
         },
     )
 }
@@ -1414,44 +778,11 @@ fn wire__crate__api__unload_model_impl() -> flutter_rust_bridge::for_generated::
         },
         move || {
             transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Result::<_, ()>::Ok({
+                let output_ok = Ok::<_, ()>({
                     crate::api::unload_model();
                 })?;
-                Ok(output_ok)
+                std::result::Result::Ok(output_ok)
             })())
-        },
-    )
-}
-fn wire__crate__api__update_graph_viewport_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    x: impl CstDecode<f32>,
-    y: impl CstDecode<f32>,
-    width: impl CstDecode<f32>,
-    height: impl CstDecode<f32>,
-    scale: impl CstDecode<f32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "update_graph_viewport",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_x = x.cst_decode();
-            let api_y = y.cst_decode();
-            let api_width = width.cst_decode();
-            let api_height = height.cst_decode();
-            let api_scale = scale.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::update_graph_viewport(
-                            api_x, api_y, api_width, api_height, api_scale,
-                        )?;
-                        Ok(output_ok)
-                    })(),
-                )
-            }
         },
     )
 }
@@ -1556,51 +887,6 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for crate::clustering::ClusterAssignment {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_clusterId = <usize>::sse_decode(deserializer);
-        let mut var_color = <String>::sse_decode(deserializer);
-        return crate::clustering::ClusterAssignment {
-            id: var_id,
-            cluster_id: var_clusterId,
-            color: var_color,
-        };
-    }
-}
-
-impl SseDecode for crate::clustering::ClusterInfo {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <usize>::sse_decode(deserializer);
-        let mut var_size = <usize>::sse_decode(deserializer);
-        let mut var_color = <String>::sse_decode(deserializer);
-        let mut var_centroid = <Option<Vec<f32>>>::sse_decode(deserializer);
-        return crate::clustering::ClusterInfo {
-            id: var_id,
-            size: var_size,
-            color: var_color,
-            centroid: var_centroid,
-        };
-    }
-}
-
-impl SseDecode for crate::clustering::ClusteringResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_assignments =
-            <Vec<crate::clustering::ClusterAssignment>>::sse_decode(deserializer);
-        let mut var_clusters = <Vec<crate::clustering::ClusterInfo>>::sse_decode(deserializer);
-        let mut var_k = <usize>::sse_decode(deserializer);
-        return crate::clustering::ClusteringResult {
-            assignments: var_assignments,
-            clusters: var_clusters,
-            k: var_k,
-        };
-    }
-}
-
 impl SseDecode for crate::api::EmbeddingCluster {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1630,73 +916,10 @@ impl SseDecode for f32 {
     }
 }
 
-impl SseDecode for crate::graph::GraphEdge {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_source = <String>::sse_decode(deserializer);
-        let mut var_target = <String>::sse_decode(deserializer);
-        let mut var_weight = <f32>::sse_decode(deserializer);
-        let mut var_edgeType = <String>::sse_decode(deserializer);
-        return crate::graph::GraphEdge {
-            source: var_source,
-            target: var_target,
-            weight: var_weight,
-            edge_type: var_edgeType,
-        };
-    }
-}
-
-impl SseDecode for crate::graph::GraphNode {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_label = <String>::sse_decode(deserializer);
-        let mut var_nodeType = <String>::sse_decode(deserializer);
-        let mut var_x = <f32>::sse_decode(deserializer);
-        let mut var_y = <f32>::sse_decode(deserializer);
-        let mut var_color = <Option<String>>::sse_decode(deserializer);
-        let mut var_metadata = <Option<String>>::sse_decode(deserializer);
-        return crate::graph::GraphNode {
-            id: var_id,
-            label: var_label,
-            node_type: var_nodeType,
-            x: var_x,
-            y: var_y,
-            color: var_color,
-            metadata: var_metadata,
-        };
-    }
-}
-
-impl SseDecode for crate::graph::GraphState {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_nodes = <Vec<crate::graph::GraphNode>>::sse_decode(deserializer);
-        let mut var_edges = <Vec<crate::graph::GraphEdge>>::sse_decode(deserializer);
-        return crate::graph::GraphState {
-            nodes: var_nodes,
-            edges: var_edges,
-        };
-    }
-}
-
 impl SseDecode for i32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_i32::<NativeEndian>().unwrap()
-    }
-}
-
-impl SseDecode for crate::api::KnowledgeGraphAnalysis {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_clustering = <crate::clustering::ClusteringResult>::sse_decode(deserializer);
-        let mut var_semanticEdges =
-            <crate::clustering::SemanticEdgeResult>::sse_decode(deserializer);
-        return crate::api::KnowledgeGraphAnalysis {
-            clustering: var_clustering,
-            semantic_edges: var_semanticEdges,
-        };
     }
 }
 
@@ -1707,32 +930,6 @@ impl SseDecode for Vec<String> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<String>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::clustering::ClusterAssignment> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::clustering::ClusterAssignment>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::clustering::ClusterInfo> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::clustering::ClusterInfo>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1764,30 +961,6 @@ impl SseDecode for Vec<crate::embeddings::EmbeddingEntry> {
     }
 }
 
-impl SseDecode for Vec<crate::graph::GraphEdge> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::graph::GraphEdge>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::graph::GraphNode> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::graph::GraphNode>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
 impl SseDecode for Vec<crate::mcp::MCPParameter> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1807,18 +980,6 @@ impl SseDecode for Vec<crate::mcp::MCPTool> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::mcp::MCPTool>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::streaming::NodePosition> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::streaming::NodePosition>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1855,18 +1016,6 @@ impl SseDecode for Vec<(String, String)> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<(String, String)>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::clustering::SemanticEdge> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::clustering::SemanticEdge>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1962,42 +1111,11 @@ impl SseDecode for crate::mcp::MCPToolResult {
     }
 }
 
-impl SseDecode for crate::streaming::NodePosition {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_x = <f32>::sse_decode(deserializer);
-        let mut var_y = <f32>::sse_decode(deserializer);
-        let mut var_radius = <f32>::sse_decode(deserializer);
-        let mut var_color = <u32>::sse_decode(deserializer);
-        let mut var_nodeType = <String>::sse_decode(deserializer);
-        return crate::streaming::NodePosition {
-            id: var_id,
-            x: var_x,
-            y: var_y,
-            radius: var_radius,
-            color: var_color,
-            node_type: var_nodeType,
-        };
-    }
-}
-
 impl SseDecode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<String>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<f32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<f32>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -2048,62 +1166,12 @@ impl SseDecode for Option<Vec<String>> {
     }
 }
 
-impl SseDecode for Option<Vec<f32>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<Vec<f32>>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<Vec<(String, String)>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<Vec<(String, String)>>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for (String, String) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <String>::sse_decode(deserializer);
         let mut var_field1 = <String>::sse_decode(deserializer);
         return (var_field0, var_field1);
-    }
-}
-
-impl SseDecode for crate::clustering::SemanticEdge {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_source = <String>::sse_decode(deserializer);
-        let mut var_target = <String>::sse_decode(deserializer);
-        let mut var_similarity = <f32>::sse_decode(deserializer);
-        let mut var_isGhost = <bool>::sse_decode(deserializer);
-        return crate::clustering::SemanticEdge {
-            source: var_source,
-            target: var_target,
-            similarity: var_similarity,
-            is_ghost: var_isGhost,
-        };
-    }
-}
-
-impl SseDecode for crate::clustering::SemanticEdgeResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_edges = <Vec<crate::clustering::SemanticEdge>>::sse_decode(deserializer);
-        let mut var_count = <usize>::sse_decode(deserializer);
-        return crate::clustering::SemanticEdgeResult {
-            edges: var_edges,
-            count: var_count,
-        };
     }
 }
 
@@ -2117,20 +1185,6 @@ impl SseDecode for crate::embeddings::SimilarityResult {
             id: var_id,
             score: var_score,
             text_preview: var_textPreview,
-        };
-    }
-}
-
-impl SseDecode for crate::api::StreamGraphStats {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_nodeCount = <usize>::sse_decode(deserializer);
-        let mut var_edgeCount = <usize>::sse_decode(deserializer);
-        let mut var_visibleCount = <usize>::sse_decode(deserializer);
-        return crate::api::StreamGraphStats {
-            node_count: var_nodeCount,
-            edge_count: var_edgeCount,
-            visible_count: var_visibleCount,
         };
     }
 }
@@ -2202,73 +1256,6 @@ fn pde_ffi_dispatcher_sync_impl(
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::clustering::ClusterAssignment {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.cluster_id.into_into_dart().into_dart(),
-            self.color.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::clustering::ClusterAssignment
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::clustering::ClusterAssignment>
-    for crate::clustering::ClusterAssignment
-{
-    fn into_into_dart(self) -> crate::clustering::ClusterAssignment {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::clustering::ClusterInfo {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.size.into_into_dart().into_dart(),
-            self.color.into_into_dart().into_dart(),
-            self.centroid.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::clustering::ClusterInfo
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::clustering::ClusterInfo>
-    for crate::clustering::ClusterInfo
-{
-    fn into_into_dart(self) -> crate::clustering::ClusterInfo {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::clustering::ClusteringResult {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.assignments.into_into_dart().into_dart(),
-            self.clusters.into_into_dart().into_dart(),
-            self.k.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::clustering::ClusteringResult
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::clustering::ClusteringResult>
-    for crate::clustering::ClusteringResult
-{
-    fn into_into_dart(self) -> crate::clustering::ClusteringResult {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::EmbeddingCluster {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.ids.into_into_dart().into_dart()].into_dart()
@@ -2301,82 +1288,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::embeddings::EmbeddingEntry>
     for crate::embeddings::EmbeddingEntry
 {
     fn into_into_dart(self) -> crate::embeddings::EmbeddingEntry {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::graph::GraphEdge {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.source.into_into_dart().into_dart(),
-            self.target.into_into_dart().into_dart(),
-            self.weight.into_into_dart().into_dart(),
-            self.edge_type.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::graph::GraphEdge {}
-impl flutter_rust_bridge::IntoIntoDart<crate::graph::GraphEdge> for crate::graph::GraphEdge {
-    fn into_into_dart(self) -> crate::graph::GraphEdge {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::graph::GraphNode {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.label.into_into_dart().into_dart(),
-            self.node_type.into_into_dart().into_dart(),
-            self.x.into_into_dart().into_dart(),
-            self.y.into_into_dart().into_dart(),
-            self.color.into_into_dart().into_dart(),
-            self.metadata.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::graph::GraphNode {}
-impl flutter_rust_bridge::IntoIntoDart<crate::graph::GraphNode> for crate::graph::GraphNode {
-    fn into_into_dart(self) -> crate::graph::GraphNode {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::graph::GraphState {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.nodes.into_into_dart().into_dart(),
-            self.edges.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::graph::GraphState {}
-impl flutter_rust_bridge::IntoIntoDart<crate::graph::GraphState> for crate::graph::GraphState {
-    fn into_into_dart(self) -> crate::graph::GraphState {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KnowledgeGraphAnalysis {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.clustering.into_into_dart().into_dart(),
-            self.semantic_edges.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::KnowledgeGraphAnalysis
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KnowledgeGraphAnalysis>
-    for crate::api::KnowledgeGraphAnalysis
-{
-    fn into_into_dart(self) -> crate::api::KnowledgeGraphAnalysis {
         self
     }
 }
@@ -2473,75 +1384,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::mcp::MCPToolResult> for crate::mcp
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::streaming::NodePosition {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.x.into_into_dart().into_dart(),
-            self.y.into_into_dart().into_dart(),
-            self.radius.into_into_dart().into_dart(),
-            self.color.into_into_dart().into_dart(),
-            self.node_type.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::streaming::NodePosition
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::streaming::NodePosition>
-    for crate::streaming::NodePosition
-{
-    fn into_into_dart(self) -> crate::streaming::NodePosition {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::clustering::SemanticEdge {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.source.into_into_dart().into_dart(),
-            self.target.into_into_dart().into_dart(),
-            self.similarity.into_into_dart().into_dart(),
-            self.is_ghost.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::clustering::SemanticEdge
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::clustering::SemanticEdge>
-    for crate::clustering::SemanticEdge
-{
-    fn into_into_dart(self) -> crate::clustering::SemanticEdge {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::clustering::SemanticEdgeResult {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.edges.into_into_dart().into_dart(),
-            self.count.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::clustering::SemanticEdgeResult
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::clustering::SemanticEdgeResult>
-    for crate::clustering::SemanticEdgeResult
-{
-    fn into_into_dart(self) -> crate::clustering::SemanticEdgeResult {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::embeddings::SimilarityResult {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2560,25 +1402,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::embeddings::SimilarityResult>
     for crate::embeddings::SimilarityResult
 {
     fn into_into_dart(self) -> crate::embeddings::SimilarityResult {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::StreamGraphStats {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.node_count.into_into_dart().into_dart(),
-            self.edge_count.into_into_dart().into_dart(),
-            self.visible_count.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::StreamGraphStats {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::StreamGraphStats>
-    for crate::api::StreamGraphStats
-{
-    fn into_into_dart(self) -> crate::api::StreamGraphStats {
         self
     }
 }
@@ -2621,34 +1444,6 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for crate::clustering::ClusterAssignment {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <usize>::sse_encode(self.cluster_id, serializer);
-        <String>::sse_encode(self.color, serializer);
-    }
-}
-
-impl SseEncode for crate::clustering::ClusterInfo {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <usize>::sse_encode(self.id, serializer);
-        <usize>::sse_encode(self.size, serializer);
-        <String>::sse_encode(self.color, serializer);
-        <Option<Vec<f32>>>::sse_encode(self.centroid, serializer);
-    }
-}
-
-impl SseEncode for crate::clustering::ClusteringResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<crate::clustering::ClusterAssignment>>::sse_encode(self.assignments, serializer);
-        <Vec<crate::clustering::ClusterInfo>>::sse_encode(self.clusters, serializer);
-        <usize>::sse_encode(self.k, serializer);
-    }
-}
-
 impl SseEncode for crate::api::EmbeddingCluster {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2672,49 +1467,10 @@ impl SseEncode for f32 {
     }
 }
 
-impl SseEncode for crate::graph::GraphEdge {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.source, serializer);
-        <String>::sse_encode(self.target, serializer);
-        <f32>::sse_encode(self.weight, serializer);
-        <String>::sse_encode(self.edge_type, serializer);
-    }
-}
-
-impl SseEncode for crate::graph::GraphNode {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <String>::sse_encode(self.label, serializer);
-        <String>::sse_encode(self.node_type, serializer);
-        <f32>::sse_encode(self.x, serializer);
-        <f32>::sse_encode(self.y, serializer);
-        <Option<String>>::sse_encode(self.color, serializer);
-        <Option<String>>::sse_encode(self.metadata, serializer);
-    }
-}
-
-impl SseEncode for crate::graph::GraphState {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<crate::graph::GraphNode>>::sse_encode(self.nodes, serializer);
-        <Vec<crate::graph::GraphEdge>>::sse_encode(self.edges, serializer);
-    }
-}
-
 impl SseEncode for i32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
-    }
-}
-
-impl SseEncode for crate::api::KnowledgeGraphAnalysis {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <crate::clustering::ClusteringResult>::sse_encode(self.clustering, serializer);
-        <crate::clustering::SemanticEdgeResult>::sse_encode(self.semantic_edges, serializer);
     }
 }
 
@@ -2724,26 +1480,6 @@ impl SseEncode for Vec<String> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <String>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::clustering::ClusterAssignment> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::clustering::ClusterAssignment>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::clustering::ClusterInfo> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::clustering::ClusterInfo>::sse_encode(item, serializer);
         }
     }
 }
@@ -2768,26 +1504,6 @@ impl SseEncode for Vec<crate::embeddings::EmbeddingEntry> {
     }
 }
 
-impl SseEncode for Vec<crate::graph::GraphEdge> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::graph::GraphEdge>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::graph::GraphNode> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::graph::GraphNode>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<crate::mcp::MCPParameter> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2804,16 +1520,6 @@ impl SseEncode for Vec<crate::mcp::MCPTool> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::mcp::MCPTool>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::streaming::NodePosition> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::streaming::NodePosition>::sse_encode(item, serializer);
         }
     }
 }
@@ -2844,16 +1550,6 @@ impl SseEncode for Vec<(String, String)> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <(String, String)>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::clustering::SemanticEdge> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::clustering::SemanticEdge>::sse_encode(item, serializer);
         }
     }
 }
@@ -2936,34 +1632,12 @@ impl SseEncode for crate::mcp::MCPToolResult {
     }
 }
 
-impl SseEncode for crate::streaming::NodePosition {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <f32>::sse_encode(self.x, serializer);
-        <f32>::sse_encode(self.y, serializer);
-        <f32>::sse_encode(self.radius, serializer);
-        <u32>::sse_encode(self.color, serializer);
-        <String>::sse_encode(self.node_type, serializer);
-    }
-}
-
 impl SseEncode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <String>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<f32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <f32>::sse_encode(value, serializer);
         }
     }
 }
@@ -3008,49 +1682,11 @@ impl SseEncode for Option<Vec<String>> {
     }
 }
 
-impl SseEncode for Option<Vec<f32>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <Vec<f32>>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<Vec<(String, String)>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <Vec<(String, String)>>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for (String, String) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.0, serializer);
         <String>::sse_encode(self.1, serializer);
-    }
-}
-
-impl SseEncode for crate::clustering::SemanticEdge {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.source, serializer);
-        <String>::sse_encode(self.target, serializer);
-        <f32>::sse_encode(self.similarity, serializer);
-        <bool>::sse_encode(self.is_ghost, serializer);
-    }
-}
-
-impl SseEncode for crate::clustering::SemanticEdgeResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<crate::clustering::SemanticEdge>>::sse_encode(self.edges, serializer);
-        <usize>::sse_encode(self.count, serializer);
     }
 }
 
@@ -3060,15 +1696,6 @@ impl SseEncode for crate::embeddings::SimilarityResult {
         <String>::sse_encode(self.id, serializer);
         <f32>::sse_encode(self.score, serializer);
         <Option<String>>::sse_encode(self.text_preview, serializer);
-    }
-}
-
-impl SseEncode for crate::api::StreamGraphStats {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <usize>::sse_encode(self.node_count, serializer);
-        <usize>::sse_encode(self.edge_count, serializer);
-        <usize>::sse_encode(self.visible_count, serializer);
     }
 }
 
@@ -3153,12 +1780,6 @@ mod io {
             String::from_utf8(vec).unwrap()
         }
     }
-    impl CstDecode<f32> for *mut f32 {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> f32 {
-            unsafe { *flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }
-        }
-    }
     impl CstDecode<i32> for *mut i32 {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> i32 {
@@ -3184,37 +1805,6 @@ mod io {
             unsafe { *flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }
         }
     }
-    impl CstDecode<crate::clustering::ClusterAssignment> for wire_cst_cluster_assignment {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusterAssignment {
-            crate::clustering::ClusterAssignment {
-                id: self.id.cst_decode(),
-                cluster_id: self.cluster_id.cst_decode(),
-                color: self.color.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::ClusterInfo> for wire_cst_cluster_info {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusterInfo {
-            crate::clustering::ClusterInfo {
-                id: self.id.cst_decode(),
-                size: self.size.cst_decode(),
-                color: self.color.cst_decode(),
-                centroid: self.centroid.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::ClusteringResult> for wire_cst_clustering_result {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusteringResult {
-            crate::clustering::ClusteringResult {
-                assignments: self.assignments.cst_decode(),
-                clusters: self.clusters.cst_decode(),
-                k: self.k.cst_decode(),
-            }
-        }
-    }
     impl CstDecode<crate::api::EmbeddingCluster> for wire_cst_embedding_cluster {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> crate::api::EmbeddingCluster {
@@ -3233,74 +1823,9 @@ mod io {
             }
         }
     }
-    impl CstDecode<crate::graph::GraphEdge> for wire_cst_graph_edge {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphEdge {
-            crate::graph::GraphEdge {
-                source: self.source.cst_decode(),
-                target: self.target.cst_decode(),
-                weight: self.weight.cst_decode(),
-                edge_type: self.edge_type.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::graph::GraphNode> for wire_cst_graph_node {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphNode {
-            crate::graph::GraphNode {
-                id: self.id.cst_decode(),
-                label: self.label.cst_decode(),
-                node_type: self.node_type.cst_decode(),
-                x: self.x.cst_decode(),
-                y: self.y.cst_decode(),
-                color: self.color.cst_decode(),
-                metadata: self.metadata.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::graph::GraphState> for wire_cst_graph_state {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphState {
-            crate::graph::GraphState {
-                nodes: self.nodes.cst_decode(),
-                edges: self.edges.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::api::KnowledgeGraphAnalysis> for wire_cst_knowledge_graph_analysis {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::KnowledgeGraphAnalysis {
-            crate::api::KnowledgeGraphAnalysis {
-                clustering: self.clustering.cst_decode(),
-                semantic_edges: self.semantic_edges.cst_decode(),
-            }
-        }
-    }
     impl CstDecode<Vec<String>> for *mut wire_cst_list_String {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<String> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::ClusterAssignment>>
-        for *mut wire_cst_list_cluster_assignment
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::ClusterAssignment> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::ClusterInfo>> for *mut wire_cst_list_cluster_info {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::ClusterInfo> {
             let vec = unsafe {
                 let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
                 flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
@@ -3328,26 +1853,6 @@ mod io {
             vec.into_iter().map(CstDecode::cst_decode).collect()
         }
     }
-    impl CstDecode<Vec<crate::graph::GraphEdge>> for *mut wire_cst_list_graph_edge {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::graph::GraphEdge> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::graph::GraphNode>> for *mut wire_cst_list_graph_node {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::graph::GraphNode> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
     impl CstDecode<Vec<crate::mcp::MCPParameter>> for *mut wire_cst_list_mcp_parameter {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<crate::mcp::MCPParameter> {
@@ -3361,16 +1866,6 @@ mod io {
     impl CstDecode<Vec<crate::mcp::MCPTool>> for *mut wire_cst_list_mcp_tool {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<crate::mcp::MCPTool> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::streaming::NodePosition>> for *mut wire_cst_list_node_position {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::streaming::NodePosition> {
             let vec = unsafe {
                 let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
                 flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
@@ -3408,16 +1903,6 @@ mod io {
     impl CstDecode<Vec<(String, String)>> for *mut wire_cst_list_record_string_string {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<(String, String)> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::SemanticEdge>> for *mut wire_cst_list_semantic_edge {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::SemanticEdge> {
             let vec = unsafe {
                 let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
                 flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
@@ -3466,43 +1951,10 @@ mod io {
             }
         }
     }
-    impl CstDecode<crate::streaming::NodePosition> for wire_cst_node_position {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::streaming::NodePosition {
-            crate::streaming::NodePosition {
-                id: self.id.cst_decode(),
-                x: self.x.cst_decode(),
-                y: self.y.cst_decode(),
-                radius: self.radius.cst_decode(),
-                color: self.color.cst_decode(),
-                node_type: self.node_type.cst_decode(),
-            }
-        }
-    }
     impl CstDecode<(String, String)> for wire_cst_record_string_string {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> (String, String) {
             (self.field0.cst_decode(), self.field1.cst_decode())
-        }
-    }
-    impl CstDecode<crate::clustering::SemanticEdge> for wire_cst_semantic_edge {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::SemanticEdge {
-            crate::clustering::SemanticEdge {
-                source: self.source.cst_decode(),
-                target: self.target.cst_decode(),
-                similarity: self.similarity.cst_decode(),
-                is_ghost: self.is_ghost.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::SemanticEdgeResult> for wire_cst_semantic_edge_result {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::SemanticEdgeResult {
-            crate::clustering::SemanticEdgeResult {
-                edges: self.edges.cst_decode(),
-                count: self.count.cst_decode(),
-            }
         }
     }
     impl CstDecode<crate::embeddings::SimilarityResult> for wire_cst_similarity_result {
@@ -3513,59 +1965,6 @@ mod io {
                 score: self.score.cst_decode(),
                 text_preview: self.text_preview.cst_decode(),
             }
-        }
-    }
-    impl CstDecode<crate::api::StreamGraphStats> for wire_cst_stream_graph_stats {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::StreamGraphStats {
-            crate::api::StreamGraphStats {
-                node_count: self.node_count.cst_decode(),
-                edge_count: self.edge_count.cst_decode(),
-                visible_count: self.visible_count.cst_decode(),
-            }
-        }
-    }
-    impl NewWithNullPtr for wire_cst_cluster_assignment {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: core::ptr::null_mut(),
-                cluster_id: Default::default(),
-                color: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_cluster_assignment {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_cluster_info {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: Default::default(),
-                size: Default::default(),
-                color: core::ptr::null_mut(),
-                centroid: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_cluster_info {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_clustering_result {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                assignments: core::ptr::null_mut(),
-                clusters: core::ptr::null_mut(),
-                k: Default::default(),
-            }
-        }
-    }
-    impl Default for wire_cst_clustering_result {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
         }
     }
     impl NewWithNullPtr for wire_cst_embedding_cluster {
@@ -3590,65 +1989,6 @@ mod io {
         }
     }
     impl Default for wire_cst_embedding_entry {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_graph_edge {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                source: core::ptr::null_mut(),
-                target: core::ptr::null_mut(),
-                weight: Default::default(),
-                edge_type: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_graph_edge {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_graph_node {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: core::ptr::null_mut(),
-                label: core::ptr::null_mut(),
-                node_type: core::ptr::null_mut(),
-                x: Default::default(),
-                y: Default::default(),
-                color: core::ptr::null_mut(),
-                metadata: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_graph_node {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_graph_state {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                nodes: core::ptr::null_mut(),
-                edges: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_graph_state {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_knowledge_graph_analysis {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                clustering: Default::default(),
-                semantic_edges: Default::default(),
-            }
-        }
-    }
-    impl Default for wire_cst_knowledge_graph_analysis {
         fn default() -> Self {
             Self::new_with_null_ptr()
         }
@@ -3696,23 +2036,6 @@ mod io {
             Self::new_with_null_ptr()
         }
     }
-    impl NewWithNullPtr for wire_cst_node_position {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: core::ptr::null_mut(),
-                x: Default::default(),
-                y: Default::default(),
-                radius: Default::default(),
-                color: Default::default(),
-                node_type: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_node_position {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
     impl NewWithNullPtr for wire_cst_record_string_string {
         fn new_with_null_ptr() -> Self {
             Self {
@@ -3722,34 +2045,6 @@ mod io {
         }
     }
     impl Default for wire_cst_record_string_string {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_semantic_edge {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                source: core::ptr::null_mut(),
-                target: core::ptr::null_mut(),
-                similarity: Default::default(),
-                is_ghost: Default::default(),
-            }
-        }
-    }
-    impl Default for wire_cst_semantic_edge {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_semantic_edge_result {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                edges: core::ptr::null_mut(),
-                count: Default::default(),
-            }
-        }
-    }
-    impl Default for wire_cst_semantic_edge_result {
         fn default() -> Self {
             Self::new_with_null_ptr()
         }
@@ -3767,100 +2062,6 @@ mod io {
         fn default() -> Self {
             Self::new_with_null_ptr()
         }
-    }
-    impl NewWithNullPtr for wire_cst_stream_graph_stats {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                node_count: Default::default(),
-                edge_count: Default::default(),
-                visible_count: Default::default(),
-            }
-        }
-    }
-    impl Default for wire_cst_stream_graph_stats {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_graph_edge(
-        port_: i64,
-        source: *mut wire_cst_list_prim_u_8_strict,
-        target: *mut wire_cst_list_prim_u_8_strict,
-        weight: f32,
-        edge_type: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__add_graph_edge_impl(port_, source, target, weight, edge_type)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_graph_edges(
-        port_: i64,
-        edges: *mut wire_cst_list_graph_edge,
-    ) {
-        wire__crate__api__add_graph_edges_impl(port_, edges)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_graph_node(
-        port_: i64,
-        id: *mut wire_cst_list_prim_u_8_strict,
-        label: *mut wire_cst_list_prim_u_8_strict,
-        node_type: *mut wire_cst_list_prim_u_8_strict,
-        x: f32,
-        y: f32,
-        color: *mut wire_cst_list_prim_u_8_strict,
-        metadata: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__add_graph_node_impl(port_, id, label, node_type, x, y, color, metadata)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_graph_nodes(
-        port_: i64,
-        nodes: *mut wire_cst_list_graph_node,
-    ) {
-        wire__crate__api__add_graph_nodes_impl(port_, nodes)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_stream_edge(
-        port_: i64,
-        from_id: *mut wire_cst_list_prim_u_8_strict,
-        to_id: *mut wire_cst_list_prim_u_8_strict,
-        strength: f32,
-    ) {
-        wire__crate__api__add_stream_edge_impl(port_, from_id, to_id, strength)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__add_stream_node(
-        port_: i64,
-        id: *mut wire_cst_list_prim_u_8_strict,
-        x: f32,
-        y: f32,
-        radius: f32,
-        color: u32,
-    ) {
-        wire__crate__api__add_stream_node_impl(port_, id, x, y, radius, color)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__analyze_knowledge_graph(
-        port_: i64,
-        entries: *mut wire_cst_list_embedding_entry,
-        k: *mut usize,
-        similarity_threshold: *mut f32,
-        existing_links: *mut wire_cst_list_record_string_string,
-    ) {
-        wire__crate__api__analyze_knowledge_graph_impl(
-            port_,
-            entries,
-            k,
-            similarity_threshold,
-            existing_links,
-        )
     }
 
     #[unsafe(no_mangle)]
@@ -3881,18 +2082,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__clear_graph(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__clear_graph_impl()
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__clear_stream_graph(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__clear_stream_graph_impl()
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__cluster_embeddings(
         port_: i64,
         entries: *mut wire_cst_list_embedding_entry,
@@ -3902,48 +2091,11 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__cluster_notes(
-        port_: i64,
-        entries: *mut wire_cst_list_embedding_entry,
-        k: *mut usize,
-        max_iterations: *mut usize,
-    ) {
-        wire__crate__api__cluster_notes_impl(port_, entries, k, max_iterations)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__compute_graph_layout(
-        port_: i64,
-        iterations: *mut u32,
-    ) {
-        wire__crate__api__compute_graph_layout_impl(port_, iterations)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__connect_note_to_topics(
-        port_: i64,
-        note_id: *mut wire_cst_list_prim_u_8_strict,
-        topic_ids: *mut wire_cst_list_String,
-    ) {
-        wire__crate__api__connect_note_to_topics_impl(port_, note_id, topic_ids)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__cosine_similarity(
         a: *mut wire_cst_list_prim_f_32_loose,
         b: *mut wire_cst_list_prim_f_32_loose,
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__cosine_similarity_impl(a, b)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__discover_semantic_edges(
-        port_: i64,
-        entries: *mut wire_cst_list_embedding_entry,
-        threshold: *mut f32,
-        existing_links: *mut wire_cst_list_record_string_string,
-    ) {
-        wire__crate__api__discover_semantic_edges_impl(port_, entries, threshold, existing_links)
     }
 
     #[unsafe(no_mangle)]
@@ -3990,28 +2142,9 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_graph_state(port_: i64) {
-        wire__crate__api__get_graph_state_impl(port_)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__get_model_type(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__get_model_type_impl()
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_or_create_topic_hub(
-        port_: i64,
-        topic: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__get_or_create_topic_hub_impl(port_, topic)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_stream_graph_stats(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__get_stream_graph_stats_impl()
     }
 
     #[unsafe(no_mangle)]
@@ -4021,20 +2154,9 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_visible_graph_nodes(port_: i64) {
-        wire__crate__api__get_visible_graph_nodes_impl(port_)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__health_check(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__health_check_impl()
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__init_graph(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__init_graph_impl()
     }
 
     #[unsafe(no_mangle)]
@@ -4077,12 +2199,6 @@ mod io {
             max_tokens,
             model_type,
         )
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__is_graph_stream_running(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__is_graph_stream_running_impl()
     }
 
     #[unsafe(no_mangle)]
@@ -4209,40 +2325,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__pin_stream_node(
-        port_: i64,
-        id: *mut wire_cst_list_prim_u_8_strict,
-        pinned: bool,
-    ) {
-        wire__crate__api__pin_stream_node_impl(port_, id, pinned)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__remove_graph_node(
-        port_: i64,
-        node_id: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__remove_graph_node_impl(port_, node_id)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__remove_stream_edge(
-        port_: i64,
-        from_id: *mut wire_cst_list_prim_u_8_strict,
-        to_id: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__remove_stream_edge_impl(port_, from_id, to_id)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__remove_stream_node(
-        port_: i64,
-        id: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__remove_stream_node_impl(port_, id)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__semantic_search(
         port_: i64,
         query_text: *mut wire_cst_list_prim_u_8_strict,
@@ -4253,47 +2335,9 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__set_stream_node_position(
-        port_: i64,
-        id: *mut wire_cst_list_prim_u_8_strict,
-        x: f32,
-        y: f32,
-    ) {
-        wire__crate__api__set_stream_node_position_impl(port_, id, x, y)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__start_graph_stream(port_: i64) {
-        wire__crate__api__start_graph_stream_impl(port_)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__stop_graph_stream(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__stop_graph_stream_impl()
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__unload_model(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__unload_model_impl()
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__update_graph_viewport(
-        port_: i64,
-        x: f32,
-        y: f32,
-        width: f32,
-        height: f32,
-        scale: f32,
-    ) {
-        wire__crate__api__update_graph_viewport_impl(port_, x, y, width, height, scale)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_box_autoadd_f_32(value: f32) -> *mut f32 {
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(value)
     }
 
     #[unsafe(no_mangle)]
@@ -4332,34 +2376,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_cluster_assignment(
-        len: i32,
-    ) -> *mut wire_cst_list_cluster_assignment {
-        let wrap = wire_cst_list_cluster_assignment {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_cluster_assignment>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_cluster_info(
-        len: i32,
-    ) -> *mut wire_cst_list_cluster_info {
-        let wrap = wire_cst_list_cluster_info {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_cluster_info>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_cst_new_list_embedding_cluster(
         len: i32,
     ) -> *mut wire_cst_list_embedding_cluster {
@@ -4388,34 +2404,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_graph_edge(
-        len: i32,
-    ) -> *mut wire_cst_list_graph_edge {
-        let wrap = wire_cst_list_graph_edge {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_graph_edge>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_graph_node(
-        len: i32,
-    ) -> *mut wire_cst_list_graph_node {
-        let wrap = wire_cst_list_graph_node {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_graph_node>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_cst_new_list_mcp_parameter(
         len: i32,
     ) -> *mut wire_cst_list_mcp_parameter {
@@ -4433,20 +2421,6 @@ mod io {
     pub extern "C" fn frbgen_kivixa_cst_new_list_mcp_tool(len: i32) -> *mut wire_cst_list_mcp_tool {
         let wrap = wire_cst_list_mcp_tool {
             ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(Default::default(), len),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_node_position(
-        len: i32,
-    ) -> *mut wire_cst_list_node_position {
-        let wrap = wire_cst_list_node_position {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_node_position>::new_with_null_ptr(),
-                len,
-            ),
             len,
         };
         flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
@@ -4500,20 +2474,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_semantic_edge(
-        len: i32,
-    ) -> *mut wire_cst_list_semantic_edge {
-        let wrap = wire_cst_list_semantic_edge {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_semantic_edge>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_cst_new_list_similarity_result(
         len: i32,
     ) -> *mut wire_cst_list_similarity_result {
@@ -4529,28 +2489,6 @@ mod io {
 
     #[repr(C)]
     #[derive(Clone, Copy)]
-    pub struct wire_cst_cluster_assignment {
-        id: *mut wire_cst_list_prim_u_8_strict,
-        cluster_id: usize,
-        color: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_cluster_info {
-        id: usize,
-        size: usize,
-        color: *mut wire_cst_list_prim_u_8_strict,
-        centroid: *mut wire_cst_list_prim_f_32_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_clustering_result {
-        assignments: *mut wire_cst_list_cluster_assignment,
-        clusters: *mut wire_cst_list_cluster_info,
-        k: usize,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
     pub struct wire_cst_embedding_cluster {
         ids: *mut wire_cst_list_String,
     }
@@ -4563,51 +2501,8 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
-    pub struct wire_cst_graph_edge {
-        source: *mut wire_cst_list_prim_u_8_strict,
-        target: *mut wire_cst_list_prim_u_8_strict,
-        weight: f32,
-        edge_type: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_graph_node {
-        id: *mut wire_cst_list_prim_u_8_strict,
-        label: *mut wire_cst_list_prim_u_8_strict,
-        node_type: *mut wire_cst_list_prim_u_8_strict,
-        x: f32,
-        y: f32,
-        color: *mut wire_cst_list_prim_u_8_strict,
-        metadata: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_graph_state {
-        nodes: *mut wire_cst_list_graph_node,
-        edges: *mut wire_cst_list_graph_edge,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_knowledge_graph_analysis {
-        clustering: wire_cst_clustering_result,
-        semantic_edges: wire_cst_semantic_edge_result,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
     pub struct wire_cst_list_String {
         ptr: *mut *mut wire_cst_list_prim_u_8_strict,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_cluster_assignment {
-        ptr: *mut wire_cst_cluster_assignment,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_cluster_info {
-        ptr: *mut wire_cst_cluster_info,
         len: i32,
     }
     #[repr(C)]
@@ -4624,18 +2519,6 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
-    pub struct wire_cst_list_graph_edge {
-        ptr: *mut wire_cst_graph_edge,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_graph_node {
-        ptr: *mut wire_cst_graph_node,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
     pub struct wire_cst_list_mcp_parameter {
         ptr: *mut wire_cst_mcp_parameter,
         len: i32,
@@ -4644,12 +2527,6 @@ mod io {
     #[derive(Clone, Copy)]
     pub struct wire_cst_list_mcp_tool {
         ptr: *mut i32,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_node_position {
-        ptr: *mut wire_cst_node_position,
         len: i32,
     }
     #[repr(C)]
@@ -4674,12 +2551,6 @@ mod io {
     #[derive(Clone, Copy)]
     pub struct wire_cst_list_record_string_string {
         ptr: *mut wire_cst_record_string_string,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_semantic_edge {
-        ptr: *mut wire_cst_semantic_edge,
         len: i32,
     }
     #[repr(C)]
@@ -4712,33 +2583,9 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
-    pub struct wire_cst_node_position {
-        id: *mut wire_cst_list_prim_u_8_strict,
-        x: f32,
-        y: f32,
-        radius: f32,
-        color: u32,
-        node_type: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
     pub struct wire_cst_record_string_string {
         field0: *mut wire_cst_list_prim_u_8_strict,
         field1: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_semantic_edge {
-        source: *mut wire_cst_list_prim_u_8_strict,
-        target: *mut wire_cst_list_prim_u_8_strict,
-        similarity: f32,
-        is_ghost: bool,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_semantic_edge_result {
-        edges: *mut wire_cst_list_semantic_edge,
-        count: usize,
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
@@ -4746,13 +2593,6 @@ mod io {
         id: *mut wire_cst_list_prim_u_8_strict,
         score: f32,
         text_preview: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_stream_graph_stats {
-        node_count: usize,
-        edge_count: usize,
-        visible_count: usize,
     }
 }
 #[cfg(not(target_family = "wasm"))]
@@ -4791,70 +2631,6 @@ mod web {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> String {
             self
-        }
-    }
-    impl CstDecode<crate::clustering::ClusterAssignment>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusterAssignment {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                3,
-                "Expected 3 elements, got {}",
-                self_.length()
-            );
-            crate::clustering::ClusterAssignment {
-                id: self_.get(0).cst_decode(),
-                cluster_id: self_.get(1).cst_decode(),
-                color: self_.get(2).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::ClusterInfo>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusterInfo {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                4,
-                "Expected 4 elements, got {}",
-                self_.length()
-            );
-            crate::clustering::ClusterInfo {
-                id: self_.get(0).cst_decode(),
-                size: self_.get(1).cst_decode(),
-                color: self_.get(2).cst_decode(),
-                centroid: self_.get(3).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::ClusteringResult>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::ClusteringResult {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                3,
-                "Expected 3 elements, got {}",
-                self_.length()
-            );
-            crate::clustering::ClusteringResult {
-                assignments: self_.get(0).cst_decode(),
-                clusters: self_.get(1).cst_decode(),
-                k: self_.get(2).cst_decode(),
-            }
         }
     }
     impl CstDecode<crate::api::EmbeddingCluster>
@@ -4897,120 +2673,9 @@ mod web {
             }
         }
     }
-    impl CstDecode<crate::graph::GraphEdge>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphEdge {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                4,
-                "Expected 4 elements, got {}",
-                self_.length()
-            );
-            crate::graph::GraphEdge {
-                source: self_.get(0).cst_decode(),
-                target: self_.get(1).cst_decode(),
-                weight: self_.get(2).cst_decode(),
-                edge_type: self_.get(3).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::graph::GraphNode>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphNode {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                7,
-                "Expected 7 elements, got {}",
-                self_.length()
-            );
-            crate::graph::GraphNode {
-                id: self_.get(0).cst_decode(),
-                label: self_.get(1).cst_decode(),
-                node_type: self_.get(2).cst_decode(),
-                x: self_.get(3).cst_decode(),
-                y: self_.get(4).cst_decode(),
-                color: self_.get(5).cst_decode(),
-                metadata: self_.get(6).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::graph::GraphState>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::graph::GraphState {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                2,
-                "Expected 2 elements, got {}",
-                self_.length()
-            );
-            crate::graph::GraphState {
-                nodes: self_.get(0).cst_decode(),
-                edges: self_.get(1).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::api::KnowledgeGraphAnalysis>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::KnowledgeGraphAnalysis {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                2,
-                "Expected 2 elements, got {}",
-                self_.length()
-            );
-            crate::api::KnowledgeGraphAnalysis {
-                clustering: self_.get(0).cst_decode(),
-                semantic_edges: self_.get(1).cst_decode(),
-            }
-        }
-    }
     impl CstDecode<Vec<String>> for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<String> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::ClusterAssignment>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::ClusterAssignment> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::ClusterInfo>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::ClusterInfo> {
             self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
                 .unwrap()
                 .iter()
@@ -5042,30 +2707,6 @@ mod web {
                 .collect()
         }
     }
-    impl CstDecode<Vec<crate::graph::GraphEdge>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::graph::GraphEdge> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::graph::GraphNode>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::graph::GraphNode> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
     impl CstDecode<Vec<crate::mcp::MCPParameter>>
         for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
     {
@@ -5090,18 +2731,6 @@ mod web {
                 .collect()
         }
     }
-    impl CstDecode<Vec<crate::streaming::NodePosition>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::streaming::NodePosition> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
     impl CstDecode<Vec<f32>> for Box<[f32]> {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<f32> {
@@ -5119,18 +2748,6 @@ mod web {
     {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<(String, String)> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::clustering::SemanticEdge>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::clustering::SemanticEdge> {
             self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
                 .unwrap()
                 .iter()
@@ -5214,39 +2831,9 @@ mod web {
             }
         }
     }
-    impl CstDecode<crate::streaming::NodePosition>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::streaming::NodePosition {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                6,
-                "Expected 6 elements, got {}",
-                self_.length()
-            );
-            crate::streaming::NodePosition {
-                id: self_.get(0).cst_decode(),
-                x: self_.get(1).cst_decode(),
-                y: self_.get(2).cst_decode(),
-                radius: self_.get(3).cst_decode(),
-                color: self_.get(4).cst_decode(),
-                node_type: self_.get(5).cst_decode(),
-            }
-        }
-    }
     impl CstDecode<Option<String>> for Option<String> {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Option<String> {
-            self.map(CstDecode::cst_decode)
-        }
-    }
-    impl CstDecode<Option<Vec<f32>>> for Option<Box<[f32]>> {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Option<Vec<f32>> {
             self.map(CstDecode::cst_decode)
         }
     }
@@ -5263,48 +2850,6 @@ mod web {
                 self_.length()
             );
             (self_.get(0).cst_decode(), self_.get(1).cst_decode())
-        }
-    }
-    impl CstDecode<crate::clustering::SemanticEdge>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::SemanticEdge {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                4,
-                "Expected 4 elements, got {}",
-                self_.length()
-            );
-            crate::clustering::SemanticEdge {
-                source: self_.get(0).cst_decode(),
-                target: self_.get(1).cst_decode(),
-                similarity: self_.get(2).cst_decode(),
-                is_ghost: self_.get(3).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::clustering::SemanticEdgeResult>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::clustering::SemanticEdgeResult {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                2,
-                "Expected 2 elements, got {}",
-                self_.length()
-            );
-            crate::clustering::SemanticEdgeResult {
-                edges: self_.get(0).cst_decode(),
-                count: self_.get(1).cst_decode(),
-            }
         }
     }
     impl CstDecode<crate::embeddings::SimilarityResult>
@@ -5325,27 +2870,6 @@ mod web {
                 id: self_.get(0).cst_decode(),
                 score: self_.get(1).cst_decode(),
                 text_preview: self_.get(2).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::api::StreamGraphStats>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::StreamGraphStats {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                3,
-                "Expected 3 elements, got {}",
-                self_.length()
-            );
-            crate::api::StreamGraphStats {
-                node_count: self_.get(0).cst_decode(),
-                edge_count: self_.get(1).cst_decode(),
-                visible_count: self_.get(2).cst_decode(),
             }
         }
     }
@@ -5439,86 +2963,6 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__add_graph_edge(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        source: String,
-        target: String,
-        weight: f32,
-        edge_type: String,
-    ) {
-        wire__crate__api__add_graph_edge_impl(port_, source, target, weight, edge_type)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__add_graph_edges(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        edges: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__add_graph_edges_impl(port_, edges)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__add_graph_node(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        id: String,
-        label: String,
-        node_type: String,
-        x: f32,
-        y: f32,
-        color: Option<String>,
-        metadata: Option<String>,
-    ) {
-        wire__crate__api__add_graph_node_impl(port_, id, label, node_type, x, y, color, metadata)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__add_graph_nodes(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        nodes: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__add_graph_nodes_impl(port_, nodes)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__add_stream_edge(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        from_id: String,
-        to_id: String,
-        strength: f32,
-    ) {
-        wire__crate__api__add_stream_edge_impl(port_, from_id, to_id, strength)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__add_stream_node(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        id: String,
-        x: f32,
-        y: f32,
-        radius: f32,
-        color: u32,
-    ) {
-        wire__crate__api__add_stream_node_impl(port_, id, x, y, radius, color)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__analyze_knowledge_graph(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        k: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        similarity_threshold: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        existing_links: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__analyze_knowledge_graph_impl(
-            port_,
-            entries,
-            k,
-            similarity_threshold,
-            existing_links,
-        )
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__batch_embed(
         port_: flutter_rust_bridge::for_generated::MessagePort,
         texts: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
@@ -5536,18 +2980,6 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__clear_graph(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__clear_graph_impl()
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__clear_stream_graph(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__clear_stream_graph_impl()
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__cluster_embeddings(
         port_: flutter_rust_bridge::for_generated::MessagePort,
         entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
@@ -5557,48 +2989,11 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__cluster_notes(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        k: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        max_iterations: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__cluster_notes_impl(port_, entries, k, max_iterations)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__compute_graph_layout(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        iterations: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__compute_graph_layout_impl(port_, iterations)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__connect_note_to_topics(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        note_id: String,
-        topic_ids: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__connect_note_to_topics_impl(port_, note_id, topic_ids)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__cosine_similarity(
         a: Box<[f32]>,
         b: Box<[f32]>,
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__cosine_similarity_impl(a, b)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__discover_semantic_edges(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        threshold: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        existing_links: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__discover_semantic_edges_impl(port_, entries, threshold, existing_links)
     }
 
     #[wasm_bindgen]
@@ -5645,30 +3040,9 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__get_graph_state(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-    ) {
-        wire__crate__api__get_graph_state_impl(port_)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__get_model_type(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__get_model_type_impl()
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__get_or_create_topic_hub(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        topic: String,
-    ) {
-        wire__crate__api__get_or_create_topic_hub_impl(port_, topic)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__get_stream_graph_stats(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__get_stream_graph_stats_impl()
     }
 
     #[wasm_bindgen]
@@ -5678,22 +3052,9 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__get_visible_graph_nodes(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-    ) {
-        wire__crate__api__get_visible_graph_nodes_impl(port_)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__health_check(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__health_check_impl()
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__init_graph() -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco
-    {
-        wire__crate__api__init_graph_impl()
     }
 
     #[wasm_bindgen]
@@ -5736,12 +3097,6 @@ mod web {
             max_tokens,
             model_type,
         )
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__is_graph_stream_running(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__is_graph_stream_running_impl()
     }
 
     #[wasm_bindgen]
@@ -5868,40 +3223,6 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__pin_stream_node(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        id: String,
-        pinned: bool,
-    ) {
-        wire__crate__api__pin_stream_node_impl(port_, id, pinned)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__remove_graph_node(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        node_id: String,
-    ) {
-        wire__crate__api__remove_graph_node_impl(port_, node_id)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__remove_stream_edge(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        from_id: String,
-        to_id: String,
-    ) {
-        wire__crate__api__remove_stream_edge_impl(port_, from_id, to_id)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__remove_stream_node(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        id: String,
-    ) {
-        wire__crate__api__remove_stream_node_impl(port_, id)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__semantic_search(
         port_: flutter_rust_bridge::for_generated::MessagePort,
         query_text: String,
@@ -5912,44 +3233,9 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__set_stream_node_position(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        id: String,
-        x: f32,
-        y: f32,
-    ) {
-        wire__crate__api__set_stream_node_position_impl(port_, id, x, y)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__start_graph_stream(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-    ) {
-        wire__crate__api__start_graph_stream_impl(port_)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__stop_graph_stream(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__stop_graph_stream_impl()
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__unload_model(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__unload_model_impl()
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__update_graph_viewport(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        x: f32,
-        y: f32,
-        width: f32,
-        height: f32,
-        scale: f32,
-    ) {
-        wire__crate__api__update_graph_viewport_impl(port_, x, y, width, height, scale)
     }
 }
 #[cfg(target_family = "wasm")]

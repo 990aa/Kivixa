@@ -35,7 +35,7 @@ typedef SleepState = Map<String, Object?>;
 /// void initState() {
 ///   super.initState();
 ///   _swc = SleepWakeController(
-///     componentId: 'knowledge_graph',
+///     componentId: 'my_component',
 ///     onSleep: _onSleep,
 ///     onWake: _onWake,
 ///   )..attach();

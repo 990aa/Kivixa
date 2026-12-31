@@ -8,14 +8,11 @@ import 'dart:convert';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:kivixa/src/rust/api.dart';
-import 'package:kivixa/src/rust/clustering.dart';
 import 'package:kivixa/src/rust/embeddings.dart';
 import 'package:kivixa/src/rust/frb_generated.dart';
 import 'package:kivixa/src/rust/frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
-import 'package:kivixa/src/rust/graph.dart';
 import 'package:kivixa/src/rust/mcp.dart';
-import 'package:kivixa/src/rust/streaming.dart';
 
 /// Main entrypoint of the Rust API
 class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
@@ -70,7 +67,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1959240715;
+  int get rustContentHash => -1713613220;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -82,48 +79,6 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
-  Future<void> crateApiAddGraphEdge({
-    required String source,
-    required String target,
-    required double weight,
-    required String edgeType,
-  });
-
-  Future<void> crateApiAddGraphEdges({required List<GraphEdge> edges});
-
-  Future<void> crateApiAddGraphNode({
-    required String id,
-    required String label,
-    required String nodeType,
-    required double x,
-    required double y,
-    String? color,
-    String? metadata,
-  });
-
-  Future<void> crateApiAddGraphNodes({required List<GraphNode> nodes});
-
-  Future<void> crateApiAddStreamEdge({
-    required String fromId,
-    required String toId,
-    required double strength,
-  });
-
-  Future<void> crateApiAddStreamNode({
-    required String id,
-    required double x,
-    required double y,
-    required double radius,
-    required int color,
-  });
-
-  Future<KnowledgeGraphAnalysis> crateApiAnalyzeKnowledgeGraph({
-    required List<EmbeddingEntry> entries,
-    BigInt? k,
-    double? similarityThreshold,
-    List<(String, String)>? existingLinks,
-  });
-
   Future<List<EmbeddingEntry>> crateApiBatchEmbed({
     required List<String> texts,
   });
@@ -133,37 +88,14 @@ abstract class RustLibApi extends BaseApi {
     int? maxTokens,
   });
 
-  void crateApiClearGraph();
-
-  void crateApiClearStreamGraph();
-
   Future<List<EmbeddingCluster>> crateApiClusterEmbeddings({
     required List<EmbeddingEntry> entries,
     required double threshold,
   });
 
-  Future<ClusteringResult> crateApiClusterNotes({
-    required List<EmbeddingEntry> entries,
-    BigInt? k,
-    BigInt? maxIterations,
-  });
-
-  Future<GraphState> crateApiComputeGraphLayout({int? iterations});
-
-  Future<void> crateApiConnectNoteToTopics({
-    required String noteId,
-    required List<String> topicIds,
-  });
-
   double crateApiCosineSimilarity({
     required List<double> a,
     required List<double> b,
-  });
-
-  Future<SemanticEdgeResult> crateApiDiscoverSemanticEdges({
-    required List<EmbeddingEntry> entries,
-    double? threshold,
-    List<(String, String)>? existingLinks,
   });
 
   Future<List<String>> crateApiExtractTopics({
@@ -184,21 +116,11 @@ abstract class RustLibApi extends BaseApi {
 
   BigInt crateApiGetEmbeddingDimension();
 
-  Future<GraphState> crateApiGetGraphState();
-
   int crateApiGetModelType();
-
-  Future<String> crateApiGetOrCreateTopicHub({required String topic});
-
-  StreamGraphStats crateApiGetStreamGraphStats();
 
   String crateApiGetVersion();
 
-  Future<List<NodePosition>> crateApiGetVisibleGraphNodes();
-
   String crateApiHealthCheck();
-
-  void crateApiInitGraph();
 
   Future<void> crateApiInitMcp({
     required String basePath,
@@ -218,8 +140,6 @@ abstract class RustLibApi extends BaseApi {
     required int maxTokens,
     int? modelType,
   });
-
-  bool crateApiIsGraphStreamRunning();
 
   bool crateApiIsMcpInitialized();
 
@@ -260,45 +180,13 @@ abstract class RustLibApi extends BaseApi {
     required String content,
   });
 
-  Future<void> crateApiPinStreamNode({
-    required String id,
-    required bool pinned,
-  });
-
-  Future<void> crateApiRemoveGraphNode({required String nodeId});
-
-  Future<void> crateApiRemoveStreamEdge({
-    required String fromId,
-    required String toId,
-  });
-
-  Future<void> crateApiRemoveStreamNode({required String id});
-
   Future<List<SimilarityResult>> crateApiSemanticSearch({
     required String queryText,
     required List<EmbeddingEntry> entries,
     required BigInt topK,
   });
 
-  Future<void> crateApiSetStreamNodePosition({
-    required String id,
-    required double x,
-    required double y,
-  });
-
-  Future<void> crateApiStartGraphStream();
-
-  void crateApiStopGraphStream();
-
   void crateApiUnloadModel();
-
-  Future<void> crateApiUpdateGraphViewport({
-    required double x,
-    required double y,
-    required double width,
-    required double height,
-    required double scale,
-  });
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -308,250 +196,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required super.generalizedFrbRustBinding,
     required super.portManager,
   });
-
-  @override
-  Future<void> crateApiAddGraphEdge({
-    required String source,
-    required String target,
-    required double weight,
-    required String edgeType,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(source);
-          final arg1 = cst_encode_String(target);
-          final arg2 = cst_encode_f_32(weight);
-          final arg3 = cst_encode_String(edgeType);
-          return wire.wire__crate__api__add_graph_edge(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddGraphEdgeConstMeta,
-        argValues: [source, target, weight, edgeType],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddGraphEdgeConstMeta => const TaskConstMeta(
-    debugName: 'add_graph_edge',
-    argNames: ['source', 'target', 'weight', 'edgeType'],
-  );
-
-  @override
-  Future<void> crateApiAddGraphEdges({required List<GraphEdge> edges}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_graph_edge(edges);
-          return wire.wire__crate__api__add_graph_edges(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddGraphEdgesConstMeta,
-        argValues: [edges],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddGraphEdgesConstMeta =>
-      const TaskConstMeta(debugName: 'add_graph_edges', argNames: ['edges']);
-
-  @override
-  Future<void> crateApiAddGraphNode({
-    required String id,
-    required String label,
-    required String nodeType,
-    required double x,
-    required double y,
-    String? color,
-    String? metadata,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(id);
-          final arg1 = cst_encode_String(label);
-          final arg2 = cst_encode_String(nodeType);
-          final arg3 = cst_encode_f_32(x);
-          final arg4 = cst_encode_f_32(y);
-          final arg5 = cst_encode_opt_String(color);
-          final arg6 = cst_encode_opt_String(metadata);
-          return wire.wire__crate__api__add_graph_node(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-            arg4,
-            arg5,
-            arg6,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddGraphNodeConstMeta,
-        argValues: [id, label, nodeType, x, y, color, metadata],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddGraphNodeConstMeta => const TaskConstMeta(
-    debugName: 'add_graph_node',
-    argNames: ['id', 'label', 'nodeType', 'x', 'y', 'color', 'metadata'],
-  );
-
-  @override
-  Future<void> crateApiAddGraphNodes({required List<GraphNode> nodes}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_graph_node(nodes);
-          return wire.wire__crate__api__add_graph_nodes(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddGraphNodesConstMeta,
-        argValues: [nodes],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddGraphNodesConstMeta =>
-      const TaskConstMeta(debugName: 'add_graph_nodes', argNames: ['nodes']);
-
-  @override
-  Future<void> crateApiAddStreamEdge({
-    required String fromId,
-    required String toId,
-    required double strength,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(fromId);
-          final arg1 = cst_encode_String(toId);
-          final arg2 = cst_encode_f_32(strength);
-          return wire.wire__crate__api__add_stream_edge(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddStreamEdgeConstMeta,
-        argValues: [fromId, toId, strength],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddStreamEdgeConstMeta => const TaskConstMeta(
-    debugName: 'add_stream_edge',
-    argNames: ['fromId', 'toId', 'strength'],
-  );
-
-  @override
-  Future<void> crateApiAddStreamNode({
-    required String id,
-    required double x,
-    required double y,
-    required double radius,
-    required int color,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(id);
-          final arg1 = cst_encode_f_32(x);
-          final arg2 = cst_encode_f_32(y);
-          final arg3 = cst_encode_f_32(radius);
-          final arg4 = cst_encode_u_32(color);
-          return wire.wire__crate__api__add_stream_node(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-            arg4,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAddStreamNodeConstMeta,
-        argValues: [id, x, y, radius, color],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAddStreamNodeConstMeta => const TaskConstMeta(
-    debugName: 'add_stream_node',
-    argNames: ['id', 'x', 'y', 'radius', 'color'],
-  );
-
-  @override
-  Future<KnowledgeGraphAnalysis> crateApiAnalyzeKnowledgeGraph({
-    required List<EmbeddingEntry> entries,
-    BigInt? k,
-    double? similarityThreshold,
-    List<(String, String)>? existingLinks,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_embedding_entry(entries);
-          final arg1 = cst_encode_opt_box_autoadd_usize(k);
-          final arg2 = cst_encode_opt_box_autoadd_f_32(similarityThreshold);
-          final arg3 = cst_encode_opt_list_record_string_string(existingLinks);
-          return wire.wire__crate__api__analyze_knowledge_graph(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_knowledge_graph_analysis,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiAnalyzeKnowledgeGraphConstMeta,
-        argValues: [entries, k, similarityThreshold, existingLinks],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiAnalyzeKnowledgeGraphConstMeta =>
-      const TaskConstMeta(
-        debugName: 'analyze_knowledge_graph',
-        argNames: ['entries', 'k', 'similarityThreshold', 'existingLinks'],
-      );
 
   @override
   Future<List<EmbeddingEntry>> crateApiBatchEmbed({
@@ -606,48 +250,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  void crateApiClearGraph() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__clear_graph();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiClearGraphConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiClearGraphConstMeta =>
-      const TaskConstMeta(debugName: 'clear_graph', argNames: []);
-
-  @override
-  void crateApiClearStreamGraph() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__clear_stream_graph();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiClearStreamGraphConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiClearStreamGraphConstMeta =>
-      const TaskConstMeta(debugName: 'clear_stream_graph', argNames: []);
-
-  @override
   Future<List<EmbeddingCluster>> crateApiClusterEmbeddings({
     required List<EmbeddingEntry> entries,
     required double threshold,
@@ -676,93 +278,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<ClusteringResult> crateApiClusterNotes({
-    required List<EmbeddingEntry> entries,
-    BigInt? k,
-    BigInt? maxIterations,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_embedding_entry(entries);
-          final arg1 = cst_encode_opt_box_autoadd_usize(k);
-          final arg2 = cst_encode_opt_box_autoadd_usize(maxIterations);
-          return wire.wire__crate__api__cluster_notes(port_, arg0, arg1, arg2);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_clustering_result,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiClusterNotesConstMeta,
-        argValues: [entries, k, maxIterations],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiClusterNotesConstMeta => const TaskConstMeta(
-    debugName: 'cluster_notes',
-    argNames: ['entries', 'k', 'maxIterations'],
-  );
-
-  @override
-  Future<GraphState> crateApiComputeGraphLayout({int? iterations}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_opt_box_autoadd_u_32(iterations);
-          return wire.wire__crate__api__compute_graph_layout(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_graph_state,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiComputeGraphLayoutConstMeta,
-        argValues: [iterations],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiComputeGraphLayoutConstMeta => const TaskConstMeta(
-    debugName: 'compute_graph_layout',
-    argNames: ['iterations'],
-  );
-
-  @override
-  Future<void> crateApiConnectNoteToTopics({
-    required String noteId,
-    required List<String> topicIds,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(noteId);
-          final arg1 = cst_encode_list_String(topicIds);
-          return wire.wire__crate__api__connect_note_to_topics(
-            port_,
-            arg0,
-            arg1,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiConnectNoteToTopicsConstMeta,
-        argValues: [noteId, topicIds],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiConnectNoteToTopicsConstMeta =>
-      const TaskConstMeta(
-        debugName: 'connect_note_to_topics',
-        argNames: ['noteId', 'topicIds'],
-      );
-
-  @override
   double crateApiCosineSimilarity({
     required List<double> a,
     required List<double> b,
@@ -787,42 +302,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiCosineSimilarityConstMeta =>
       const TaskConstMeta(debugName: 'cosine_similarity', argNames: ['a', 'b']);
-
-  @override
-  Future<SemanticEdgeResult> crateApiDiscoverSemanticEdges({
-    required List<EmbeddingEntry> entries,
-    double? threshold,
-    List<(String, String)>? existingLinks,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_embedding_entry(entries);
-          final arg1 = cst_encode_opt_box_autoadd_f_32(threshold);
-          final arg2 = cst_encode_opt_list_record_string_string(existingLinks);
-          return wire.wire__crate__api__discover_semantic_edges(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_semantic_edge_result,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiDiscoverSemanticEdgesConstMeta,
-        argValues: [entries, threshold, existingLinks],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiDiscoverSemanticEdgesConstMeta =>
-      const TaskConstMeta(
-        debugName: 'discover_semantic_edges',
-        argNames: ['entries', 'threshold', 'existingLinks'],
-      );
 
   @override
   Future<List<String>> crateApiExtractTopics({
@@ -962,27 +441,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: 'get_embedding_dimension', argNames: []);
 
   @override
-  Future<GraphState> crateApiGetGraphState() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          return wire.wire__crate__api__get_graph_state(port_);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_graph_state,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiGetGraphStateConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetGraphStateConstMeta =>
-      const TaskConstMeta(debugName: 'get_graph_state', argNames: []);
-
-  @override
   int crateApiGetModelType() {
     return handler.executeSync(
       SyncTask(
@@ -1002,52 +460,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiGetModelTypeConstMeta =>
       const TaskConstMeta(debugName: 'get_model_type', argNames: []);
-
-  @override
-  Future<String> crateApiGetOrCreateTopicHub({required String topic}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(topic);
-          return wire.wire__crate__api__get_or_create_topic_hub(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_String,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiGetOrCreateTopicHubConstMeta,
-        argValues: [topic],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetOrCreateTopicHubConstMeta =>
-      const TaskConstMeta(
-        debugName: 'get_or_create_topic_hub',
-        argNames: ['topic'],
-      );
-
-  @override
-  StreamGraphStats crateApiGetStreamGraphStats() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__get_stream_graph_stats();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_stream_graph_stats,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiGetStreamGraphStatsConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetStreamGraphStatsConstMeta =>
-      const TaskConstMeta(debugName: 'get_stream_graph_stats', argNames: []);
 
   @override
   String crateApiGetVersion() {
@@ -1071,27 +483,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: 'get_version', argNames: []);
 
   @override
-  Future<List<NodePosition>> crateApiGetVisibleGraphNodes() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          return wire.wire__crate__api__get_visible_graph_nodes(port_);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_node_position,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiGetVisibleGraphNodesConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetVisibleGraphNodesConstMeta =>
-      const TaskConstMeta(debugName: 'get_visible_graph_nodes', argNames: []);
-
-  @override
   String crateApiHealthCheck() {
     return handler.executeSync(
       SyncTask(
@@ -1111,27 +502,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiHealthCheckConstMeta =>
       const TaskConstMeta(debugName: 'health_check', argNames: []);
-
-  @override
-  void crateApiInitGraph() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__init_graph();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiInitGraphConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiInitGraphConstMeta =>
-      const TaskConstMeta(debugName: 'init_graph', argNames: []);
 
   @override
   Future<void> crateApiInitMcp({
@@ -1253,27 +623,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           'modelType',
         ],
       );
-
-  @override
-  bool crateApiIsGraphStreamRunning() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__is_graph_stream_running();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_bool,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiIsGraphStreamRunningConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiIsGraphStreamRunningConstMeta =>
-      const TaskConstMeta(debugName: 'is_graph_stream_running', argNames: []);
 
   @override
   bool crateApiIsMcpInitialized() {
@@ -1666,106 +1015,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<void> crateApiPinStreamNode({
-    required String id,
-    required bool pinned,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(id);
-          final arg1 = cst_encode_bool(pinned);
-          return wire.wire__crate__api__pin_stream_node(port_, arg0, arg1);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiPinStreamNodeConstMeta,
-        argValues: [id, pinned],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiPinStreamNodeConstMeta => const TaskConstMeta(
-    debugName: 'pin_stream_node',
-    argNames: ['id', 'pinned'],
-  );
-
-  @override
-  Future<void> crateApiRemoveGraphNode({required String nodeId}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(nodeId);
-          return wire.wire__crate__api__remove_graph_node(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiRemoveGraphNodeConstMeta,
-        argValues: [nodeId],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiRemoveGraphNodeConstMeta =>
-      const TaskConstMeta(debugName: 'remove_graph_node', argNames: ['nodeId']);
-
-  @override
-  Future<void> crateApiRemoveStreamEdge({
-    required String fromId,
-    required String toId,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(fromId);
-          final arg1 = cst_encode_String(toId);
-          return wire.wire__crate__api__remove_stream_edge(port_, arg0, arg1);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiRemoveStreamEdgeConstMeta,
-        argValues: [fromId, toId],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiRemoveStreamEdgeConstMeta => const TaskConstMeta(
-    debugName: 'remove_stream_edge',
-    argNames: ['fromId', 'toId'],
-  );
-
-  @override
-  Future<void> crateApiRemoveStreamNode({required String id}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(id);
-          return wire.wire__crate__api__remove_stream_node(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiRemoveStreamNodeConstMeta,
-        argValues: [id],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiRemoveStreamNodeConstMeta =>
-      const TaskConstMeta(debugName: 'remove_stream_node', argNames: ['id']);
-
-  @override
   Future<List<SimilarityResult>> crateApiSemanticSearch({
     required String queryText,
     required List<EmbeddingEntry> entries,
@@ -1801,84 +1050,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<void> crateApiSetStreamNodePosition({
-    required String id,
-    required double x,
-    required double y,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(id);
-          final arg1 = cst_encode_f_32(x);
-          final arg2 = cst_encode_f_32(y);
-          return wire.wire__crate__api__set_stream_node_position(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiSetStreamNodePositionConstMeta,
-        argValues: [id, x, y],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiSetStreamNodePositionConstMeta =>
-      const TaskConstMeta(
-        debugName: 'set_stream_node_position',
-        argNames: ['id', 'x', 'y'],
-      );
-
-  @override
-  Future<void> crateApiStartGraphStream() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          return wire.wire__crate__api__start_graph_stream(port_);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiStartGraphStreamConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiStartGraphStreamConstMeta =>
-      const TaskConstMeta(debugName: 'start_graph_stream', argNames: []);
-
-  @override
-  void crateApiStopGraphStream() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__stop_graph_stream();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiStopGraphStreamConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiStopGraphStreamConstMeta =>
-      const TaskConstMeta(debugName: 'stop_graph_stream', argNames: []);
-
-  @override
   void crateApiUnloadModel() {
     return handler.executeSync(
       SyncTask(
@@ -1899,48 +1070,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiUnloadModelConstMeta =>
       const TaskConstMeta(debugName: 'unload_model', argNames: []);
 
-  @override
-  Future<void> crateApiUpdateGraphViewport({
-    required double x,
-    required double y,
-    required double width,
-    required double height,
-    required double scale,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_f_32(x);
-          final arg1 = cst_encode_f_32(y);
-          final arg2 = cst_encode_f_32(width);
-          final arg3 = cst_encode_f_32(height);
-          final arg4 = cst_encode_f_32(scale);
-          return wire.wire__crate__api__update_graph_viewport(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-            arg4,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_unit,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiUpdateGraphViewportConstMeta,
-        argValues: [x, y, width, height, scale],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiUpdateGraphViewportConstMeta =>
-      const TaskConstMeta(
-        debugName: 'update_graph_viewport',
-        argNames: ['x', 'y', 'width', 'height', 'scale'],
-      );
-
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -1957,12 +1086,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   bool dco_decode_bool(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as bool;
-  }
-
-  @protected
-  double dco_decode_box_autoadd_f_32(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as double;
   }
 
   @protected
@@ -1987,46 +1110,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BigInt dco_decode_box_autoadd_usize(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_usize(raw);
-  }
-
-  @protected
-  ClusterAssignment dco_decode_cluster_assignment(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return ClusterAssignment(
-      id: dco_decode_String(arr[0]),
-      clusterId: dco_decode_usize(arr[1]),
-      color: dco_decode_String(arr[2]),
-    );
-  }
-
-  @protected
-  ClusterInfo dco_decode_cluster_info(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
-    return ClusterInfo(
-      id: dco_decode_usize(arr[0]),
-      size: dco_decode_usize(arr[1]),
-      color: dco_decode_String(arr[2]),
-      centroid: dco_decode_opt_list_prim_f_32_strict(arr[3]),
-    );
-  }
-
-  @protected
-  ClusteringResult dco_decode_clustering_result(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return ClusteringResult(
-      assignments: dco_decode_list_cluster_assignment(arr[0]),
-      clusters: dco_decode_list_cluster_info(arr[1]),
-      k: dco_decode_usize(arr[2]),
-    );
   }
 
   @protected
@@ -2058,82 +1141,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  GraphEdge dco_decode_graph_edge(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
-    return GraphEdge(
-      source: dco_decode_String(arr[0]),
-      target: dco_decode_String(arr[1]),
-      weight: dco_decode_f_32(arr[2]),
-      edgeType: dco_decode_String(arr[3]),
-    );
-  }
-
-  @protected
-  GraphNode dco_decode_graph_node(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
-    return GraphNode(
-      id: dco_decode_String(arr[0]),
-      label: dco_decode_String(arr[1]),
-      nodeType: dco_decode_String(arr[2]),
-      x: dco_decode_f_32(arr[3]),
-      y: dco_decode_f_32(arr[4]),
-      color: dco_decode_opt_String(arr[5]),
-      metadata: dco_decode_opt_String(arr[6]),
-    );
-  }
-
-  @protected
-  GraphState dco_decode_graph_state(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return GraphState(
-      nodes: dco_decode_list_graph_node(arr[0]),
-      edges: dco_decode_list_graph_edge(arr[1]),
-    );
-  }
-
-  @protected
   int dco_decode_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
   }
 
   @protected
-  KnowledgeGraphAnalysis dco_decode_knowledge_graph_analysis(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return KnowledgeGraphAnalysis(
-      clustering: dco_decode_clustering_result(arr[0]),
-      semanticEdges: dco_decode_semantic_edge_result(arr[1]),
-    );
-  }
-
-  @protected
   List<String> dco_decode_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_String).toList();
-  }
-
-  @protected
-  List<ClusterAssignment> dco_decode_list_cluster_assignment(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_cluster_assignment).toList();
-  }
-
-  @protected
-  List<ClusterInfo> dco_decode_list_cluster_info(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_cluster_info).toList();
   }
 
   @protected
@@ -2149,18 +1165,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<GraphEdge> dco_decode_list_graph_edge(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_graph_edge).toList();
-  }
-
-  @protected
-  List<GraphNode> dco_decode_list_graph_node(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_graph_node).toList();
-  }
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_mcp_parameter).toList();
@@ -2170,12 +1174,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<MCPTool> dco_decode_list_mcp_tool(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_mcp_tool).toList();
-  }
-
-  @protected
-  List<NodePosition> dco_decode_list_node_position(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_node_position).toList();
   }
 
   @protected
@@ -2200,12 +1198,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_record_string_string).toList();
-  }
-
-  @protected
-  List<SemanticEdge> dco_decode_list_semantic_edge(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_semantic_edge).toList();
   }
 
   @protected
@@ -2267,31 +1259,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  NodePosition dco_decode_node_position(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
-    return NodePosition(
-      id: dco_decode_String(arr[0]),
-      x: dco_decode_f_32(arr[1]),
-      y: dco_decode_f_32(arr[2]),
-      radius: dco_decode_f_32(arr[3]),
-      color: dco_decode_u_32(arr[4]),
-      nodeType: dco_decode_String(arr[5]),
-    );
-  }
-
-  @protected
   String? dco_decode_opt_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_String(raw);
-  }
-
-  @protected
-  double? dco_decode_opt_box_autoadd_f_32(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_box_autoadd_f_32(raw);
   }
 
   @protected
@@ -2319,20 +1289,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  Float32List? dco_decode_opt_list_prim_f_32_strict(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_list_prim_f_32_strict(raw);
-  }
-
-  @protected
-  List<(String, String)>? dco_decode_opt_list_record_string_string(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_list_record_string_string(raw);
-  }
-
-  @protected
   (String, String) dco_decode_record_string_string(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2340,32 +1296,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
     return (dco_decode_String(arr[0]), dco_decode_String(arr[1]));
-  }
-
-  @protected
-  SemanticEdge dco_decode_semantic_edge(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
-    return SemanticEdge(
-      source: dco_decode_String(arr[0]),
-      target: dco_decode_String(arr[1]),
-      similarity: dco_decode_f_32(arr[2]),
-      isGhost: dco_decode_bool(arr[3]),
-    );
-  }
-
-  @protected
-  SemanticEdgeResult dco_decode_semantic_edge_result(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return SemanticEdgeResult(
-      edges: dco_decode_list_semantic_edge(arr[0]),
-      count: dco_decode_usize(arr[1]),
-    );
   }
 
   @protected
@@ -2378,19 +1308,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       id: dco_decode_String(arr[0]),
       score: dco_decode_f_32(arr[1]),
       textPreview: dco_decode_opt_String(arr[2]),
-    );
-  }
-
-  @protected
-  StreamGraphStats dco_decode_stream_graph_stats(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return StreamGraphStats(
-      nodeCount: dco_decode_usize(arr[0]),
-      edgeCount: dco_decode_usize(arr[1]),
-      visibleCount: dco_decode_usize(arr[2]),
     );
   }
 
@@ -2445,12 +1362,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  double sse_decode_box_autoadd_f_32(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_f_32(deserializer));
-  }
-
-  @protected
   int sse_decode_box_autoadd_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_i_32(deserializer));
@@ -2474,49 +1385,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BigInt sse_decode_box_autoadd_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_usize(deserializer));
-  }
-
-  @protected
-  ClusterAssignment sse_decode_cluster_assignment(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_String(deserializer);
-    final var_clusterId = sse_decode_usize(deserializer);
-    final var_color = sse_decode_String(deserializer);
-    return ClusterAssignment(
-      id: var_id,
-      clusterId: var_clusterId,
-      color: var_color,
-    );
-  }
-
-  @protected
-  ClusterInfo sse_decode_cluster_info(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_usize(deserializer);
-    final var_size = sse_decode_usize(deserializer);
-    final var_color = sse_decode_String(deserializer);
-    final var_centroid = sse_decode_opt_list_prim_f_32_strict(deserializer);
-    return ClusterInfo(
-      id: var_id,
-      size: var_size,
-      color: var_color,
-      centroid: var_centroid,
-    );
-  }
-
-  @protected
-  ClusteringResult sse_decode_clustering_result(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_assignments = sse_decode_list_cluster_assignment(deserializer);
-    final var_clusters = sse_decode_list_cluster_info(deserializer);
-    final var_k = sse_decode_usize(deserializer);
-    return ClusteringResult(
-      assignments: var_assignments,
-      clusters: var_clusters,
-      k: var_k,
-    );
   }
 
   @protected
@@ -2546,66 +1414,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  GraphEdge sse_decode_graph_edge(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_source = sse_decode_String(deserializer);
-    final var_target = sse_decode_String(deserializer);
-    final var_weight = sse_decode_f_32(deserializer);
-    final var_edgeType = sse_decode_String(deserializer);
-    return GraphEdge(
-      source: var_source,
-      target: var_target,
-      weight: var_weight,
-      edgeType: var_edgeType,
-    );
-  }
-
-  @protected
-  GraphNode sse_decode_graph_node(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_String(deserializer);
-    final var_label = sse_decode_String(deserializer);
-    final var_nodeType = sse_decode_String(deserializer);
-    final var_x = sse_decode_f_32(deserializer);
-    final var_y = sse_decode_f_32(deserializer);
-    final var_color = sse_decode_opt_String(deserializer);
-    final var_metadata = sse_decode_opt_String(deserializer);
-    return GraphNode(
-      id: var_id,
-      label: var_label,
-      nodeType: var_nodeType,
-      x: var_x,
-      y: var_y,
-      color: var_color,
-      metadata: var_metadata,
-    );
-  }
-
-  @protected
-  GraphState sse_decode_graph_state(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_nodes = sse_decode_list_graph_node(deserializer);
-    final var_edges = sse_decode_list_graph_edge(deserializer);
-    return GraphState(nodes: var_nodes, edges: var_edges);
-  }
-
-  @protected
   int sse_decode_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getInt32();
-  }
-
-  @protected
-  KnowledgeGraphAnalysis sse_decode_knowledge_graph_analysis(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_clustering = sse_decode_clustering_result(deserializer);
-    final var_semanticEdges = sse_decode_semantic_edge_result(deserializer);
-    return KnowledgeGraphAnalysis(
-      clustering: var_clustering,
-      semanticEdges: var_semanticEdges,
-    );
   }
 
   @protected
@@ -2616,32 +1427,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final ans_ = <String>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_String(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<ClusterAssignment> sse_decode_list_cluster_assignment(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <ClusterAssignment>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_cluster_assignment(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<ClusterInfo> sse_decode_list_cluster_info(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <ClusterInfo>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_cluster_info(deserializer));
     }
     return ans_;
   }
@@ -2675,30 +1460,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<GraphEdge> sse_decode_list_graph_edge(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <GraphEdge>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_graph_edge(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<GraphNode> sse_decode_list_graph_node(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <GraphNode>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_graph_node(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
   List<MCPParameter> sse_decode_list_mcp_parameter(
     SseDeserializer deserializer,
   ) {
@@ -2720,20 +1481,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final ans_ = <MCPTool>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_mcp_tool(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<NodePosition> sse_decode_list_node_position(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <NodePosition>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_node_position(deserializer));
     }
     return ans_;
   }
@@ -2769,20 +1516,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final ans_ = <(String, String)>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_record_string_string(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<SemanticEdge> sse_decode_list_semantic_edge(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <SemanticEdge>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_semantic_edge(deserializer));
     }
     return ans_;
   }
@@ -2857,41 +1590,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  NodePosition sse_decode_node_position(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_String(deserializer);
-    final var_x = sse_decode_f_32(deserializer);
-    final var_y = sse_decode_f_32(deserializer);
-    final var_radius = sse_decode_f_32(deserializer);
-    final var_color = sse_decode_u_32(deserializer);
-    final var_nodeType = sse_decode_String(deserializer);
-    return NodePosition(
-      id: var_id,
-      x: var_x,
-      y: var_y,
-      radius: var_radius,
-      color: var_color,
-      nodeType: var_nodeType,
-    );
-  }
-
-  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_String(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
-  double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_box_autoadd_f_32(deserializer));
     } else {
       return null;
     }
@@ -2942,32 +1645,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  Float32List? sse_decode_opt_list_prim_f_32_strict(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_list_prim_f_32_strict(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
-  List<(String, String)>? sse_decode_opt_list_record_string_string(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_list_record_string_string(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
   (String, String) sse_decode_record_string_string(
     SseDeserializer deserializer,
   ) {
@@ -2975,31 +1652,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final var_field0 = sse_decode_String(deserializer);
     final var_field1 = sse_decode_String(deserializer);
     return (var_field0, var_field1);
-  }
-
-  @protected
-  SemanticEdge sse_decode_semantic_edge(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_source = sse_decode_String(deserializer);
-    final var_target = sse_decode_String(deserializer);
-    final var_similarity = sse_decode_f_32(deserializer);
-    final var_isGhost = sse_decode_bool(deserializer);
-    return SemanticEdge(
-      source: var_source,
-      target: var_target,
-      similarity: var_similarity,
-      isGhost: var_isGhost,
-    );
-  }
-
-  @protected
-  SemanticEdgeResult sse_decode_semantic_edge_result(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_edges = sse_decode_list_semantic_edge(deserializer);
-    final var_count = sse_decode_usize(deserializer);
-    return SemanticEdgeResult(edges: var_edges, count: var_count);
   }
 
   @protected
@@ -3012,19 +1664,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       id: var_id,
       score: var_score,
       textPreview: var_textPreview,
-    );
-  }
-
-  @protected
-  StreamGraphStats sse_decode_stream_graph_stats(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_nodeCount = sse_decode_usize(deserializer);
-    final var_edgeCount = sse_decode_usize(deserializer);
-    final var_visibleCount = sse_decode_usize(deserializer);
-    return StreamGraphStats(
-      nodeCount: var_nodeCount,
-      edgeCount: var_edgeCount,
-      visibleCount: var_visibleCount,
     );
   }
 
@@ -3134,12 +1773,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_f_32(self, serializer);
-  }
-
-  @protected
   void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self, serializer);
@@ -3164,37 +1797,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_box_autoadd_usize(BigInt self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(self, serializer);
-  }
-
-  @protected
-  void sse_encode_cluster_assignment(
-    ClusterAssignment self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.id, serializer);
-    sse_encode_usize(self.clusterId, serializer);
-    sse_encode_String(self.color, serializer);
-  }
-
-  @protected
-  void sse_encode_cluster_info(ClusterInfo self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(self.id, serializer);
-    sse_encode_usize(self.size, serializer);
-    sse_encode_String(self.color, serializer);
-    sse_encode_opt_list_prim_f_32_strict(self.centroid, serializer);
-  }
-
-  @protected
-  void sse_encode_clustering_result(
-    ClusteringResult self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_list_cluster_assignment(self.assignments, serializer);
-    sse_encode_list_cluster_info(self.clusters, serializer);
-    sse_encode_usize(self.k, serializer);
   }
 
   @protected
@@ -3224,47 +1826,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_graph_edge(GraphEdge self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.source, serializer);
-    sse_encode_String(self.target, serializer);
-    sse_encode_f_32(self.weight, serializer);
-    sse_encode_String(self.edgeType, serializer);
-  }
-
-  @protected
-  void sse_encode_graph_node(GraphNode self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.id, serializer);
-    sse_encode_String(self.label, serializer);
-    sse_encode_String(self.nodeType, serializer);
-    sse_encode_f_32(self.x, serializer);
-    sse_encode_f_32(self.y, serializer);
-    sse_encode_opt_String(self.color, serializer);
-    sse_encode_opt_String(self.metadata, serializer);
-  }
-
-  @protected
-  void sse_encode_graph_state(GraphState self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_list_graph_node(self.nodes, serializer);
-    sse_encode_list_graph_edge(self.edges, serializer);
-  }
-
-  @protected
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
-  }
-
-  @protected
-  void sse_encode_knowledge_graph_analysis(
-    KnowledgeGraphAnalysis self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_clustering_result(self.clustering, serializer);
-    sse_encode_semantic_edge_result(self.semanticEdges, serializer);
   }
 
   @protected
@@ -3273,30 +1837,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_String(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_cluster_assignment(
-    List<ClusterAssignment> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_cluster_assignment(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_cluster_info(
-    List<ClusterInfo> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_cluster_info(item, serializer);
     }
   }
 
@@ -3325,30 +1865,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_graph_edge(
-    List<GraphEdge> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_graph_edge(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_graph_node(
-    List<GraphNode> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_graph_node(item, serializer);
-    }
-  }
-
-  @protected
   void sse_encode_list_mcp_parameter(
     List<MCPParameter> self,
     SseSerializer serializer,
@@ -3366,18 +1882,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_mcp_tool(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_node_position(
-    List<NodePosition> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_node_position(item, serializer);
     }
   }
 
@@ -3422,18 +1926,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_record_string_string(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_semantic_edge(
-    List<SemanticEdge> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_semantic_edge(item, serializer);
     }
   }
 
@@ -3490,33 +1982,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_node_position(NodePosition self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.id, serializer);
-    sse_encode_f_32(self.x, serializer);
-    sse_encode_f_32(self.y, serializer);
-    sse_encode_f_32(self.radius, serializer);
-    sse_encode_u_32(self.color, serializer);
-    sse_encode_String(self.nodeType, serializer);
-  }
-
-  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_String(self, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_box_autoadd_f_32(self, serializer);
     }
   }
 
@@ -3567,32 +2038,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_list_prim_f_32_strict(
-    Float32List? self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_list_prim_f_32_strict(self, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_opt_list_record_string_string(
-    List<(String, String)>? self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_list_record_string_string(self, serializer);
-    }
-  }
-
-  @protected
   void sse_encode_record_string_string(
     (String, String) self,
     SseSerializer serializer,
@@ -3600,25 +2045,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
-  }
-
-  @protected
-  void sse_encode_semantic_edge(SemanticEdge self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.source, serializer);
-    sse_encode_String(self.target, serializer);
-    sse_encode_f_32(self.similarity, serializer);
-    sse_encode_bool(self.isGhost, serializer);
-  }
-
-  @protected
-  void sse_encode_semantic_edge_result(
-    SemanticEdgeResult self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_list_semantic_edge(self.edges, serializer);
-    sse_encode_usize(self.count, serializer);
   }
 
   @protected
@@ -3630,17 +2056,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.id, serializer);
     sse_encode_f_32(self.score, serializer);
     sse_encode_opt_String(self.textPreview, serializer);
-  }
-
-  @protected
-  void sse_encode_stream_graph_stats(
-    StreamGraphStats self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(self.nodeCount, serializer);
-    sse_encode_usize(self.edgeCount, serializer);
-    sse_encode_usize(self.visibleCount, serializer);
   }
 
   @protected

@@ -4,7 +4,6 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
-import 'clustering.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -12,12 +11,9 @@ import 'dart:ffi' as ffi;
 
 import 'embeddings.dart';
 import 'frb_generated.dart';
-import 'graph.dart';
 import 'mcp.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
-
-import 'streaming.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -37,9 +33,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
-  double dco_decode_box_autoadd_f_32(dynamic raw);
-
-  @protected
   int dco_decode_box_autoadd_i_32(dynamic raw);
 
   @protected
@@ -52,15 +45,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_usize(dynamic raw);
 
   @protected
-  ClusterAssignment dco_decode_cluster_assignment(dynamic raw);
-
-  @protected
-  ClusterInfo dco_decode_cluster_info(dynamic raw);
-
-  @protected
-  ClusteringResult dco_decode_clustering_result(dynamic raw);
-
-  @protected
   EmbeddingCluster dco_decode_embedding_cluster(dynamic raw);
 
   @protected
@@ -70,28 +54,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double dco_decode_f_32(dynamic raw);
 
   @protected
-  GraphEdge dco_decode_graph_edge(dynamic raw);
-
-  @protected
-  GraphNode dco_decode_graph_node(dynamic raw);
-
-  @protected
-  GraphState dco_decode_graph_state(dynamic raw);
-
-  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
-  KnowledgeGraphAnalysis dco_decode_knowledge_graph_analysis(dynamic raw);
-
-  @protected
   List<String> dco_decode_list_String(dynamic raw);
-
-  @protected
-  List<ClusterAssignment> dco_decode_list_cluster_assignment(dynamic raw);
-
-  @protected
-  List<ClusterInfo> dco_decode_list_cluster_info(dynamic raw);
 
   @protected
   List<EmbeddingCluster> dco_decode_list_embedding_cluster(dynamic raw);
@@ -100,19 +66,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<EmbeddingEntry> dco_decode_list_embedding_entry(dynamic raw);
 
   @protected
-  List<GraphEdge> dco_decode_list_graph_edge(dynamic raw);
-
-  @protected
-  List<GraphNode> dco_decode_list_graph_node(dynamic raw);
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw);
 
   @protected
   List<MCPTool> dco_decode_list_mcp_tool(dynamic raw);
-
-  @protected
-  List<NodePosition> dco_decode_list_node_position(dynamic raw);
 
   @protected
   List<double> dco_decode_list_prim_f_32_loose(dynamic raw);
@@ -125,9 +82,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
-
-  @protected
-  List<SemanticEdge> dco_decode_list_semantic_edge(dynamic raw);
 
   @protected
   List<SimilarityResult> dco_decode_list_similarity_result(dynamic raw);
@@ -148,13 +102,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult dco_decode_mcp_tool_result(dynamic raw);
 
   @protected
-  NodePosition dco_decode_node_position(dynamic raw);
-
-  @protected
   String? dco_decode_opt_String(dynamic raw);
-
-  @protected
-  double? dco_decode_opt_box_autoadd_f_32(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
@@ -169,25 +117,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String>? dco_decode_opt_list_String(dynamic raw);
 
   @protected
-  Float32List? dco_decode_opt_list_prim_f_32_strict(dynamic raw);
-
-  @protected
-  List<(String, String)>? dco_decode_opt_list_record_string_string(dynamic raw);
-
-  @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
 
   @protected
-  SemanticEdge dco_decode_semantic_edge(dynamic raw);
-
-  @protected
-  SemanticEdgeResult dco_decode_semantic_edge_result(dynamic raw);
-
-  @protected
   SimilarityResult dco_decode_similarity_result(dynamic raw);
-
-  @protected
-  StreamGraphStats dco_decode_stream_graph_stats(dynamic raw);
 
   @protected
   TaskCategory dco_decode_task_category(dynamic raw);
@@ -214,9 +147,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
-  double sse_decode_box_autoadd_f_32(SseDeserializer deserializer);
-
-  @protected
   int sse_decode_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
@@ -231,15 +161,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_usize(SseDeserializer deserializer);
 
   @protected
-  ClusterAssignment sse_decode_cluster_assignment(SseDeserializer deserializer);
-
-  @protected
-  ClusterInfo sse_decode_cluster_info(SseDeserializer deserializer);
-
-  @protected
-  ClusteringResult sse_decode_clustering_result(SseDeserializer deserializer);
-
-  @protected
   EmbeddingCluster sse_decode_embedding_cluster(SseDeserializer deserializer);
 
   @protected
@@ -249,32 +170,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
-  GraphEdge sse_decode_graph_edge(SseDeserializer deserializer);
-
-  @protected
-  GraphNode sse_decode_graph_node(SseDeserializer deserializer);
-
-  @protected
-  GraphState sse_decode_graph_state(SseDeserializer deserializer);
-
-  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
-  KnowledgeGraphAnalysis sse_decode_knowledge_graph_analysis(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
-
-  @protected
-  List<ClusterAssignment> sse_decode_list_cluster_assignment(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<ClusterInfo> sse_decode_list_cluster_info(SseDeserializer deserializer);
 
   @protected
   List<EmbeddingCluster> sse_decode_list_embedding_cluster(
@@ -287,23 +186,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<GraphEdge> sse_decode_list_graph_edge(SseDeserializer deserializer);
-
-  @protected
-  List<GraphNode> sse_decode_list_graph_node(SseDeserializer deserializer);
-
-  @protected
   List<MCPParameter> sse_decode_list_mcp_parameter(
     SseDeserializer deserializer,
   );
 
   @protected
   List<MCPTool> sse_decode_list_mcp_tool(SseDeserializer deserializer);
-
-  @protected
-  List<NodePosition> sse_decode_list_node_position(
-    SseDeserializer deserializer,
-  );
 
   @protected
   List<double> sse_decode_list_prim_f_32_loose(SseDeserializer deserializer);
@@ -316,11 +204,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<SemanticEdge> sse_decode_list_semantic_edge(
     SseDeserializer deserializer,
   );
 
@@ -345,13 +228,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult sse_decode_mcp_tool_result(SseDeserializer deserializer);
 
   @protected
-  NodePosition sse_decode_node_position(SseDeserializer deserializer);
-
-  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
-
-  @protected
-  double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
@@ -366,33 +243,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String>? sse_decode_opt_list_String(SseDeserializer deserializer);
 
   @protected
-  Float32List? sse_decode_opt_list_prim_f_32_strict(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<(String, String)>? sse_decode_opt_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   (String, String) sse_decode_record_string_string(
     SseDeserializer deserializer,
   );
 
   @protected
-  SemanticEdge sse_decode_semantic_edge(SseDeserializer deserializer);
-
-  @protected
-  SemanticEdgeResult sse_decode_semantic_edge_result(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   SimilarityResult sse_decode_similarity_result(SseDeserializer deserializer);
-
-  @protected
-  StreamGraphStats sse_decode_stream_graph_stats(SseDeserializer deserializer);
 
   @protected
   TaskCategory sse_decode_task_category(SseDeserializer deserializer);
@@ -421,12 +277,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_list_prim_u_8_strict> cst_encode_String(String raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return cst_encode_list_prim_u_8_strict(utf8.encoder.convert(raw));
-  }
-
-  @protected
-  ffi.Pointer<ffi.Float> cst_encode_box_autoadd_f_32(double raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return wire.cst_new_box_autoadd_f_32(cst_encode_f_32(raw));
   }
 
   @protected
@@ -468,29 +318,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  ffi.Pointer<wire_cst_list_cluster_assignment>
-  cst_encode_list_cluster_assignment(List<ClusterAssignment> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_cluster_assignment(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_cluster_assignment(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_cluster_info> cst_encode_list_cluster_info(
-    List<ClusterInfo> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_cluster_info(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_cluster_info(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
   ffi.Pointer<wire_cst_list_embedding_cluster>
   cst_encode_list_embedding_cluster(List<EmbeddingCluster> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
@@ -509,30 +336,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     final ans = wire.cst_new_list_embedding_entry(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       cst_api_fill_to_wire_embedding_entry(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_graph_edge> cst_encode_list_graph_edge(
-    List<GraphEdge> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_graph_edge(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_graph_edge(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_graph_node> cst_encode_list_graph_node(
-    List<GraphNode> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_graph_node(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_graph_node(raw[i], ans.ref.ptr[i]);
     }
     return ans;
   }
@@ -557,18 +360,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     final ans = wire.cst_new_list_mcp_tool(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_mcp_tool(raw[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_node_position> cst_encode_list_node_position(
-    List<NodePosition> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_node_position(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_node_position(raw[i], ans.ref.ptr[i]);
     }
     return ans;
   }
@@ -615,18 +406,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  ffi.Pointer<wire_cst_list_semantic_edge> cst_encode_list_semantic_edge(
-    List<SemanticEdge> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_semantic_edge(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_semantic_edge(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
   ffi.Pointer<wire_cst_list_similarity_result>
   cst_encode_list_similarity_result(List<SimilarityResult> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
@@ -643,12 +422,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw == null ? ffi.nullptr : cst_encode_String(raw);
-  }
-
-  @protected
-  ffi.Pointer<ffi.Float> cst_encode_opt_box_autoadd_f_32(double? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? ffi.nullptr : cst_encode_box_autoadd_f_32(raw);
   }
 
   @protected
@@ -678,22 +451,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  ffi.Pointer<wire_cst_list_prim_f_32_strict>
-  cst_encode_opt_list_prim_f_32_strict(Float32List? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? ffi.nullptr : cst_encode_list_prim_f_32_strict(raw);
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_record_string_string>
-  cst_encode_opt_list_record_string_string(List<(String, String)>? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null
-        ? ffi.nullptr
-        : cst_encode_list_record_string_string(raw);
-  }
-
-  @protected
   int cst_encode_usize(BigInt raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.toSigned(64).toInt();
@@ -705,39 +462,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     ffi.Pointer<wire_cst_mcp_tool_call> wireObj,
   ) {
     cst_api_fill_to_wire_mcp_tool_call(apiObj, wireObj.ref);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_cluster_assignment(
-    ClusterAssignment apiObj,
-    wire_cst_cluster_assignment wireObj,
-  ) {
-    wireObj.id = cst_encode_String(apiObj.id);
-    wireObj.cluster_id = cst_encode_usize(apiObj.clusterId);
-    wireObj.color = cst_encode_String(apiObj.color);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_cluster_info(
-    ClusterInfo apiObj,
-    wire_cst_cluster_info wireObj,
-  ) {
-    wireObj.id = cst_encode_usize(apiObj.id);
-    wireObj.size = cst_encode_usize(apiObj.size);
-    wireObj.color = cst_encode_String(apiObj.color);
-    wireObj.centroid = cst_encode_opt_list_prim_f_32_strict(apiObj.centroid);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_clustering_result(
-    ClusteringResult apiObj,
-    wire_cst_clustering_result wireObj,
-  ) {
-    wireObj.assignments = cst_encode_list_cluster_assignment(
-      apiObj.assignments,
-    );
-    wireObj.clusters = cst_encode_list_cluster_info(apiObj.clusters);
-    wireObj.k = cst_encode_usize(apiObj.k);
   }
 
   @protected
@@ -756,55 +480,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     wireObj.id = cst_encode_String(apiObj.id);
     wireObj.vector = cst_encode_list_prim_f_32_strict(apiObj.vector);
     wireObj.text_preview = cst_encode_opt_String(apiObj.textPreview);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_graph_edge(
-    GraphEdge apiObj,
-    wire_cst_graph_edge wireObj,
-  ) {
-    wireObj.source = cst_encode_String(apiObj.source);
-    wireObj.target = cst_encode_String(apiObj.target);
-    wireObj.weight = cst_encode_f_32(apiObj.weight);
-    wireObj.edge_type = cst_encode_String(apiObj.edgeType);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_graph_node(
-    GraphNode apiObj,
-    wire_cst_graph_node wireObj,
-  ) {
-    wireObj.id = cst_encode_String(apiObj.id);
-    wireObj.label = cst_encode_String(apiObj.label);
-    wireObj.node_type = cst_encode_String(apiObj.nodeType);
-    wireObj.x = cst_encode_f_32(apiObj.x);
-    wireObj.y = cst_encode_f_32(apiObj.y);
-    wireObj.color = cst_encode_opt_String(apiObj.color);
-    wireObj.metadata = cst_encode_opt_String(apiObj.metadata);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_graph_state(
-    GraphState apiObj,
-    wire_cst_graph_state wireObj,
-  ) {
-    wireObj.nodes = cst_encode_list_graph_node(apiObj.nodes);
-    wireObj.edges = cst_encode_list_graph_edge(apiObj.edges);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_knowledge_graph_analysis(
-    KnowledgeGraphAnalysis apiObj,
-    wire_cst_knowledge_graph_analysis wireObj,
-  ) {
-    cst_api_fill_to_wire_clustering_result(
-      apiObj.clustering,
-      wireObj.clustering,
-    );
-    cst_api_fill_to_wire_semantic_edge_result(
-      apiObj.semanticEdges,
-      wireObj.semantic_edges,
-    );
   }
 
   @protected
@@ -839,45 +514,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  void cst_api_fill_to_wire_node_position(
-    NodePosition apiObj,
-    wire_cst_node_position wireObj,
-  ) {
-    wireObj.id = cst_encode_String(apiObj.id);
-    wireObj.x = cst_encode_f_32(apiObj.x);
-    wireObj.y = cst_encode_f_32(apiObj.y);
-    wireObj.radius = cst_encode_f_32(apiObj.radius);
-    wireObj.color = cst_encode_u_32(apiObj.color);
-    wireObj.node_type = cst_encode_String(apiObj.nodeType);
-  }
-
-  @protected
   void cst_api_fill_to_wire_record_string_string(
     (String, String) apiObj,
     wire_cst_record_string_string wireObj,
   ) {
     wireObj.field0 = cst_encode_String(apiObj.$1);
     wireObj.field1 = cst_encode_String(apiObj.$2);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_semantic_edge(
-    SemanticEdge apiObj,
-    wire_cst_semantic_edge wireObj,
-  ) {
-    wireObj.source = cst_encode_String(apiObj.source);
-    wireObj.target = cst_encode_String(apiObj.target);
-    wireObj.similarity = cst_encode_f_32(apiObj.similarity);
-    wireObj.is_ghost = cst_encode_bool(apiObj.isGhost);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_semantic_edge_result(
-    SemanticEdgeResult apiObj,
-    wire_cst_semantic_edge_result wireObj,
-  ) {
-    wireObj.edges = cst_encode_list_semantic_edge(apiObj.edges);
-    wireObj.count = cst_encode_usize(apiObj.count);
   }
 
   @protected
@@ -888,16 +530,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     wireObj.id = cst_encode_String(apiObj.id);
     wireObj.score = cst_encode_f_32(apiObj.score);
     wireObj.text_preview = cst_encode_opt_String(apiObj.textPreview);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_stream_graph_stats(
-    StreamGraphStats apiObj,
-    wire_cst_stream_graph_stats wireObj,
-  ) {
-    wireObj.node_count = cst_encode_usize(apiObj.nodeCount);
-    wireObj.edge_count = cst_encode_usize(apiObj.edgeCount);
-    wireObj.visible_count = cst_encode_usize(apiObj.visibleCount);
   }
 
   @protected
@@ -940,9 +572,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer);
-
-  @protected
   void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer);
 
   @protected
@@ -956,21 +585,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_usize(BigInt self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_cluster_assignment(
-    ClusterAssignment self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_cluster_info(ClusterInfo self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_clustering_result(
-    ClusteringResult self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_embedding_cluster(
@@ -988,37 +602,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
-  void sse_encode_graph_edge(GraphEdge self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_graph_node(GraphNode self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_graph_state(GraphState self, SseSerializer serializer);
-
-  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
-  void sse_encode_knowledge_graph_analysis(
-    KnowledgeGraphAnalysis self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_cluster_assignment(
-    List<ClusterAssignment> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_cluster_info(
-    List<ClusterInfo> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_embedding_cluster(
@@ -1033,18 +620,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_graph_edge(
-    List<GraphEdge> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_graph_node(
-    List<GraphNode> self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_mcp_parameter(
     List<MCPParameter> self,
     SseSerializer serializer,
@@ -1052,12 +627,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_mcp_tool(List<MCPTool> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_node_position(
-    List<NodePosition> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_prim_f_32_loose(
@@ -1084,12 +653,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_semantic_edge(
-    List<SemanticEdge> self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_similarity_result(
     List<SimilarityResult> self,
     SseSerializer serializer,
@@ -1111,13 +674,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_mcp_tool_result(MCPToolResult self, SseSerializer serializer);
 
   @protected
-  void sse_encode_node_position(NodePosition self, SseSerializer serializer);
-
-  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
@@ -1132,41 +689,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_list_String(List<String>? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_list_prim_f_32_strict(
-    Float32List? self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_opt_list_record_string_string(
-    List<(String, String)>? self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_record_string_string(
     (String, String) self,
     SseSerializer serializer,
   );
 
   @protected
-  void sse_encode_semantic_edge(SemanticEdge self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_semantic_edge_result(
-    SemanticEdgeResult self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_similarity_result(
     SimilarityResult self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_stream_graph_stats(
-    StreamGraphStats self,
     SseSerializer serializer,
   );
 
@@ -1211,17 +741,6 @@ class RustLibWire implements BaseWire {
   RustLibWire.fromLookup(
     ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName) lookup,
   ) : _lookup = lookup;
-
-  ffi.Pointer<ffi.Float> cst_new_box_autoadd_f_32(double value) {
-    return _cst_new_box_autoadd_f_32(value);
-  }
-
-  late final _cst_new_box_autoadd_f_32Ptr =
-      _lookup<ffi.NativeFunction<ffi.Pointer<ffi.Float> Function(ffi.Float)>>(
-        'frbgen_kivixa_cst_new_box_autoadd_f_32',
-      );
-  late final _cst_new_box_autoadd_f_32 = _cst_new_box_autoadd_f_32Ptr
-      .asFunction<ffi.Pointer<ffi.Float> Function(double)>();
 
   ffi.Pointer<ffi.Int32> cst_new_box_autoadd_i_32(int value) {
     return _cst_new_box_autoadd_i_32(value);
@@ -1281,37 +800,6 @@ class RustLibWire implements BaseWire {
   late final _cst_new_list_String = _cst_new_list_StringPtr
       .asFunction<ffi.Pointer<wire_cst_list_String> Function(int)>();
 
-  ffi.Pointer<wire_cst_list_cluster_assignment> cst_new_list_cluster_assignment(
-    int len,
-  ) {
-    return _cst_new_list_cluster_assignment(len);
-  }
-
-  late final _cst_new_list_cluster_assignmentPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_cluster_assignment> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_cluster_assignment');
-  late final _cst_new_list_cluster_assignment =
-      _cst_new_list_cluster_assignmentPtr
-          .asFunction<
-            ffi.Pointer<wire_cst_list_cluster_assignment> Function(int)
-          >();
-
-  ffi.Pointer<wire_cst_list_cluster_info> cst_new_list_cluster_info(int len) {
-    return _cst_new_list_cluster_info(len);
-  }
-
-  late final _cst_new_list_cluster_infoPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_cluster_info> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_cluster_info');
-  late final _cst_new_list_cluster_info = _cst_new_list_cluster_infoPtr
-      .asFunction<ffi.Pointer<wire_cst_list_cluster_info> Function(int)>();
-
   ffi.Pointer<wire_cst_list_embedding_cluster> cst_new_list_embedding_cluster(
     int len,
   ) {
@@ -1345,32 +833,6 @@ class RustLibWire implements BaseWire {
   late final _cst_new_list_embedding_entry = _cst_new_list_embedding_entryPtr
       .asFunction<ffi.Pointer<wire_cst_list_embedding_entry> Function(int)>();
 
-  ffi.Pointer<wire_cst_list_graph_edge> cst_new_list_graph_edge(int len) {
-    return _cst_new_list_graph_edge(len);
-  }
-
-  late final _cst_new_list_graph_edgePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_graph_edge> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_graph_edge');
-  late final _cst_new_list_graph_edge = _cst_new_list_graph_edgePtr
-      .asFunction<ffi.Pointer<wire_cst_list_graph_edge> Function(int)>();
-
-  ffi.Pointer<wire_cst_list_graph_node> cst_new_list_graph_node(int len) {
-    return _cst_new_list_graph_node(len);
-  }
-
-  late final _cst_new_list_graph_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_graph_node> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_graph_node');
-  late final _cst_new_list_graph_node = _cst_new_list_graph_nodePtr
-      .asFunction<ffi.Pointer<wire_cst_list_graph_node> Function(int)>();
-
   ffi.Pointer<wire_cst_list_mcp_parameter> cst_new_list_mcp_parameter(int len) {
     return _cst_new_list_mcp_parameter(len);
   }
@@ -1396,19 +858,6 @@ class RustLibWire implements BaseWire {
       >('frbgen_kivixa_cst_new_list_mcp_tool');
   late final _cst_new_list_mcp_tool = _cst_new_list_mcp_toolPtr
       .asFunction<ffi.Pointer<wire_cst_list_mcp_tool> Function(int)>();
-
-  ffi.Pointer<wire_cst_list_node_position> cst_new_list_node_position(int len) {
-    return _cst_new_list_node_position(len);
-  }
-
-  late final _cst_new_list_node_positionPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_node_position> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_node_position');
-  late final _cst_new_list_node_position = _cst_new_list_node_positionPtr
-      .asFunction<ffi.Pointer<wire_cst_list_node_position> Function(int)>();
 
   ffi.Pointer<wire_cst_list_prim_f_32_loose> cst_new_list_prim_f_32_loose(
     int len,
@@ -1472,19 +921,6 @@ class RustLibWire implements BaseWire {
             ffi.Pointer<wire_cst_list_record_string_string> Function(int)
           >();
 
-  ffi.Pointer<wire_cst_list_semantic_edge> cst_new_list_semantic_edge(int len) {
-    return _cst_new_list_semantic_edge(len);
-  }
-
-  late final _cst_new_list_semantic_edgePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_semantic_edge> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_semantic_edge');
-  late final _cst_new_list_semantic_edge = _cst_new_list_semantic_edgePtr
-      .asFunction<ffi.Pointer<wire_cst_list_semantic_edge> Function(int)>();
-
   ffi.Pointer<wire_cst_list_similarity_result> cst_new_list_similarity_result(
     int len,
   ) {
@@ -1524,244 +960,6 @@ class RustLibWire implements BaseWire {
       );
   late final _store_dart_post_cobject = _store_dart_post_cobjectPtr
       .asFunction<void Function(DartPostCObjectFnType)>();
-
-  void wire__crate__api__add_graph_edge(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> source,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> target,
-    double weight,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> edge_type,
-  ) {
-    return _wire__crate__api__add_graph_edge(
-      port_,
-      source,
-      target,
-      weight,
-      edge_type,
-    );
-  }
-
-  late final _wire__crate__api__add_graph_edgePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Float,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__add_graph_edge');
-  late final _wire__crate__api__add_graph_edge =
-      _wire__crate__api__add_graph_edgePtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              double,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            )
-          >();
-
-  void wire__crate__api__add_graph_edges(
-    int port_,
-    ffi.Pointer<wire_cst_list_graph_edge> edges,
-  ) {
-    return _wire__crate__api__add_graph_edges(port_, edges);
-  }
-
-  late final _wire__crate__api__add_graph_edgesPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Int64, ffi.Pointer<wire_cst_list_graph_edge>)
-        >
-      >('frbgen_kivixa_wire__crate__api__add_graph_edges');
-  late final _wire__crate__api__add_graph_edges =
-      _wire__crate__api__add_graph_edgesPtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_graph_edge>)
-          >();
-
-  void wire__crate__api__add_graph_node(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> label,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> node_type,
-    double x,
-    double y,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> color,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> metadata,
-  ) {
-    return _wire__crate__api__add_graph_node(
-      port_,
-      id,
-      label,
-      node_type,
-      x,
-      y,
-      color,
-      metadata,
-    );
-  }
-
-  late final _wire__crate__api__add_graph_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Float,
-            ffi.Float,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__add_graph_node');
-  late final _wire__crate__api__add_graph_node =
-      _wire__crate__api__add_graph_nodePtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              double,
-              double,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            )
-          >();
-
-  void wire__crate__api__add_graph_nodes(
-    int port_,
-    ffi.Pointer<wire_cst_list_graph_node> nodes,
-  ) {
-    return _wire__crate__api__add_graph_nodes(port_, nodes);
-  }
-
-  late final _wire__crate__api__add_graph_nodesPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Int64, ffi.Pointer<wire_cst_list_graph_node>)
-        >
-      >('frbgen_kivixa_wire__crate__api__add_graph_nodes');
-  late final _wire__crate__api__add_graph_nodes =
-      _wire__crate__api__add_graph_nodesPtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_graph_node>)
-          >();
-
-  void wire__crate__api__add_stream_edge(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> from_id,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> to_id,
-    double strength,
-  ) {
-    return _wire__crate__api__add_stream_edge(port_, from_id, to_id, strength);
-  }
-
-  late final _wire__crate__api__add_stream_edgePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Float,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__add_stream_edge');
-  late final _wire__crate__api__add_stream_edge =
-      _wire__crate__api__add_stream_edgePtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              double,
-            )
-          >();
-
-  void wire__crate__api__add_stream_node(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    double x,
-    double y,
-    double radius,
-    int color,
-  ) {
-    return _wire__crate__api__add_stream_node(port_, id, x, y, radius, color);
-  }
-
-  late final _wire__crate__api__add_stream_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Uint32,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__add_stream_node');
-  late final _wire__crate__api__add_stream_node =
-      _wire__crate__api__add_stream_nodePtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              double,
-              double,
-              double,
-              int,
-            )
-          >();
-
-  void wire__crate__api__analyze_knowledge_graph(
-    int port_,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    ffi.Pointer<ffi.UintPtr> k,
-    ffi.Pointer<ffi.Float> similarity_threshold,
-    ffi.Pointer<wire_cst_list_record_string_string> existing_links,
-  ) {
-    return _wire__crate__api__analyze_knowledge_graph(
-      port_,
-      entries,
-      k,
-      similarity_threshold,
-      existing_links,
-    );
-  }
-
-  late final _wire__crate__api__analyze_knowledge_graphPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.Pointer<ffi.UintPtr>,
-            ffi.Pointer<ffi.Float>,
-            ffi.Pointer<wire_cst_list_record_string_string>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__analyze_knowledge_graph');
-  late final _wire__crate__api__analyze_knowledge_graph =
-      _wire__crate__api__analyze_knowledge_graphPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              ffi.Pointer<ffi.UintPtr>,
-              ffi.Pointer<ffi.Float>,
-              ffi.Pointer<wire_cst_list_record_string_string>,
-            )
-          >();
 
   void wire__crate__api__batch_embed(
     int port_,
@@ -1807,29 +1005,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  WireSyncRust2DartDco wire__crate__api__clear_graph() {
-    return _wire__crate__api__clear_graph();
-  }
-
-  late final _wire__crate__api__clear_graphPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__clear_graph',
-      );
-  late final _wire__crate__api__clear_graph = _wire__crate__api__clear_graphPtr
-      .asFunction<WireSyncRust2DartDco Function()>();
-
-  WireSyncRust2DartDco wire__crate__api__clear_stream_graph() {
-    return _wire__crate__api__clear_stream_graph();
-  }
-
-  late final _wire__crate__api__clear_stream_graphPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__clear_stream_graph',
-      );
-  late final _wire__crate__api__clear_stream_graph =
-      _wire__crate__api__clear_stream_graphPtr
-          .asFunction<WireSyncRust2DartDco Function()>();
-
   void wire__crate__api__cluster_embeddings(
     int port_,
     ffi.Pointer<wire_cst_list_embedding_entry> entries,
@@ -1858,82 +1033,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  void wire__crate__api__cluster_notes(
-    int port_,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    ffi.Pointer<ffi.UintPtr> k,
-    ffi.Pointer<ffi.UintPtr> max_iterations,
-  ) {
-    return _wire__crate__api__cluster_notes(port_, entries, k, max_iterations);
-  }
-
-  late final _wire__crate__api__cluster_notesPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.Pointer<ffi.UintPtr>,
-            ffi.Pointer<ffi.UintPtr>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__cluster_notes');
-  late final _wire__crate__api__cluster_notes =
-      _wire__crate__api__cluster_notesPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              ffi.Pointer<ffi.UintPtr>,
-              ffi.Pointer<ffi.UintPtr>,
-            )
-          >();
-
-  void wire__crate__api__compute_graph_layout(
-    int port_,
-    ffi.Pointer<ffi.Uint32> iterations,
-  ) {
-    return _wire__crate__api__compute_graph_layout(port_, iterations);
-  }
-
-  late final _wire__crate__api__compute_graph_layoutPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Int64, ffi.Pointer<ffi.Uint32>)
-        >
-      >('frbgen_kivixa_wire__crate__api__compute_graph_layout');
-  late final _wire__crate__api__compute_graph_layout =
-      _wire__crate__api__compute_graph_layoutPtr
-          .asFunction<void Function(int, ffi.Pointer<ffi.Uint32>)>();
-
-  void wire__crate__api__connect_note_to_topics(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> note_id,
-    ffi.Pointer<wire_cst_list_String> topic_ids,
-  ) {
-    return _wire__crate__api__connect_note_to_topics(port_, note_id, topic_ids);
-  }
-
-  late final _wire__crate__api__connect_note_to_topicsPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_String>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__connect_note_to_topics');
-  late final _wire__crate__api__connect_note_to_topics =
-      _wire__crate__api__connect_note_to_topicsPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_String>,
-            )
-          >();
-
   WireSyncRust2DartDco wire__crate__api__cosine_similarity(
     ffi.Pointer<wire_cst_list_prim_f_32_loose> a,
     ffi.Pointer<wire_cst_list_prim_f_32_loose> b,
@@ -1956,42 +1055,6 @@ class RustLibWire implements BaseWire {
             WireSyncRust2DartDco Function(
               ffi.Pointer<wire_cst_list_prim_f_32_loose>,
               ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-            )
-          >();
-
-  void wire__crate__api__discover_semantic_edges(
-    int port_,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    ffi.Pointer<ffi.Float> threshold,
-    ffi.Pointer<wire_cst_list_record_string_string> existing_links,
-  ) {
-    return _wire__crate__api__discover_semantic_edges(
-      port_,
-      entries,
-      threshold,
-      existing_links,
-    );
-  }
-
-  late final _wire__crate__api__discover_semantic_edgesPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.Pointer<ffi.Float>,
-            ffi.Pointer<wire_cst_list_record_string_string>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__discover_semantic_edges');
-  late final _wire__crate__api__discover_semantic_edges =
-      _wire__crate__api__discover_semantic_edgesPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              ffi.Pointer<ffi.Float>,
-              ffi.Pointer<wire_cst_list_record_string_string>,
             )
           >();
 
@@ -2125,17 +1188,6 @@ class RustLibWire implements BaseWire {
       _wire__crate__api__get_embedding_dimensionPtr
           .asFunction<WireSyncRust2DartDco Function()>();
 
-  void wire__crate__api__get_graph_state(int port_) {
-    return _wire__crate__api__get_graph_state(port_);
-  }
-
-  late final _wire__crate__api__get_graph_statePtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Int64)>>(
-        'frbgen_kivixa_wire__crate__api__get_graph_state',
-      );
-  late final _wire__crate__api__get_graph_state =
-      _wire__crate__api__get_graph_statePtr.asFunction<void Function(int)>();
-
   WireSyncRust2DartDco wire__crate__api__get_model_type() {
     return _wire__crate__api__get_model_type();
   }
@@ -2146,40 +1198,6 @@ class RustLibWire implements BaseWire {
       );
   late final _wire__crate__api__get_model_type =
       _wire__crate__api__get_model_typePtr
-          .asFunction<WireSyncRust2DartDco Function()>();
-
-  void wire__crate__api__get_or_create_topic_hub(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> topic,
-  ) {
-    return _wire__crate__api__get_or_create_topic_hub(port_, topic);
-  }
-
-  late final _wire__crate__api__get_or_create_topic_hubPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__get_or_create_topic_hub');
-  late final _wire__crate__api__get_or_create_topic_hub =
-      _wire__crate__api__get_or_create_topic_hubPtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_prim_u_8_strict>)
-          >();
-
-  WireSyncRust2DartDco wire__crate__api__get_stream_graph_stats() {
-    return _wire__crate__api__get_stream_graph_stats();
-  }
-
-  late final _wire__crate__api__get_stream_graph_statsPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__get_stream_graph_stats',
-      );
-  late final _wire__crate__api__get_stream_graph_stats =
-      _wire__crate__api__get_stream_graph_statsPtr
           .asFunction<WireSyncRust2DartDco Function()>();
 
   WireSyncRust2DartDco wire__crate__api__get_version() {
@@ -2193,18 +1211,6 @@ class RustLibWire implements BaseWire {
   late final _wire__crate__api__get_version = _wire__crate__api__get_versionPtr
       .asFunction<WireSyncRust2DartDco Function()>();
 
-  void wire__crate__api__get_visible_graph_nodes(int port_) {
-    return _wire__crate__api__get_visible_graph_nodes(port_);
-  }
-
-  late final _wire__crate__api__get_visible_graph_nodesPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Int64)>>(
-        'frbgen_kivixa_wire__crate__api__get_visible_graph_nodes',
-      );
-  late final _wire__crate__api__get_visible_graph_nodes =
-      _wire__crate__api__get_visible_graph_nodesPtr
-          .asFunction<void Function(int)>();
-
   WireSyncRust2DartDco wire__crate__api__health_check() {
     return _wire__crate__api__health_check();
   }
@@ -2216,17 +1222,6 @@ class RustLibWire implements BaseWire {
   late final _wire__crate__api__health_check =
       _wire__crate__api__health_checkPtr
           .asFunction<WireSyncRust2DartDco Function()>();
-
-  WireSyncRust2DartDco wire__crate__api__init_graph() {
-    return _wire__crate__api__init_graph();
-  }
-
-  late final _wire__crate__api__init_graphPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__init_graph',
-      );
-  late final _wire__crate__api__init_graph = _wire__crate__api__init_graphPtr
-      .asFunction<WireSyncRust2DartDco Function()>();
 
   void wire__crate__api__init_mcp(
     int port_,
@@ -2339,18 +1334,6 @@ class RustLibWire implements BaseWire {
               ffi.Pointer<ffi.Int32>,
             )
           >();
-
-  WireSyncRust2DartDco wire__crate__api__is_graph_stream_running() {
-    return _wire__crate__api__is_graph_stream_running();
-  }
-
-  late final _wire__crate__api__is_graph_stream_runningPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__is_graph_stream_running',
-      );
-  late final _wire__crate__api__is_graph_stream_running =
-      _wire__crate__api__is_graph_stream_runningPtr
-          .asFunction<WireSyncRust2DartDco Function()>();
 
   WireSyncRust2DartDco wire__crate__api__is_mcp_initialized() {
     return _wire__crate__api__is_mcp_initialized();
@@ -2649,102 +1632,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  void wire__crate__api__pin_stream_node(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    bool pinned,
-  ) {
-    return _wire__crate__api__pin_stream_node(port_, id, pinned);
-  }
-
-  late final _wire__crate__api__pin_stream_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Bool,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__pin_stream_node');
-  late final _wire__crate__api__pin_stream_node =
-      _wire__crate__api__pin_stream_nodePtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_prim_u_8_strict>, bool)
-          >();
-
-  void wire__crate__api__remove_graph_node(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> node_id,
-  ) {
-    return _wire__crate__api__remove_graph_node(port_, node_id);
-  }
-
-  late final _wire__crate__api__remove_graph_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__remove_graph_node');
-  late final _wire__crate__api__remove_graph_node =
-      _wire__crate__api__remove_graph_nodePtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_prim_u_8_strict>)
-          >();
-
-  void wire__crate__api__remove_stream_edge(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> from_id,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> to_id,
-  ) {
-    return _wire__crate__api__remove_stream_edge(port_, from_id, to_id);
-  }
-
-  late final _wire__crate__api__remove_stream_edgePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__remove_stream_edge');
-  late final _wire__crate__api__remove_stream_edge =
-      _wire__crate__api__remove_stream_edgePtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            )
-          >();
-
-  void wire__crate__api__remove_stream_node(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-  ) {
-    return _wire__crate__api__remove_stream_node(port_, id);
-  }
-
-  late final _wire__crate__api__remove_stream_nodePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__remove_stream_node');
-  late final _wire__crate__api__remove_stream_node =
-      _wire__crate__api__remove_stream_nodePtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_prim_u_8_strict>)
-          >();
-
   void wire__crate__api__semantic_search(
     int port_,
     ffi.Pointer<wire_cst_list_prim_u_8_strict> query_text,
@@ -2781,60 +1668,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  void wire__crate__api__set_stream_node_position(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    double x,
-    double y,
-  ) {
-    return _wire__crate__api__set_stream_node_position(port_, id, x, y);
-  }
-
-  late final _wire__crate__api__set_stream_node_positionPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Float,
-            ffi.Float,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__set_stream_node_position');
-  late final _wire__crate__api__set_stream_node_position =
-      _wire__crate__api__set_stream_node_positionPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              double,
-              double,
-            )
-          >();
-
-  void wire__crate__api__start_graph_stream(int port_) {
-    return _wire__crate__api__start_graph_stream(port_);
-  }
-
-  late final _wire__crate__api__start_graph_streamPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Int64)>>(
-        'frbgen_kivixa_wire__crate__api__start_graph_stream',
-      );
-  late final _wire__crate__api__start_graph_stream =
-      _wire__crate__api__start_graph_streamPtr.asFunction<void Function(int)>();
-
-  WireSyncRust2DartDco wire__crate__api__stop_graph_stream() {
-    return _wire__crate__api__stop_graph_stream();
-  }
-
-  late final _wire__crate__api__stop_graph_streamPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__stop_graph_stream',
-      );
-  late final _wire__crate__api__stop_graph_stream =
-      _wire__crate__api__stop_graph_streamPtr
-          .asFunction<WireSyncRust2DartDco Function()>();
-
   WireSyncRust2DartDco wire__crate__api__unload_model() {
     return _wire__crate__api__unload_model();
   }
@@ -2846,43 +1679,6 @@ class RustLibWire implements BaseWire {
   late final _wire__crate__api__unload_model =
       _wire__crate__api__unload_modelPtr
           .asFunction<WireSyncRust2DartDco Function()>();
-
-  void wire__crate__api__update_graph_viewport(
-    int port_,
-    double x,
-    double y,
-    double width,
-    double height,
-    double scale,
-  ) {
-    return _wire__crate__api__update_graph_viewport(
-      port_,
-      x,
-      y,
-      width,
-      height,
-      scale,
-    );
-  }
-
-  late final _wire__crate__api__update_graph_viewportPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__update_graph_viewport');
-  late final _wire__crate__api__update_graph_viewport =
-      _wire__crate__api__update_graph_viewportPtr
-          .asFunction<
-            void Function(int, double, double, double, double, double)
-          >();
 }
 
 typedef DartPort = ffi.Int64;
@@ -2897,83 +1693,6 @@ typedef DartDartPostCObjectFnTypeFunction = bool Function(
   DartDartPort port_id,
   ffi.Pointer<ffi.Void> message,
 );
-
-final class WireSyncRust2DartSse extends ffi.Struct {
-  external ffi.Pointer<ffi.Uint8> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<WireSyncRust2DartSse> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<ffi.Uint8> ptr,
-    required int len,
-  }) => $allocator<WireSyncRust2DartSse>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_cluster_assignment extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> id;
-
-  @ffi.UintPtr()
-  external int cluster_id;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> color;
-
-  static ffi.Pointer<wire_cst_cluster_assignment> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    required int cluster_id,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> color,
-  }) => $allocator<wire_cst_cluster_assignment>()
-    ..ref.id = id
-    ..ref.cluster_id = cluster_id
-    ..ref.color = color;
-}
-
-final class wire_cst_cluster_info extends ffi.Struct {
-  @ffi.UintPtr()
-  external int id;
-
-  @ffi.UintPtr()
-  external int size;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> color;
-
-  external ffi.Pointer<wire_cst_list_prim_f_32_strict> centroid;
-
-  static ffi.Pointer<wire_cst_cluster_info> $allocate(
-    ffi.Allocator $allocator, {
-    required int id,
-    required int size,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> color,
-    required ffi.Pointer<wire_cst_list_prim_f_32_strict> centroid,
-  }) => $allocator<wire_cst_cluster_info>()
-    ..ref.id = id
-    ..ref.size = size
-    ..ref.color = color
-    ..ref.centroid = centroid;
-}
-
-final class wire_cst_clustering_result extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_cluster_assignment> assignments;
-
-  external ffi.Pointer<wire_cst_list_cluster_info> clusters;
-
-  @ffi.UintPtr()
-  external int k;
-
-  static ffi.Pointer<wire_cst_clustering_result> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_cluster_assignment> assignments,
-    required ffi.Pointer<wire_cst_list_cluster_info> clusters,
-    required int k,
-  }) => $allocator<wire_cst_clustering_result>()
-    ..ref.assignments = assignments
-    ..ref.clusters = clusters
-    ..ref.k = k;
-}
 
 final class wire_cst_embedding_cluster extends ffi.Struct {
   external ffi.Pointer<wire_cst_list_String> ids;
@@ -3002,85 +1721,6 @@ final class wire_cst_embedding_entry extends ffi.Struct {
     ..ref.text_preview = text_preview;
 }
 
-final class wire_cst_graph_edge extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> source;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> target;
-
-  @ffi.Float()
-  external double weight;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> edge_type;
-
-  static ffi.Pointer<wire_cst_graph_edge> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> source,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> target,
-    required double weight,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> edge_type,
-  }) => $allocator<wire_cst_graph_edge>()
-    ..ref.source = source
-    ..ref.target = target
-    ..ref.weight = weight
-    ..ref.edge_type = edge_type;
-}
-
-final class wire_cst_graph_node extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> id;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> label;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> node_type;
-
-  @ffi.Float()
-  external double x;
-
-  @ffi.Float()
-  external double y;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> color;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> metadata;
-
-  static ffi.Pointer<wire_cst_graph_node> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> label,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> node_type,
-    required double x,
-    required double y,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> color,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> metadata,
-  }) => $allocator<wire_cst_graph_node>()
-    ..ref.id = id
-    ..ref.label = label
-    ..ref.node_type = node_type
-    ..ref.x = x
-    ..ref.y = y
-    ..ref.color = color
-    ..ref.metadata = metadata;
-}
-
-final class wire_cst_graph_state extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_graph_node> nodes;
-
-  external ffi.Pointer<wire_cst_list_graph_edge> edges;
-
-  static ffi.Pointer<wire_cst_graph_state> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_graph_node> nodes,
-    required ffi.Pointer<wire_cst_list_graph_edge> edges,
-  }) => $allocator<wire_cst_graph_state>()
-    ..ref.nodes = nodes
-    ..ref.edges = edges;
-}
-
-final class wire_cst_knowledge_graph_analysis extends ffi.Struct {
-  external wire_cst_clustering_result clustering;
-
-  external wire_cst_semantic_edge_result semantic_edges;
-}
-
 final class wire_cst_list_String extends ffi.Struct {
   external ffi.Pointer<ffi.Pointer<wire_cst_list_prim_u_8_strict>> ptr;
 
@@ -3092,36 +1732,6 @@ final class wire_cst_list_String extends ffi.Struct {
     required ffi.Pointer<ffi.Pointer<wire_cst_list_prim_u_8_strict>> ptr,
     required int len,
   }) => $allocator<wire_cst_list_String>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_cluster_assignment extends ffi.Struct {
-  external ffi.Pointer<wire_cst_cluster_assignment> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_cluster_assignment> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_cluster_assignment> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_cluster_assignment>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_cluster_info extends ffi.Struct {
-  external ffi.Pointer<wire_cst_cluster_info> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_cluster_info> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_cluster_info> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_cluster_info>()
     ..ref.ptr = ptr
     ..ref.len = len;
 }
@@ -3156,36 +1766,6 @@ final class wire_cst_list_embedding_entry extends ffi.Struct {
     ..ref.len = len;
 }
 
-final class wire_cst_list_graph_edge extends ffi.Struct {
-  external ffi.Pointer<wire_cst_graph_edge> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_graph_edge> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_graph_edge> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_graph_edge>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_graph_node extends ffi.Struct {
-  external ffi.Pointer<wire_cst_graph_node> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_graph_node> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_graph_node> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_graph_node>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
 final class wire_cst_list_mcp_parameter extends ffi.Struct {
   external ffi.Pointer<wire_cst_mcp_parameter> ptr;
 
@@ -3212,21 +1792,6 @@ final class wire_cst_list_mcp_tool extends ffi.Struct {
     required ffi.Pointer<ffi.Int32> ptr,
     required int len,
   }) => $allocator<wire_cst_list_mcp_tool>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_node_position extends ffi.Struct {
-  external ffi.Pointer<wire_cst_node_position> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_node_position> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_node_position> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_node_position>()
     ..ref.ptr = ptr
     ..ref.len = len;
 }
@@ -3287,21 +1852,6 @@ final class wire_cst_list_record_string_string extends ffi.Struct {
     required ffi.Pointer<wire_cst_record_string_string> ptr,
     required int len,
   }) => $allocator<wire_cst_list_record_string_string>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_semantic_edge extends ffi.Struct {
-  external ffi.Pointer<wire_cst_semantic_edge> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_semantic_edge> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_semantic_edge> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_semantic_edge>()
     ..ref.ptr = ptr
     ..ref.len = len;
 }
@@ -3382,40 +1932,6 @@ final class wire_cst_mcp_tool_result extends ffi.Struct {
     ..ref.tool = tool;
 }
 
-final class wire_cst_node_position extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> id;
-
-  @ffi.Float()
-  external double x;
-
-  @ffi.Float()
-  external double y;
-
-  @ffi.Float()
-  external double radius;
-
-  @ffi.Uint32()
-  external int color;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> node_type;
-
-  static ffi.Pointer<wire_cst_node_position> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    required double x,
-    required double y,
-    required double radius,
-    required int color,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> node_type,
-  }) => $allocator<wire_cst_node_position>()
-    ..ref.id = id
-    ..ref.x = x
-    ..ref.y = y
-    ..ref.radius = radius
-    ..ref.color = color
-    ..ref.node_type = node_type;
-}
-
 final class wire_cst_record_string_string extends ffi.Struct {
   external ffi.Pointer<wire_cst_list_prim_u_8_strict> field0;
 
@@ -3428,45 +1944,6 @@ final class wire_cst_record_string_string extends ffi.Struct {
   }) => $allocator<wire_cst_record_string_string>()
     ..ref.field0 = field0
     ..ref.field1 = field1;
-}
-
-final class wire_cst_semantic_edge extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> source;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> target;
-
-  @ffi.Float()
-  external double similarity;
-
-  @ffi.Bool()
-  external bool is_ghost;
-
-  static ffi.Pointer<wire_cst_semantic_edge> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> source,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> target,
-    required double similarity,
-    required bool is_ghost,
-  }) => $allocator<wire_cst_semantic_edge>()
-    ..ref.source = source
-    ..ref.target = target
-    ..ref.similarity = similarity
-    ..ref.is_ghost = is_ghost;
-}
-
-final class wire_cst_semantic_edge_result extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_semantic_edge> edges;
-
-  @ffi.UintPtr()
-  external int count;
-
-  static ffi.Pointer<wire_cst_semantic_edge_result> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_semantic_edge> edges,
-    required int count,
-  }) => $allocator<wire_cst_semantic_edge_result>()
-    ..ref.edges = edges
-    ..ref.count = count;
 }
 
 final class wire_cst_similarity_result extends ffi.Struct {
@@ -3486,25 +1963,4 @@ final class wire_cst_similarity_result extends ffi.Struct {
     ..ref.id = id
     ..ref.score = score
     ..ref.text_preview = text_preview;
-}
-
-final class wire_cst_stream_graph_stats extends ffi.Struct {
-  @ffi.UintPtr()
-  external int node_count;
-
-  @ffi.UintPtr()
-  external int edge_count;
-
-  @ffi.UintPtr()
-  external int visible_count;
-
-  static ffi.Pointer<wire_cst_stream_graph_stats> $allocate(
-    ffi.Allocator $allocator, {
-    required int node_count,
-    required int edge_count,
-    required int visible_count,
-  }) => $allocator<wire_cst_stream_graph_stats>()
-    ..ref.node_count = node_count
-    ..ref.edge_count = edge_count
-    ..ref.visible_count = visible_count;
 }

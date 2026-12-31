@@ -29,10 +29,7 @@ anyhow = "1.0"
 # Default: CPU mode (no GPU features) - safe for all platforms
 llama-cpp-2 = { version = "0.1.130", default-features = false, features = ["mtmd"] }
 
-# Force-directed graph simulation for knowledge graph
-fdg-sim = "0.9"
-
-# Serialization for graph data
+# Serialization
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 

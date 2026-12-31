@@ -3,6 +3,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - submodules/**
+    - packages/**
     - lib/i18n/strings.g.dart
     - lib/objectbox.g.dart
     - backup/

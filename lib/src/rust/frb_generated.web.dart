@@ -11,12 +11,9 @@ import 'dart:convert';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
 import 'package:kivixa/src/rust/api.dart';
-import 'package:kivixa/src/rust/clustering.dart';
 import 'package:kivixa/src/rust/embeddings.dart';
 import 'package:kivixa/src/rust/frb_generated.dart';
-import 'package:kivixa/src/rust/graph.dart';
 import 'package:kivixa/src/rust/mcp.dart';
-import 'package:kivixa/src/rust/streaming.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -36,9 +33,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
-  double dco_decode_box_autoadd_f_32(dynamic raw);
-
-  @protected
   int dco_decode_box_autoadd_i_32(dynamic raw);
 
   @protected
@@ -51,15 +45,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_usize(dynamic raw);
 
   @protected
-  ClusterAssignment dco_decode_cluster_assignment(dynamic raw);
-
-  @protected
-  ClusterInfo dco_decode_cluster_info(dynamic raw);
-
-  @protected
-  ClusteringResult dco_decode_clustering_result(dynamic raw);
-
-  @protected
   EmbeddingCluster dco_decode_embedding_cluster(dynamic raw);
 
   @protected
@@ -69,28 +54,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double dco_decode_f_32(dynamic raw);
 
   @protected
-  GraphEdge dco_decode_graph_edge(dynamic raw);
-
-  @protected
-  GraphNode dco_decode_graph_node(dynamic raw);
-
-  @protected
-  GraphState dco_decode_graph_state(dynamic raw);
-
-  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
-  KnowledgeGraphAnalysis dco_decode_knowledge_graph_analysis(dynamic raw);
-
-  @protected
   List<String> dco_decode_list_String(dynamic raw);
-
-  @protected
-  List<ClusterAssignment> dco_decode_list_cluster_assignment(dynamic raw);
-
-  @protected
-  List<ClusterInfo> dco_decode_list_cluster_info(dynamic raw);
 
   @protected
   List<EmbeddingCluster> dco_decode_list_embedding_cluster(dynamic raw);
@@ -99,19 +66,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<EmbeddingEntry> dco_decode_list_embedding_entry(dynamic raw);
 
   @protected
-  List<GraphEdge> dco_decode_list_graph_edge(dynamic raw);
-
-  @protected
-  List<GraphNode> dco_decode_list_graph_node(dynamic raw);
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw);
 
   @protected
   List<MCPTool> dco_decode_list_mcp_tool(dynamic raw);
-
-  @protected
-  List<NodePosition> dco_decode_list_node_position(dynamic raw);
 
   @protected
   List<double> dco_decode_list_prim_f_32_loose(dynamic raw);
@@ -124,9 +82,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
-
-  @protected
-  List<SemanticEdge> dco_decode_list_semantic_edge(dynamic raw);
 
   @protected
   List<SimilarityResult> dco_decode_list_similarity_result(dynamic raw);
@@ -147,13 +102,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult dco_decode_mcp_tool_result(dynamic raw);
 
   @protected
-  NodePosition dco_decode_node_position(dynamic raw);
-
-  @protected
   String? dco_decode_opt_String(dynamic raw);
-
-  @protected
-  double? dco_decode_opt_box_autoadd_f_32(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
@@ -168,25 +117,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String>? dco_decode_opt_list_String(dynamic raw);
 
   @protected
-  Float32List? dco_decode_opt_list_prim_f_32_strict(dynamic raw);
-
-  @protected
-  List<(String, String)>? dco_decode_opt_list_record_string_string(dynamic raw);
-
-  @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
 
   @protected
-  SemanticEdge dco_decode_semantic_edge(dynamic raw);
-
-  @protected
-  SemanticEdgeResult dco_decode_semantic_edge_result(dynamic raw);
-
-  @protected
   SimilarityResult dco_decode_similarity_result(dynamic raw);
-
-  @protected
-  StreamGraphStats dco_decode_stream_graph_stats(dynamic raw);
 
   @protected
   TaskCategory dco_decode_task_category(dynamic raw);
@@ -213,9 +147,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
-  double sse_decode_box_autoadd_f_32(SseDeserializer deserializer);
-
-  @protected
   int sse_decode_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
@@ -230,15 +161,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_usize(SseDeserializer deserializer);
 
   @protected
-  ClusterAssignment sse_decode_cluster_assignment(SseDeserializer deserializer);
-
-  @protected
-  ClusterInfo sse_decode_cluster_info(SseDeserializer deserializer);
-
-  @protected
-  ClusteringResult sse_decode_clustering_result(SseDeserializer deserializer);
-
-  @protected
   EmbeddingCluster sse_decode_embedding_cluster(SseDeserializer deserializer);
 
   @protected
@@ -248,32 +170,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
-  GraphEdge sse_decode_graph_edge(SseDeserializer deserializer);
-
-  @protected
-  GraphNode sse_decode_graph_node(SseDeserializer deserializer);
-
-  @protected
-  GraphState sse_decode_graph_state(SseDeserializer deserializer);
-
-  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
-  KnowledgeGraphAnalysis sse_decode_knowledge_graph_analysis(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
-
-  @protected
-  List<ClusterAssignment> sse_decode_list_cluster_assignment(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<ClusterInfo> sse_decode_list_cluster_info(SseDeserializer deserializer);
 
   @protected
   List<EmbeddingCluster> sse_decode_list_embedding_cluster(
@@ -286,23 +186,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<GraphEdge> sse_decode_list_graph_edge(SseDeserializer deserializer);
-
-  @protected
-  List<GraphNode> sse_decode_list_graph_node(SseDeserializer deserializer);
-
-  @protected
   List<MCPParameter> sse_decode_list_mcp_parameter(
     SseDeserializer deserializer,
   );
 
   @protected
   List<MCPTool> sse_decode_list_mcp_tool(SseDeserializer deserializer);
-
-  @protected
-  List<NodePosition> sse_decode_list_node_position(
-    SseDeserializer deserializer,
-  );
 
   @protected
   List<double> sse_decode_list_prim_f_32_loose(SseDeserializer deserializer);
@@ -315,11 +204,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<SemanticEdge> sse_decode_list_semantic_edge(
     SseDeserializer deserializer,
   );
 
@@ -344,13 +228,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult sse_decode_mcp_tool_result(SseDeserializer deserializer);
 
   @protected
-  NodePosition sse_decode_node_position(SseDeserializer deserializer);
-
-  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
-
-  @protected
-  double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
@@ -365,33 +243,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String>? sse_decode_opt_list_String(SseDeserializer deserializer);
 
   @protected
-  Float32List? sse_decode_opt_list_prim_f_32_strict(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<(String, String)>? sse_decode_opt_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   (String, String) sse_decode_record_string_string(
     SseDeserializer deserializer,
   );
 
   @protected
-  SemanticEdge sse_decode_semantic_edge(SseDeserializer deserializer);
-
-  @protected
-  SemanticEdgeResult sse_decode_semantic_edge_result(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   SimilarityResult sse_decode_similarity_result(SseDeserializer deserializer);
-
-  @protected
-  StreamGraphStats sse_decode_stream_graph_stats(SseDeserializer deserializer);
 
   @protected
   TaskCategory sse_decode_task_category(SseDeserializer deserializer);
@@ -421,12 +278,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  double cst_encode_box_autoadd_f_32(double raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return cst_encode_f_32(raw);
-  }
-
-  @protected
   int cst_encode_box_autoadd_i_32(int raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return cst_encode_i_32(raw);
@@ -451,37 +302,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_cluster_assignment(ClusterAssignment raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.id),
-      cst_encode_usize(raw.clusterId),
-      cst_encode_String(raw.color),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_cluster_info(ClusterInfo raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_usize(raw.id),
-      cst_encode_usize(raw.size),
-      cst_encode_String(raw.color),
-      cst_encode_opt_list_prim_f_32_strict(raw.centroid),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_clustering_result(ClusteringResult raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_list_cluster_assignment(raw.assignments),
-      cst_encode_list_cluster_info(raw.clusters),
-      cst_encode_usize(raw.k),
-    ].jsify()!;
-  }
-
-  @protected
   JSAny cst_encode_embedding_cluster(EmbeddingCluster raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return [cst_encode_list_String(raw.ids)].jsify()!;
@@ -498,64 +318,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_graph_edge(GraphEdge raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.source),
-      cst_encode_String(raw.target),
-      cst_encode_f_32(raw.weight),
-      cst_encode_String(raw.edgeType),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_graph_node(GraphNode raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.id),
-      cst_encode_String(raw.label),
-      cst_encode_String(raw.nodeType),
-      cst_encode_f_32(raw.x),
-      cst_encode_f_32(raw.y),
-      cst_encode_opt_String(raw.color),
-      cst_encode_opt_String(raw.metadata),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_graph_state(GraphState raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_list_graph_node(raw.nodes),
-      cst_encode_list_graph_edge(raw.edges),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_knowledge_graph_analysis(KnowledgeGraphAnalysis raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_clustering_result(raw.clustering),
-      cst_encode_semantic_edge_result(raw.semanticEdges),
-    ].jsify()!;
-  }
-
-  @protected
   JSAny cst_encode_list_String(List<String> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_String).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_cluster_assignment(List<ClusterAssignment> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_cluster_assignment).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_cluster_info(List<ClusterInfo> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_cluster_info).toList().jsify()!;
   }
 
   @protected
@@ -571,18 +336,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_list_graph_edge(List<GraphEdge> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_graph_edge).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_graph_node(List<GraphNode> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_graph_node).toList().jsify()!;
-  }
-
-  @protected
   JSAny cst_encode_list_mcp_parameter(List<MCPParameter> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_mcp_parameter).toList().jsify()!;
@@ -592,12 +345,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   JSAny cst_encode_list_mcp_tool(List<MCPTool> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_mcp_tool).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_node_position(List<NodePosition> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_node_position).toList().jsify()!;
   }
 
   @protected
@@ -622,12 +369,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   JSAny cst_encode_list_record_string_string(List<(String, String)> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_record_string_string).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_semantic_edge(List<SemanticEdge> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_semantic_edge).toList().jsify()!;
   }
 
   @protected
@@ -668,28 +409,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_node_position(NodePosition raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.id),
-      cst_encode_f_32(raw.x),
-      cst_encode_f_32(raw.y),
-      cst_encode_f_32(raw.radius),
-      cst_encode_u_32(raw.color),
-      cst_encode_String(raw.nodeType),
-    ].jsify()!;
-  }
-
-  @protected
   String? cst_encode_opt_String(String? raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw == null ? null : cst_encode_String(raw);
-  }
-
-  @protected
-  double? cst_encode_opt_box_autoadd_f_32(double? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? null : cst_encode_box_autoadd_f_32(raw);
   }
 
   @protected
@@ -717,41 +439,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny? cst_encode_opt_list_prim_f_32_strict(Float32List? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? null : cst_encode_list_prim_f_32_strict(raw);
-  }
-
-  @protected
-  JSAny? cst_encode_opt_list_record_string_string(List<(String, String)>? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? null : cst_encode_list_record_string_string(raw);
-  }
-
-  @protected
   JSAny cst_encode_record_string_string((String, String) raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return [cst_encode_String(raw.$1), cst_encode_String(raw.$2)].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_semantic_edge(SemanticEdge raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.source),
-      cst_encode_String(raw.target),
-      cst_encode_f_32(raw.similarity),
-      cst_encode_bool(raw.isGhost),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_semantic_edge_result(SemanticEdgeResult raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_list_semantic_edge(raw.edges),
-      cst_encode_usize(raw.count),
-    ].jsify()!;
   }
 
   @protected
@@ -761,16 +451,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       cst_encode_String(raw.id),
       cst_encode_f_32(raw.score),
       cst_encode_opt_String(raw.textPreview),
-    ].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_stream_graph_stats(StreamGraphStats raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_usize(raw.nodeCount),
-      cst_encode_usize(raw.edgeCount),
-      cst_encode_usize(raw.visibleCount),
     ].jsify()!;
   }
 
@@ -820,9 +500,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer);
-
-  @protected
   void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer);
 
   @protected
@@ -836,21 +513,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_usize(BigInt self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_cluster_assignment(
-    ClusterAssignment self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_cluster_info(ClusterInfo self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_clustering_result(
-    ClusteringResult self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_embedding_cluster(
@@ -868,37 +530,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
-  void sse_encode_graph_edge(GraphEdge self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_graph_node(GraphNode self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_graph_state(GraphState self, SseSerializer serializer);
-
-  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
-  void sse_encode_knowledge_graph_analysis(
-    KnowledgeGraphAnalysis self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_cluster_assignment(
-    List<ClusterAssignment> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_cluster_info(
-    List<ClusterInfo> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_embedding_cluster(
@@ -913,18 +548,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_graph_edge(
-    List<GraphEdge> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_graph_node(
-    List<GraphNode> self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_mcp_parameter(
     List<MCPParameter> self,
     SseSerializer serializer,
@@ -932,12 +555,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_mcp_tool(List<MCPTool> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_node_position(
-    List<NodePosition> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_prim_f_32_loose(
@@ -964,12 +581,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_semantic_edge(
-    List<SemanticEdge> self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_similarity_result(
     List<SimilarityResult> self,
     SseSerializer serializer,
@@ -991,13 +602,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_mcp_tool_result(MCPToolResult self, SseSerializer serializer);
 
   @protected
-  void sse_encode_node_position(NodePosition self, SseSerializer serializer);
-
-  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
@@ -1012,41 +617,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_list_String(List<String>? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_list_prim_f_32_strict(
-    Float32List? self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_opt_list_record_string_string(
-    List<(String, String)>? self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_record_string_string(
     (String, String) self,
     SseSerializer serializer,
   );
 
   @protected
-  void sse_encode_semantic_edge(SemanticEdge self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_semantic_edge_result(
-    SemanticEdgeResult self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_similarity_result(
     SimilarityResult self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_stream_graph_stats(
-    StreamGraphStats self,
     SseSerializer serializer,
   );
 
@@ -1071,88 +649,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
 
-  void wire__crate__api__add_graph_edge(
-    NativePortType port_,
-    String source,
-    String target,
-    double weight,
-    String edge_type,
-  ) => wasmModule.wire__crate__api__add_graph_edge(
-    port_,
-    source,
-    target,
-    weight,
-    edge_type,
-  );
-
-  void wire__crate__api__add_graph_edges(NativePortType port_, JSAny edges) =>
-      wasmModule.wire__crate__api__add_graph_edges(port_, edges);
-
-  void wire__crate__api__add_graph_node(
-    NativePortType port_,
-    String id,
-    String label,
-    String node_type,
-    double x,
-    double y,
-    String? color,
-    String? metadata,
-  ) => wasmModule.wire__crate__api__add_graph_node(
-    port_,
-    id,
-    label,
-    node_type,
-    x,
-    y,
-    color,
-    metadata,
-  );
-
-  void wire__crate__api__add_graph_nodes(NativePortType port_, JSAny nodes) =>
-      wasmModule.wire__crate__api__add_graph_nodes(port_, nodes);
-
-  void wire__crate__api__add_stream_edge(
-    NativePortType port_,
-    String from_id,
-    String to_id,
-    double strength,
-  ) => wasmModule.wire__crate__api__add_stream_edge(
-    port_,
-    from_id,
-    to_id,
-    strength,
-  );
-
-  void wire__crate__api__add_stream_node(
-    NativePortType port_,
-    String id,
-    double x,
-    double y,
-    double radius,
-    int color,
-  ) => wasmModule.wire__crate__api__add_stream_node(
-    port_,
-    id,
-    x,
-    y,
-    radius,
-    color,
-  );
-
-  void wire__crate__api__analyze_knowledge_graph(
-    NativePortType port_,
-    JSAny entries,
-    JSAny? k,
-    double? similarity_threshold,
-    JSAny? existing_links,
-  ) => wasmModule.wire__crate__api__analyze_knowledge_graph(
-    port_,
-    entries,
-    k,
-    similarity_threshold,
-    existing_links,
-  );
-
   void wire__crate__api__batch_embed(NativePortType port_, JSAny texts) =>
       wasmModule.wire__crate__api__batch_embed(port_, texts);
 
@@ -1162,13 +658,6 @@ class RustLibWire implements BaseWire {
     int? max_tokens,
   ) =>
       wasmModule.wire__crate__api__chat_completion(port_, messages, max_tokens);
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__clear_graph() => wasmModule.wire__crate__api__clear_graph();
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__clear_stream_graph() =>
-      wasmModule.wire__crate__api__clear_stream_graph();
 
   void wire__crate__api__cluster_embeddings(
     NativePortType port_,
@@ -1180,48 +669,9 @@ class RustLibWire implements BaseWire {
     threshold,
   );
 
-  void wire__crate__api__cluster_notes(
-    NativePortType port_,
-    JSAny entries,
-    JSAny? k,
-    JSAny? max_iterations,
-  ) => wasmModule.wire__crate__api__cluster_notes(
-    port_,
-    entries,
-    k,
-    max_iterations,
-  );
-
-  void wire__crate__api__compute_graph_layout(
-    NativePortType port_,
-    int? iterations,
-  ) => wasmModule.wire__crate__api__compute_graph_layout(port_, iterations);
-
-  void wire__crate__api__connect_note_to_topics(
-    NativePortType port_,
-    String note_id,
-    JSAny topic_ids,
-  ) => wasmModule.wire__crate__api__connect_note_to_topics(
-    port_,
-    note_id,
-    topic_ids,
-  );
-
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__cosine_similarity(JSAny a, JSAny b) =>
       wasmModule.wire__crate__api__cosine_similarity(a, b);
-
-  void wire__crate__api__discover_semantic_edges(
-    NativePortType port_,
-    JSAny entries,
-    double? threshold,
-    JSAny? existing_links,
-  ) => wasmModule.wire__crate__api__discover_semantic_edges(
-    port_,
-    entries,
-    threshold,
-    existing_links,
-  );
 
   void wire__crate__api__extract_topics(
     NativePortType port_,
@@ -1256,34 +706,16 @@ class RustLibWire implements BaseWire {
   wire__crate__api__get_embedding_dimension() =>
       wasmModule.wire__crate__api__get_embedding_dimension();
 
-  void wire__crate__api__get_graph_state(NativePortType port_) =>
-      wasmModule.wire__crate__api__get_graph_state(port_);
-
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_model_type() =>
       wasmModule.wire__crate__api__get_model_type();
 
-  void wire__crate__api__get_or_create_topic_hub(
-    NativePortType port_,
-    String topic,
-  ) => wasmModule.wire__crate__api__get_or_create_topic_hub(port_, topic);
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__get_stream_graph_stats() =>
-      wasmModule.wire__crate__api__get_stream_graph_stats();
-
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_version() => wasmModule.wire__crate__api__get_version();
-
-  void wire__crate__api__get_visible_graph_nodes(NativePortType port_) =>
-      wasmModule.wire__crate__api__get_visible_graph_nodes(port_);
 
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__health_check() =>
       wasmModule.wire__crate__api__health_check();
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__init_graph() => wasmModule.wire__crate__api__init_graph();
 
   void wire__crate__api__init_mcp(
     NativePortType port_,
@@ -1322,10 +754,6 @@ class RustLibWire implements BaseWire {
     max_tokens,
     model_type,
   );
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__is_graph_stream_running() =>
-      wasmModule.wire__crate__api__is_graph_stream_running();
 
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__is_mcp_initialized() =>
@@ -1395,26 +823,6 @@ class RustLibWire implements BaseWire {
     String content,
   ) => wasmModule.wire__crate__api__mcp_write_file(port_, path, content);
 
-  void wire__crate__api__pin_stream_node(
-    NativePortType port_,
-    String id,
-    bool pinned,
-  ) => wasmModule.wire__crate__api__pin_stream_node(port_, id, pinned);
-
-  void wire__crate__api__remove_graph_node(
-    NativePortType port_,
-    String node_id,
-  ) => wasmModule.wire__crate__api__remove_graph_node(port_, node_id);
-
-  void wire__crate__api__remove_stream_edge(
-    NativePortType port_,
-    String from_id,
-    String to_id,
-  ) => wasmModule.wire__crate__api__remove_stream_edge(port_, from_id, to_id);
-
-  void wire__crate__api__remove_stream_node(NativePortType port_, String id) =>
-      wasmModule.wire__crate__api__remove_stream_node(port_, id);
-
   void wire__crate__api__semantic_search(
     NativePortType port_,
     String query_text,
@@ -1427,39 +835,9 @@ class RustLibWire implements BaseWire {
     top_k,
   );
 
-  void wire__crate__api__set_stream_node_position(
-    NativePortType port_,
-    String id,
-    double x,
-    double y,
-  ) => wasmModule.wire__crate__api__set_stream_node_position(port_, id, x, y);
-
-  void wire__crate__api__start_graph_stream(NativePortType port_) =>
-      wasmModule.wire__crate__api__start_graph_stream(port_);
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__stop_graph_stream() =>
-      wasmModule.wire__crate__api__stop_graph_stream();
-
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__unload_model() =>
       wasmModule.wire__crate__api__unload_model();
-
-  void wire__crate__api__update_graph_viewport(
-    NativePortType port_,
-    double x,
-    double y,
-    double width,
-    double height,
-    double scale,
-  ) => wasmModule.wire__crate__api__update_graph_viewport(
-    port_,
-    x,
-    y,
-    width,
-    height,
-    scale,
-  );
 }
 
 @JS('wasm_bindgen')
@@ -1468,59 +846,6 @@ external RustLibWasmModule get wasmModule;
 @JS()
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
-  external void wire__crate__api__add_graph_edge(
-    NativePortType port_,
-    String source,
-    String target,
-    double weight,
-    String edge_type,
-  );
-
-  external void wire__crate__api__add_graph_edges(
-    NativePortType port_,
-    JSAny edges,
-  );
-
-  external void wire__crate__api__add_graph_node(
-    NativePortType port_,
-    String id,
-    String label,
-    String node_type,
-    double x,
-    double y,
-    String? color,
-    String? metadata,
-  );
-
-  external void wire__crate__api__add_graph_nodes(
-    NativePortType port_,
-    JSAny nodes,
-  );
-
-  external void wire__crate__api__add_stream_edge(
-    NativePortType port_,
-    String from_id,
-    String to_id,
-    double strength,
-  );
-
-  external void wire__crate__api__add_stream_node(
-    NativePortType port_,
-    String id,
-    double x,
-    double y,
-    double radius,
-    int color,
-  );
-
-  external void wire__crate__api__analyze_knowledge_graph(
-    NativePortType port_,
-    JSAny entries,
-    JSAny? k,
-    double? similarity_threshold,
-    JSAny? existing_links,
-  );
-
   external void wire__crate__api__batch_embed(
     NativePortType port_,
     JSAny texts,
@@ -1532,45 +857,14 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     int? max_tokens,
   );
 
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__clear_graph();
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__clear_stream_graph();
-
   external void wire__crate__api__cluster_embeddings(
     NativePortType port_,
     JSAny entries,
     double threshold,
   );
 
-  external void wire__crate__api__cluster_notes(
-    NativePortType port_,
-    JSAny entries,
-    JSAny? k,
-    JSAny? max_iterations,
-  );
-
-  external void wire__crate__api__compute_graph_layout(
-    NativePortType port_,
-    int? iterations,
-  );
-
-  external void wire__crate__api__connect_note_to_topics(
-    NativePortType port_,
-    String note_id,
-    JSAny topic_ids,
-  );
-
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__cosine_similarity(JSAny a, JSAny b);
-
-  external void wire__crate__api__discover_semantic_edges(
-    NativePortType port_,
-    JSAny entries,
-    double? threshold,
-    JSAny? existing_links,
-  );
 
   external void wire__crate__api__extract_topics(
     NativePortType port_,
@@ -1600,29 +894,14 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_embedding_dimension();
 
-  external void wire__crate__api__get_graph_state(NativePortType port_);
-
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_model_type();
-
-  external void wire__crate__api__get_or_create_topic_hub(
-    NativePortType port_,
-    String topic,
-  );
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__get_stream_graph_stats();
 
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_version();
 
-  external void wire__crate__api__get_visible_graph_nodes(NativePortType port_);
-
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__health_check();
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__init_graph();
 
   external void wire__crate__api__init_mcp(
     NativePortType port_,
@@ -1645,9 +924,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     int max_tokens,
     int? model_type,
   );
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__is_graph_stream_running();
 
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__is_mcp_initialized();
@@ -1715,28 +991,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     String content,
   );
 
-  external void wire__crate__api__pin_stream_node(
-    NativePortType port_,
-    String id,
-    bool pinned,
-  );
-
-  external void wire__crate__api__remove_graph_node(
-    NativePortType port_,
-    String node_id,
-  );
-
-  external void wire__crate__api__remove_stream_edge(
-    NativePortType port_,
-    String from_id,
-    String to_id,
-  );
-
-  external void wire__crate__api__remove_stream_node(
-    NativePortType port_,
-    String id,
-  );
-
   external void wire__crate__api__semantic_search(
     NativePortType port_,
     String query_text,
@@ -1744,27 +998,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     JSAny top_k,
   );
 
-  external void wire__crate__api__set_stream_node_position(
-    NativePortType port_,
-    String id,
-    double x,
-    double y,
-  );
-
-  external void wire__crate__api__start_graph_stream(NativePortType port_);
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__stop_graph_stream();
-
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__unload_model();
-
-  external void wire__crate__api__update_graph_viewport(
-    NativePortType port_,
-    double x,
-    double y,
-    double width,
-    double height,
-    double scale,
-  );
 }

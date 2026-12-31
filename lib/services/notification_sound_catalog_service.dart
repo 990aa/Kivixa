@@ -231,6 +231,7 @@ class NotificationSoundCatalogService {
         );
       }
 
+      await target.parent.create(recursive: true);
       await target.writeAsBytes(response.bodyBytes, flush: true);
     } finally {
       if (client == null) {

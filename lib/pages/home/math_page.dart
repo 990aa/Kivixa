@@ -14,7 +14,9 @@ import 'package:material_ui/material_ui.dart';
 /// Uses native Rust backend via flutter_rust_bridge for high-performance
 /// offline calculations.
 class MathPage extends StatefulWidget {
-  const MathPage({super.key});
+  const MathPage({super.key, this.initialize});
+
+  final Future<void> Function()? initialize;
 
   @override
   State<MathPage> createState() => _MathPageState();
@@ -71,7 +73,7 @@ class _MathPageState extends State<MathPage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _tabController = TabController(length: _tabs.length, vsync: this);
-    _initialization = MathService.instance.initialize();
+    _initialization = (widget.initialize ?? MathService.instance.initialize)();
   }
 
   @override

@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   group('MathPage Widget Tests', () {
     testWidgets('MathPage renders correctly', (WidgetTester tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MathPage()));
+      await tester.pumpWidget(
+        const MaterialApp(home: MathPage(initialize: _initializeMath)),
+      );
       await tester.pumpAndSettle();
 
       // Verify the page structure exists
@@ -14,8 +16,10 @@ void main() {
       expect(find.byType(TabBarView), findsOneWidget);
     });
 
-    testWidgets('MathPage has all 7 tabs', (WidgetTester tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MathPage()));
+    testWidgets('MathPage has all 8 tabs', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: MathPage(initialize: _initializeMath)),
+      );
       await tester.pumpAndSettle();
 
       // Verify all tab labels are present
@@ -25,11 +29,14 @@ void main() {
       expect(find.text('Statistics'), findsWidgets);
       expect(find.text('Discrete'), findsWidgets);
       expect(find.text('Graphing'), findsWidgets);
+      expect(find.text('Formulae'), findsWidgets);
       expect(find.text('Tools'), findsWidgets);
     });
 
     testWidgets('Tab navigation works', (WidgetTester tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MathPage()));
+      await tester.pumpWidget(
+        const MaterialApp(home: MathPage(initialize: _initializeMath)),
+      );
       await tester.pumpAndSettle();
 
       // Start on General tab
@@ -52,7 +59,9 @@ void main() {
     });
 
     testWidgets('MathPage has app bar with title', (WidgetTester tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MathPage()));
+      await tester.pumpWidget(
+        const MaterialApp(home: MathPage(initialize: _initializeMath)),
+      );
       await tester.pumpAndSettle();
 
       // Should have an AppBar
@@ -60,3 +69,5 @@ void main() {
     });
   });
 }
+
+Future<void> _initializeMath() async {}

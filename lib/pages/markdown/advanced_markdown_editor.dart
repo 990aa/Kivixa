@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart' as flutter_material show Material;
 import 'package:flutter_highlight/themes/github.dart';
 import 'package:flutter_highlight/themes/vs2015.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart'
@@ -1525,7 +1526,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
 
     final theme = isDark ? vs2015Theme : githubTheme;
 
-    return Material(
+    return flutter_material.Material(
       color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
       child: CodeTheme(
         data: CodeThemeData(styles: theme),

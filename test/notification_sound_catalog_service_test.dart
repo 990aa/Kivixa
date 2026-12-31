@@ -19,13 +19,9 @@ void main() {
 
   setUp(() {
     PathProviderPlatform.instance = MockPathProviderPlatform();
-    final soundsDir = Directory('notification_sounds')
-      ..createSync(recursive: true);
-    // ensure a clean state
-    for (final f in soundsDir.listSync()) {
-      try {
-        if (f is File) f.deleteSync();
-      } catch (_) {}
+    final soundsDir = Directory('notification_sounds');
+    if (soundsDir.existsSync()) {
+      soundsDir.deleteSync(recursive: true);
     }
   });
 
@@ -59,7 +55,8 @@ void main() {
 
   test('downloadStates reflects existing files', () async {
     final option = NotificationSoundCatalogService.reminderSoundOptions.first;
-    final soundsDir = Directory('notification_sounds');
+    final soundsDir = Directory('notification_sounds')
+      ..createSync(recursive: true);
     final target = File(
       '${soundsDir.path}${Platform.pathSeparator}${option.fileName}',
     );

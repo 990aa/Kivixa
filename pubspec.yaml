@@ -109,6 +109,11 @@ dependencies:
 dependency_overrides:
   flutter_local_notifications_windows:
     path: packages/flutter_local_notifications_windows_stub
+  # Carry Gradle 9 fixes until upstream 0.9.x releases include them.
+  irondash_engine_context:
+    path: packages/irondash_engine_context
+  super_native_extensions:
+    path: packages/super_native_extensions
 
 dev_dependencies:
   flutter_lints: ^6.0.0

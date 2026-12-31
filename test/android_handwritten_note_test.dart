@@ -71,32 +71,29 @@ void main() {
       },
     );
 
-    test(
-      'Writing .kvx note cleans up legacy .kvx1 without deleting the new .kvx note',
-      () async {
-        const legacyPath = '/test_note.kvx1';
-        const newPath = '/test_note.kvx';
+    test('Writing .kvx note cleans up legacy .kvx1 without deleting the new .kvx note', () async {
+      const legacyPath = '/test_note.kvx1';
+      const newPath = '/test_note.kvx';
 
-        // Pre-create the legacy file
-        final legacyFile = File('${FileManager.documentsDirectory}$legacyPath');
-        await legacyFile.create(recursive: true);
-        await legacyFile.writeAsString('old json content');
-        expect(legacyFile.existsSync(), isTrue);
+      // Pre-create the legacy file
+      final legacyFile = File('${FileManager.documentsDirectory}$legacyPath');
+      await legacyFile.create(recursive: true);
+      await legacyFile.writeAsString('old json content');
+      expect(legacyFile.existsSync(), isTrue);
 
-        // Now save new note
-        final newContent = utf8.encode('new bson content');
-        await FileManager.writeFile(newPath, newContent, awaitWrite: true);
+      // Now save new note
+      final newContent = utf8.encode('new bson content');
+      await FileManager.writeFile(newPath, newContent, awaitWrite: true);
 
-        // Legacy file must be deleted
-        expect(FileManager.doesFileExist(legacyPath), isFalse);
+      // Legacy file must be deleted
+      expect(FileManager.doesFileExist(legacyPath), isFalse);
 
-        // New file must exist and be readable
-        expect(FileManager.doesFileExist(newPath), isTrue);
-        final readBytes = await FileManager.readFile(newPath);
-        expect(readBytes, isNotNull);
-        expect(utf8.decode(readBytes!), equals('new bson content'));
-      },
-    );
+      // New file must exist and be readable
+      expect(FileManager.doesFileExist(newPath), isTrue);
+      final readBytes = await FileManager.readFile(newPath);
+      expect(readBytes, isNotNull);
+      expect(utf8.decode(readBytes!), equals('new bson content'));
+    });
 
     test(
       'DirectoryChildren detects .kvx and .kvx1 as handwritten file type',

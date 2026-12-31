@@ -71,17 +71,15 @@ void main() {
 
       // Verify destination exists
       expect(
-        Directory(
-          p.join(tempDir.path, 'Destination', 'TestFolder'),
-        ).existsSync(),
+        Directory(p.join(tempDir.path, 'Destination', 'TestFolder'))
+            .existsSync(),
         true,
       );
 
       // Verify file was moved
       expect(
-        File(
-          p.join(tempDir.path, 'Destination', 'TestFolder', 'test.kvx'),
-        ).existsSync(),
+        File(p.join(tempDir.path, 'Destination', 'TestFolder', 'test.kvx'))
+            .existsSync(),
         true,
       );
     });
@@ -94,12 +92,10 @@ void main() {
       await FileManager.createFolder('$sourcePath/Child/GrandChild');
 
       // Create files at different levels
-      await File(
-        p.join(tempDir.path, 'Parent', 'file1.kvx'),
-      ).writeAsString('content1');
-      await File(
-        p.join(tempDir.path, 'Parent', 'Child', 'file2.kvx'),
-      ).writeAsString('content2');
+      await File(p.join(tempDir.path, 'Parent', 'file1.kvx'))
+          .writeAsString('content1');
+      await File(p.join(tempDir.path, 'Parent', 'Child', 'file2.kvx'))
+          .writeAsString('content2');
       await File(
         p.join(tempDir.path, 'Parent', 'Child', 'GrandChild', 'file3.kvx'),
       ).writeAsString('content3');
@@ -116,9 +112,8 @@ void main() {
         true,
       );
       expect(
-        Directory(
-          p.join(tempDir.path, 'NewLocation', 'Parent', 'Child'),
-        ).existsSync(),
+        Directory(p.join(tempDir.path, 'NewLocation', 'Parent', 'Child'))
+            .existsSync(),
         true,
       );
       expect(
@@ -130,9 +125,8 @@ void main() {
 
       // Verify all files were moved
       expect(
-        File(
-          p.join(tempDir.path, 'NewLocation', 'Parent', 'file1.kvx'),
-        ).existsSync(),
+        File(p.join(tempDir.path, 'NewLocation', 'Parent', 'file1.kvx'))
+            .existsSync(),
         true,
       );
       expect(
@@ -269,9 +263,8 @@ void main() {
     test('deletes directory with contents recursively', () async {
       // Create directory with contents
       await FileManager.createFolder('/FolderWithContents');
-      await File(
-        p.join(tempDir.path, 'FolderWithContents', 'file.kvx'),
-      ).writeAsString('content');
+      await File(p.join(tempDir.path, 'FolderWithContents', 'file.kvx'))
+          .writeAsString('content');
       await FileManager.createFolder('/FolderWithContents/SubFolder');
       await File(
         p.join(tempDir.path, 'FolderWithContents', 'SubFolder', 'file2.kvx'),

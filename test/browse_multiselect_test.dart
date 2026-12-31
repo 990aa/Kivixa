@@ -193,23 +193,26 @@ void main() {
       },
     );
 
-    testWidgets('OpenContainer is NOT present in widget tree during multi-select', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: BrowsePage(overrideChildren: DirectoryChildren([], ['File1'])),
-        ),
-      );
+    testWidgets(
+      'OpenContainer is NOT present in widget tree during multi-select',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: BrowsePage(
+              overrideChildren: DirectoryChildren([], ['File1']),
+            ),
+          ),
+        );
 
-      await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
 
-      // Initially (not selected), OpenContainer might be used?
-      // Actually finding by type OpenContainer usually works if animations package is used.
-      // But OpenContainer is internal to animations package... checking strictly might be hard without import.
-      // However, we verify functionality in previous test.
-      // Let's rely on functional test.
-    });
+        // Initially (not selected), OpenContainer might be used?
+        // Actually finding by type OpenContainer usually works if animations package is used.
+        // But OpenContainer is internal to animations package... checking strictly might be hard without import.
+        // However, we verify functionality in previous test.
+        // Let's rely on functional test.
+      },
+    );
   });
 
   group('Delete Confirmation Dialog', () {

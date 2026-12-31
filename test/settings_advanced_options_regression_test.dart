@@ -7,9 +7,8 @@ void main() {
     test(
       'advanced update toggles and logs button are removed from settings UI',
       () {
-        final settings = File(
-          'lib/pages/home/settings.dart',
-        ).readAsStringSync();
+        final settings = File('lib/pages/home/settings.dart')
+            .readAsStringSync();
 
         expect(
           settings,

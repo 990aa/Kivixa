@@ -124,9 +124,8 @@ abstract class UpdateManager {
     }
 
     // Parse version from tag (format: "v0.1.3+1003" where 1003 is build number)
-    final match = RegExp(
-      r'v?(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?',
-    ).firstMatch(tagName);
+    final match = RegExp(r'v?(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?')
+        .firstMatch(tagName);
     if (match == null) {
       return (null, null, null);
     }
@@ -160,9 +159,8 @@ abstract class UpdateManager {
         return result.$1;
       }
       // Fallback to version.dart format
-      final buildNumberMatch = RegExp(
-        r'const\s+buildNumber\s*=\s*(\d+)\s*;',
-      ).firstMatch(latestVersionFile);
+      final buildNumberMatch = RegExp(r'const\s+buildNumber\s*=\s*(\d+)\s*;')
+          .firstMatch(latestVersionFile);
       return int.tryParse(buildNumberMatch?.group(1) ?? '0');
     }
 

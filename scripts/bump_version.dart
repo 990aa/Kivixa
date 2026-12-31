@@ -720,9 +720,8 @@ Future<Version?> getCurrentVersion() async {
   final pubspecFile = File('pubspec.yaml');
   if (await pubspecFile.exists()) {
     final content = await pubspecFile.readAsString();
-    final match = RegExp(
-      r'version:\s*(\d+\.\d+\.\d+\+\d+)',
-    ).firstMatch(content);
+    final match = RegExp(r'version:\s*(\d+\.\d+\.\d+\+\d+)')
+        .firstMatch(content);
     if (match != null) {
       return Version.fromString(match.group(1)!);
     }

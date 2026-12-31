@@ -568,9 +568,8 @@ class _PluginsPageState extends State<PluginsPage> {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error loading plugin: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error loading plugin: $e')));
       }
       return;
     }

@@ -856,9 +856,8 @@ class _AIChatInterfaceState extends State<AIChatInterface> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Voice input failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Voice input failed: $e')));
     }
   }
 

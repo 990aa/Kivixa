@@ -363,12 +363,10 @@ class _UnitConverterState extends State<_UnitConverter> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(

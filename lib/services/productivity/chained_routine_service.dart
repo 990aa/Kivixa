@@ -1255,9 +1255,8 @@ class ChainedRoutineService extends ChangeNotifier {
         _defaultRoutines.clear();
         for (final item in list) {
           _defaultRoutines.add(
-            ChainedRoutine.fromJson(
-              item as Map<String, dynamic>,
-            ).copyWith(isDefault: true),
+            ChainedRoutine.fromJson(item as Map<String, dynamic>)
+                .copyWith(isDefault: true),
           );
         }
       }
@@ -1269,9 +1268,8 @@ class ChainedRoutineService extends ChangeNotifier {
         _customRoutines.clear();
         for (final item in list) {
           _customRoutines.add(
-            ChainedRoutine.fromJson(
-              item as Map<String, dynamic>,
-            ).copyWith(isDefault: false),
+            ChainedRoutine.fromJson(item as Map<String, dynamic>)
+                .copyWith(isDefault: false),
           );
         }
       }

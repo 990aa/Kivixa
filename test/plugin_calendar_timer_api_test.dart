@@ -598,9 +598,8 @@ bool _isValidEventType(String type) =>
 
 bool _isValidColorHex(String? hex) {
   if (hex == null || hex.isEmpty) return false;
-  return RegExp(
-    r'^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$',
-  ).hasMatch(hex);
+  return RegExp(r'^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$')
+      .hasMatch(hex);
 }
 
 bool _isValidTimerState(String state) =>

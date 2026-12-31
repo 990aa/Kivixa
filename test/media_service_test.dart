@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/data/models/media_element.dart';
 import 'package:kivixa/services/media_service.dart';
@@ -48,12 +49,10 @@ void main() {
         p.join(tempDir.path, 'kivixa/assets/web_cache'),
       );
       await cacheDir.create(recursive: true);
-      await File(
-        p.join(cacheDir.path, 'f1.cache'),
-      ).writeAsBytes(List.filled(100, 0));
-      await File(
-        p.join(cacheDir.path, 'f2.cache'),
-      ).writeAsBytes(List.filled(200, 0));
+      await File(p.join(cacheDir.path, 'f1.cache'))
+          .writeAsBytes(List.filled(100, 0));
+      await File(p.join(cacheDir.path, 'f2.cache'))
+          .writeAsBytes(List.filled(200, 0));
 
       final size = await MediaService.instance.getWebCacheSize();
       expect(size, 300);

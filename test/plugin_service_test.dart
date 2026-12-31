@@ -158,21 +158,18 @@ end
       expect(nameMatch, isNotNull);
       expect(nameMatch!.group(1), 'Archive Tasks');
 
-      final descMatch = RegExp(
-        r'description\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final descMatch = RegExp(r'description\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       expect(descMatch, isNotNull);
       expect(descMatch!.group(1), 'Moves completed tasks to archive');
 
-      final versionMatch = RegExp(
-        r'version\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final versionMatch = RegExp(r'version\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       expect(versionMatch, isNotNull);
       expect(versionMatch!.group(1), '2.0');
 
-      final authorMatch = RegExp(
-        r'author\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final authorMatch = RegExp(r'author\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       expect(authorMatch, isNotNull);
       expect(authorMatch!.group(1), '990aa');
     });
@@ -201,14 +198,12 @@ end
       expect(nameMatch, isNotNull);
       expect(nameMatch!.group(1), 'Simple Plugin');
 
-      final descMatch = RegExp(
-        r'description\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final descMatch = RegExp(r'description\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       expect(descMatch, isNull);
 
-      final versionMatch = RegExp(
-        r'version\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final versionMatch = RegExp(r'version\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       expect(versionMatch, isNull);
     });
 

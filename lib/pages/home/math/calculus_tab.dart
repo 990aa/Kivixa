@@ -218,12 +218,10 @@ class _DerivativeCalculatorState extends State<_DerivativeCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -425,12 +423,10 @@ class _PartialDerivativeCalculatorState
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -600,12 +596,10 @@ class _IntegralCalculatorState extends State<_IntegralCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -895,12 +889,10 @@ class _MultipleIntegralCalculatorState
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -1084,12 +1076,10 @@ class _LimitCalculatorState extends State<_LimitCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -1275,12 +1265,10 @@ class _SeriesCalculatorState extends State<_SeriesCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(

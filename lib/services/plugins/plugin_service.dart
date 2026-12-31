@@ -593,19 +593,16 @@ end
       final nameMatch = RegExp(r'name\s*=\s*"([^"]+)"').firstMatch(metadata);
       if (nameMatch != null) name = nameMatch.group(1)!;
 
-      final descMatch = RegExp(
-        r'description\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final descMatch = RegExp(r'description\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       if (descMatch != null) description = descMatch.group(1)!;
 
-      final versionMatch = RegExp(
-        r'version\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final versionMatch = RegExp(r'version\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       if (versionMatch != null) version = versionMatch.group(1)!;
 
-      final authorMatch = RegExp(
-        r'author\s*=\s*"([^"]+)"',
-      ).firstMatch(metadata);
+      final authorMatch = RegExp(r'author\s*=\s*"([^"]+)"')
+          .firstMatch(metadata);
       if (authorMatch != null) author = authorMatch.group(1)!;
     }
 

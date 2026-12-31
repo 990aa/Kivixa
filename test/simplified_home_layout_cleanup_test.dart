@@ -41,9 +41,8 @@ void main() {
     test(
       'home list always uses masonry layout (equivalent to setting OFF)',
       () {
-        final masonry = File(
-          'lib/components/home/masonry_files.dart',
-        ).readAsStringSync();
+        final masonry = File('lib/components/home/masonry_files.dart')
+            .readAsStringSync();
 
         expect(masonry, contains('SliverMasonryGrid.count('));
         expect(masonry, isNot(contains('SliverGrid.builder(')));

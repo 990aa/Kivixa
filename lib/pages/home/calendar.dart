@@ -2048,9 +2048,8 @@ class _EventDialogState extends State<EventDialog> {
 
   void _save() {
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(t.calendar.titleRequired)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(t.calendar.titleRequired)));
       return;
     }
 

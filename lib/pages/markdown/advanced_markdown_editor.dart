@@ -383,9 +383,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     } catch (e) {
       log.severe('Error renaming file', e);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error renaming file: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error renaming file: $e')));
       }
     }
   }
@@ -403,9 +402,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     } catch (e) {
       log.severe('Error saving file', e);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error saving file: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error saving file: $e')));
       }
     }
   }
@@ -435,9 +433,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     } catch (e) {
       log.severe('Error exporting as markdown', e);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error exporting: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error exporting: $e')));
       }
     }
   }
@@ -467,9 +464,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     } catch (e) {
       log.severe('Error exporting as text', e);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error exporting: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error exporting: $e')));
       }
     }
   }
@@ -725,8 +721,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
         newStart = start + 4;
         newEnd = end + 4;
       case _FormatType.table:
-        newText =
-            '| Column 1 | Column 2 | Column 3 |\n|----------|----------|----------|\n| Cell 1   | Cell 2   | Cell 3   |';
+        newText = '| Column 1 | Column 2 | Column 3 |\n|----------|----------|----------|\n| Cell 1   | Cell 2   | Cell 3   |';
         newStart = start;
         newEnd = start + newText.length;
       case _FormatType.horizontalRule:
@@ -1247,9 +1242,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Dictation failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Dictation failed: $e')));
     }
   }
 
@@ -1257,9 +1251,8 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     final text = _codeController?.text.trim() ?? '';
     if (text.isEmpty) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Document is empty')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Document is empty')));
       return;
     }
     await _readAloudController.startReading(text);

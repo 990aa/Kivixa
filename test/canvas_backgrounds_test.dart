@@ -40,8 +40,7 @@ void _testPatternWithLineHeight(
       expect(
         elements.isEmpty,
         false,
-        reason:
-            'Elements should be returned for patterns other than the none pattern',
+        reason: 'Elements should be returned for patterns other than the none pattern',
       );
     }
 

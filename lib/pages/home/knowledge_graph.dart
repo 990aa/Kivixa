@@ -637,9 +637,8 @@ class _KnowledgeGraphPageState extends State<KnowledgeGraphPage>
         _showAddLinkDialog(_linkingFromNode!, hitNode.id);
       } else {
         setState(() => _linkingFromNode = null);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Linking cancelled')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Linking cancelled')));
       }
       return;
     }
@@ -832,9 +831,8 @@ class _KnowledgeGraphPageState extends State<KnowledgeGraphPage>
 
     _saveData(); // Persist after adding node
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Added: $title')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Added: $title')));
   }
 
   void _showAddLinkDialog(String sourceId, String targetId) {
@@ -974,9 +972,8 @@ class _KnowledgeGraphPageState extends State<KnowledgeGraphPage>
     );
 
     if (exists) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Link already exists')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Link already exists')));
       setState(() => _linkingFromNode = null);
       return;
     }
@@ -1448,9 +1445,8 @@ class _KnowledgeGraphPageState extends State<KnowledgeGraphPage>
 
     _saveData(); // Persist after removing node
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Node removed')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Node removed')));
   }
 
   void _clearGraph() {
@@ -2368,9 +2364,8 @@ class _KnowledgeGraphPageState extends State<KnowledgeGraphPage>
       _selectedEdge = null;
     });
     _saveData();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Link deleted')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Link deleted')));
   }
 }
 

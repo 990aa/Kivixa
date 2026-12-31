@@ -93,15 +93,14 @@ class _UpdateDialogState extends State<UpdateDialog> {
                   data: englishChangelog!,
                   selectable: true,
                   styleSheet:
-                      MarkdownStyleSheet.fromMaterialUiTheme(
-                        Theme.of(context),
-                      ).copyWith(
-                        p: Theme.of(context).textTheme.bodyMedium,
-                        h1: Theme.of(context).textTheme.titleLarge,
-                        h2: Theme.of(context).textTheme.titleMedium,
-                        h3: Theme.of(context).textTheme.titleSmall,
-                        listBullet: Theme.of(context).textTheme.bodyMedium,
-                      ),
+                      MarkdownStyleSheet.fromMaterialUiTheme(Theme.of(context))
+                          .copyWith(
+                            p: Theme.of(context).textTheme.bodyMedium,
+                            h1: Theme.of(context).textTheme.titleLarge,
+                            h2: Theme.of(context).textTheme.titleMedium,
+                            h3: Theme.of(context).textTheme.titleSmall,
+                            listBullet: Theme.of(context).textTheme.bodyMedium,
+                          ),
                 ),
 
               if (downloadNotAvailableYet) ...[

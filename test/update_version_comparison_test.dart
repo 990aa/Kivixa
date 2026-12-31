@@ -104,9 +104,8 @@ void main() => group('Update manager:', () {
     'Test that the latest version can be parsed from version.dart',
     () async {
       // load local file from lib/data/version.dart
-      final latestVersionFile = await File(
-        'lib/data/version.dart',
-      ).readAsString();
+      final latestVersionFile = await File('lib/data/version.dart')
+          .readAsString();
       expect(
         latestVersionFile.isNotEmpty,
         true,
@@ -131,9 +130,8 @@ void main() => group('Update manager:', () {
 
   group('GitHub releases API parsing:', () {
     test('Parse version from GitHub releases API', () async {
-      final fileContents = await File(
-        'test/samples/github_releases_api.json',
-      ).readAsString();
+      final fileContents = await File('test/samples/github_releases_api.json')
+          .readAsString();
       final int? newestVersion = await UpdateManager.getNewestVersion(
         fileContents,
       );
@@ -155,9 +153,8 @@ void main() => group('Update manager:', () {
     test(
       'fetchLatestVersionFromGitHub returns tuple with version info',
       () async {
-        final fileContents = await File(
-          'test/samples/github_releases_api.json',
-        ).readAsString();
+        final fileContents = await File('test/samples/github_releases_api.json')
+            .readAsString();
         final (buildNum, versionName, releaseBody) =
             await UpdateManager.fetchLatestVersionFromGitHub(fileContents);
 

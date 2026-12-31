@@ -16,9 +16,8 @@ class UpdateLoadingPage extends StatefulWidget {
   const UpdateLoadingPage({super.key});
 
   static Future<void> open(BuildContext context) async {
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const UpdateLoadingPage()));
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const UpdateLoadingPage()));
   }
 
   @override

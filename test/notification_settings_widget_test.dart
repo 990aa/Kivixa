@@ -33,9 +33,8 @@ void main() {
         .firstWhere((option) => option.isDefault);
     final soundsDir = Directory('notification_sounds')
       ..createSync(recursive: true);
-    File(
-      '${soundsDir.path}${Platform.pathSeparator}${defaultOption.fileName}',
-    ).writeAsBytesSync([1, 2, 3, 4]);
+    File('${soundsDir.path}${Platform.pathSeparator}${defaultOption.fileName}')
+        .writeAsBytesSync([1, 2, 3, 4]);
   });
 
   tearDown(() async {

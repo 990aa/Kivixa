@@ -2002,9 +2002,8 @@ class _BrowserPageState extends State<BrowserPage> with SleepAwareMixin {
     if (service.isBookmarked(_currentUrl)) {
       await service.removeBookmark(_currentUrl);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Bookmark removed')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Bookmark removed')));
       }
     } else {
       await service.addBookmark(
@@ -2012,9 +2011,8 @@ class _BrowserPageState extends State<BrowserPage> with SleepAwareMixin {
         url: _currentUrl,
       );
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Bookmarked: $_pageTitle')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Bookmarked: $_pageTitle')));
       }
     }
     setState(() {}); // Refresh UI
@@ -2121,9 +2119,8 @@ class _BrowserPageState extends State<BrowserPage> with SleepAwareMixin {
     await BrowserService.instance.clearHistory();
 
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Browsing data cleared')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Browsing data cleared')));
     }
   }
 
@@ -2153,9 +2150,8 @@ class _BrowserPageState extends State<BrowserPage> with SleepAwareMixin {
     ''',
     );
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Dark mode toggled')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Dark mode toggled')));
     }
   }
 

@@ -142,9 +142,8 @@ class _LockScreenState extends State<LockScreen>
                   const SizedBox(height: 8),
                   Text(
                     'Enter your PIN to continue',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 48),
 

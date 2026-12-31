@@ -262,9 +262,8 @@ class _AssistantWindowState extends State<AssistantWindow> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Failed to export chat: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Failed to export chat: $e')));
     }
   }
 }

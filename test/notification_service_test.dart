@@ -67,9 +67,8 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
         'notification_settings',
-        NotificationSettings(
-          exactTimeNotificationsEnabled: false,
-        ).toJsonString(),
+        NotificationSettings(exactTimeNotificationsEnabled: false)
+            .toJsonString(),
       );
 
       await notificationService.scheduleEventNotification(event);
@@ -118,63 +117,57 @@ void main() {
       },
     );
 
-    test(
-      'scheduleEventNotification does not schedule if notifications are disabled',
-      () async {
-        final eventDate = DateTime.now().add(const Duration(days: 1));
-        final event = CalendarEvent(
-          id: '3',
-          title: 'Disabled Event',
-          date: eventDate,
-          type: EventType.event,
-        );
+    test('scheduleEventNotification does not schedule if notifications are disabled', () async {
+      final eventDate = DateTime.now().add(const Duration(days: 1));
+      final event = CalendarEvent(
+        id: '3',
+        title: 'Disabled Event',
+        date: eventDate,
+        type: EventType.event,
+      );
 
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(
-          'notification_settings',
-          NotificationSettings(eventNotificationsEnabled: false).toJsonString(),
-        );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        'notification_settings',
+        NotificationSettings(eventNotificationsEnabled: false).toJsonString(),
+      );
 
-        await notificationService.scheduleEventNotification(event);
+      await notificationService.scheduleEventNotification(event);
 
-        expect(mockPlugin.scheduledNotifications.isEmpty, isTrue);
-      },
-    );
+      expect(mockPlugin.scheduledNotifications.isEmpty, isTrue);
+    });
 
-    test(
-      'scheduleEventNotification schedules overdue notification for task',
-      () async {
-        final taskDate = DateTime.now().add(const Duration(days: 2));
-        final task = CalendarEvent(
-          id: '4',
-          title: 'Test Task',
-          date: taskDate,
-          type: EventType.task,
-          startTime: const TimeOfDay(hour: 14, minute: 0),
-          endTime: const TimeOfDay(hour: 15, minute: 0),
-          isCompleted: false,
-        );
+    test('scheduleEventNotification schedules overdue notification for task', () async {
+      final taskDate = DateTime.now().add(const Duration(days: 2));
+      final task = CalendarEvent(
+        id: '4',
+        title: 'Test Task',
+        date: taskDate,
+        type: EventType.task,
+        startTime: const TimeOfDay(hour: 14, minute: 0),
+        endTime: const TimeOfDay(hour: 15, minute: 0),
+        isCompleted: false,
+      );
 
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(
-          'notification_settings',
-          NotificationSettings().toJsonString(),
-        );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        'notification_settings',
+        NotificationSettings().toJsonString(),
+      );
 
-        await notificationService.scheduleEventNotification(task);
+      await notificationService.scheduleEventNotification(task);
 
-        // 1 main + 3 lead reminders + 1 first overdue + 7 daily overdue reminders
-        expect(mockPlugin.scheduledNotifications.length, 1 + 3 + 1 + 7);
+      // 1 main + 3 lead reminders + 1 first overdue + 7 daily overdue reminders
+      expect(mockPlugin.scheduledNotifications.length, 1 + 3 + 1 + 7);
 
-        final firstScheduled = mockPlugin.scheduledNotifications.first;
-        expect(firstScheduled['title'], 'Task: Test Task');
+      final firstScheduled = mockPlugin.scheduledNotifications.first;
+      expect(firstScheduled['title'], 'Task: Test Task');
 
-        final overdueScheduled = mockPlugin.scheduledNotifications.firstWhere(
-          (n) => n['title'] == 'Overdue Task: Test Task',
-        );
-        expect(overdueScheduled, isNotNull);
-      },
-    );
+      final overdueScheduled = mockPlugin.scheduledNotifications.firstWhere(
+        (n) => n['title'] == 'Overdue Task: Test Task',
+      );
+      expect(overdueScheduled, isNotNull);
+    });
 
     test('cancelNotification cancels correctly', () async {
       await notificationService.cancelNotification(123);
@@ -257,9 +250,8 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
         'notification_settings',
-        NotificationSettings(
-          exactTimeNotificationsEnabled: false,
-        ).toJsonString(),
+        NotificationSettings(exactTimeNotificationsEnabled: false)
+            .toJsonString(),
       );
 
       await notificationService.scheduleEventNotification(event);

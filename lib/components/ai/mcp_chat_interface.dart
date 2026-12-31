@@ -329,9 +329,8 @@ class _MCPChatInterfaceState extends State<MCPChatInterface> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Voice input failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Voice input failed: $e')));
     }
   }
 
@@ -493,9 +492,8 @@ class _MCPChatInterfaceState extends State<MCPChatInterface> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Failed to export chat: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Failed to export chat: $e')));
     }
   }
 

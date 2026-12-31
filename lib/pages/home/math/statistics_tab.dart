@@ -293,12 +293,10 @@ SUMMARY
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -1250,12 +1248,10 @@ class _DistributionCalculatorState extends State<_DistributionCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -1610,12 +1606,10 @@ Equation: y = ${_formatNumber(a)}·x^${_formatNumber(b)}
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -2688,12 +2682,10 @@ ${reject ? 'At least one group mean is significantly different.' : 'No significa
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(

@@ -733,9 +733,9 @@ class _ProjectManagerPageState extends State<ProjectManagerPage>
                                     'Linked (${linkedNotes.length})',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(
-                                        dialogContext,
-                                      ).colorScheme.primary,
+                                      color: Theme.of(dialogContext)
+                                          .colorScheme
+                                          .primary,
                                     ),
                                   ),
                                 ),
@@ -838,9 +838,9 @@ class _ProjectManagerPageState extends State<ProjectManagerPage>
       secondary: Icon(
         note.endsWith('.md') ? Icons.description : Icons.draw,
         color: isLinked
-            ? Theme.of(
-                selectedNotes.contains(note) ? context : context,
-              ).colorScheme.primary
+            ? Theme.of(selectedNotes.contains(note) ? context : context)
+                  .colorScheme
+                  .primary
             : Colors.grey,
       ),
       controlAffinity: ListTileControlAffinity.leading,

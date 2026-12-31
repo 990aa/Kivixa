@@ -216,9 +216,8 @@ class _MediaVideoPlayerState extends State<MediaVideoPlayer>
 
   void _openFullscreen() {
     // Would open fullscreen video player
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Fullscreen mode')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Fullscreen mode')));
   }
 
   String _formatDuration(Duration duration) {

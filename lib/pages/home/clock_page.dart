@@ -1681,9 +1681,8 @@ class _ClockPageState extends State<ClockPage>
                     const SizedBox(height: 16),
                     Text(
                       'Blocks',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     if (draftBlocks.isEmpty)
@@ -1737,9 +1736,9 @@ class _ClockPageState extends State<ClockPage>
                                         ),
                                         Text(
                                           '${block.durationMinutes}m${block.durationSeconds > 0 ? ' ${block.durationSeconds}s' : ''}',
-                                          style: Theme.of(
-                                            context,
-                                          ).textTheme.bodySmall,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
                                         ),
                                       ],
                                     ),

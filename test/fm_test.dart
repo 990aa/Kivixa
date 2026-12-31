@@ -357,9 +357,8 @@ void main() {
           isTrue,
         );
 
-        await Directory(
-          '${FileManager.documentsDirectory}$dirPath',
-        ).delete(recursive: true);
+        await Directory('${FileManager.documentsDirectory}$dirPath')
+            .delete(recursive: true);
       });
 
       test('correctly detects .md markdown files', () async {
@@ -372,19 +371,16 @@ void main() {
         expect(children!.files, contains('doc'));
         expect(children.isFileType('doc', KivixaFileType.markdown), isTrue);
 
-        await Directory(
-          '${FileManager.documentsDirectory}$dirPath',
-        ).delete(recursive: true);
+        await Directory('${FileManager.documentsDirectory}$dirPath')
+            .delete(recursive: true);
       });
 
       test('handles mixed file types in same directory', () async {
         const dirPath = '/test_mixed_types';
-        await File(
-          '${FileManager.documentsDirectory}$dirPath/handwritten.kvx',
-        ).create(recursive: true);
-        await File(
-          '${FileManager.documentsDirectory}$dirPath/markdown.md',
-        ).create(recursive: true);
+        await File('${FileManager.documentsDirectory}$dirPath/handwritten.kvx')
+            .create(recursive: true);
+        await File('${FileManager.documentsDirectory}$dirPath/markdown.md')
+            .create(recursive: true);
 
         final children = await FileManager.getChildrenOfDirectory(dirPath);
         expect(children, isNotNull);
@@ -399,28 +395,24 @@ void main() {
           isTrue,
         );
 
-        await Directory(
-          '${FileManager.documentsDirectory}$dirPath',
-        ).delete(recursive: true);
+        await Directory('${FileManager.documentsDirectory}$dirPath')
+            .delete(recursive: true);
       });
 
       test('handles files with spaces in names', () async {
         const dirPath = '/test_spaces';
-        await File(
-          '${FileManager.documentsDirectory}$dirPath/my note.kvx',
-        ).create(recursive: true);
-        await File(
-          '${FileManager.documentsDirectory}$dirPath/my document.md',
-        ).create(recursive: true);
+        await File('${FileManager.documentsDirectory}$dirPath/my note.kvx')
+            .create(recursive: true);
+        await File('${FileManager.documentsDirectory}$dirPath/my document.md')
+            .create(recursive: true);
 
         final children = await FileManager.getChildrenOfDirectory(dirPath);
         expect(children, isNotNull);
         expect(children!.files, contains('my note'));
         expect(children.files, contains('my document'));
 
-        await Directory(
-          '${FileManager.documentsDirectory}$dirPath',
-        ).delete(recursive: true);
+        await Directory('${FileManager.documentsDirectory}$dirPath')
+            .delete(recursive: true);
       });
     });
 

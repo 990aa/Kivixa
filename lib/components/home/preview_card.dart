@@ -350,9 +350,8 @@ class _PreviewCardState extends State<PreviewCard> {
                         // Preview content based on file type
                         // Check actual file since extensions are stripped
                         if (_markdownContent != null ||
-                            FileManager.getFile(
-                              '${widget.filePath}.md',
-                            ).existsSync())
+                            FileManager.getFile('${widget.filePath}.md')
+                                .existsSync())
                           _buildMarkdownPreview(colorScheme)
                         else
                           _buildNotePreview(invert, colorScheme),
@@ -608,16 +607,14 @@ class _PreviewCardState extends State<PreviewCard> {
       log.info('File renamed from ${widget.filePath} to $newPath');
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(t.home.fileRenamed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(t.home.fileRenamed)));
       }
     } catch (e, stackTrace) {
       log.severe('Error renaming file ${widget.filePath}', e, stackTrace);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
       }
     }
   }
@@ -680,9 +677,8 @@ class _PreviewCardState extends State<PreviewCard> {
     } catch (e, stackTrace) {
       log.severe('Error moving file ${widget.filePath}', e, stackTrace);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
       }
     }
   }
@@ -731,16 +727,14 @@ class _PreviewCardState extends State<PreviewCard> {
       log.info('File deleted: ${widget.filePath}');
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(t.home.fileDeleted)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(t.home.fileDeleted)));
       }
     } catch (e, stackTrace) {
       log.severe('Error deleting file ${widget.filePath}', e, stackTrace);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('${t.common.error}: $e')));
       }
     }
   }

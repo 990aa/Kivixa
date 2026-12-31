@@ -12,8 +12,10 @@ import 'package:kivixa/services/audio/voice_preference_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef VoiceLoader = Future<List<VoiceStyle>> Function();
-typedef VoicePreviewHandler =
-    Future<void> Function(String text, String voiceId);
+typedef VoicePreviewHandler = Future<void> Function(
+  String text,
+  String voiceId,
+);
 typedef VoiceSelectionHandler = Future<void> Function(String voiceId);
 
 /// Model information for display
@@ -1062,9 +1064,8 @@ class _AudioSettingsPageState extends State<AudioSettingsPage>
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Voice preview failed: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Voice preview failed: $e')));
       }
     } finally {
       if (mounted) {

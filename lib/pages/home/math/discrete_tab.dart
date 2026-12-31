@@ -223,9 +223,8 @@ class _PrimeCalculatorState extends State<_PrimeCalculator> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                color: Theme.of(context).colorScheme.primaryContainer
+                    .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -483,9 +482,8 @@ class _FactorCalculatorState extends State<_FactorCalculator> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                color: Theme.of(context).colorScheme.primaryContainer
+                    .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -542,9 +540,8 @@ class _FactorCalculatorState extends State<_FactorCalculator> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                color: Theme.of(context).colorScheme.primaryContainer
+                    .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -663,9 +660,11 @@ class _SequenceCalculatorState extends State<_SequenceCalculator> {
         case 'bell':
           result = _bell(n).map((b) => _formatBigInt(b)).toList();
         case 'euler_totient':
-          result = _eulerTotient(
-            n,
-          ).asMap().entries.map((e) => 'φ(${e.key + 1}) = ${e.value}').toList();
+          result = _eulerTotient(n)
+              .asMap()
+              .entries
+              .map((e) => 'φ(${e.key + 1}) = ${e.value}')
+              .toList();
         default:
           result = [];
       }
@@ -745,9 +744,8 @@ class _SequenceCalculatorState extends State<_SequenceCalculator> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.errorContainer.withValues(alpha: 0.3),
+                color: Theme.of(context).colorScheme.errorContainer
+                    .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -774,12 +772,12 @@ class _SequenceCalculatorState extends State<_SequenceCalculator> {
                     return Chip(
                       avatar: showIndex
                           ? CircleAvatar(
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.primary,
-                              foregroundColor: Theme.of(
-                                context,
-                              ).colorScheme.onPrimary,
+                              backgroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .primary,
+                              foregroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimary,
                               child: Text(
                                 '${e.key}',
                                 style: const TextStyle(fontSize: 10),

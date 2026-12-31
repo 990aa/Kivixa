@@ -994,9 +994,8 @@ class _AppLockSettingsSectionState extends State<_AppLockSettingsSection> {
       setState(() {});
       widget.onChanged();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('App lock enabled')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('App lock enabled')));
       }
     }
   }
@@ -1026,9 +1025,8 @@ class _AppLockSettingsSectionState extends State<_AppLockSettingsSection> {
       setState(() {});
       widget.onChanged();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('App lock disabled')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('App lock disabled')));
       }
     }
   }
@@ -1694,9 +1692,8 @@ class _BrowserSettingsSectionState extends State<_BrowserSettingsSection> {
         await _browserService.closeTab(0);
       }
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('All tabs closed')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('All tabs closed')));
       }
     }
   }
@@ -1785,8 +1782,7 @@ class _BrowserSettingsSectionState extends State<_BrowserSettingsSection> {
       children: [
         SettingsSwitch(
           title: 'Background Audio',
-          subtitle:
-              'Continue playing audio when floating browser is closed or loses focus',
+          subtitle: 'Continue playing audio when floating browser is closed or loses focus',
           icon: Icons.volume_up,
           pref: stows.browserBackgroundAudio,
         ),

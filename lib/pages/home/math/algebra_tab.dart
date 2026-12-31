@@ -1629,12 +1629,10 @@ class _ComplexCalculatorState extends State<_ComplexCalculator> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -1894,9 +1892,8 @@ class _EquationSolverState extends State<_EquationSolver> {
       if (term.isEmpty) continue;
 
       // Check for variable with power: coef*x^n or x^n or coef*x or x or constant
-      final powerMatch = RegExp(
-        '^([+-]?[\\d.]*)[*]?$v\\^([\\d]+)\$',
-      ).firstMatch(term);
+      final powerMatch = RegExp('^([+-]?[\\d.]*)[*]?$v\\^([\\d]+)\$')
+          .firstMatch(term);
       final linearMatch = RegExp('^([+-]?[\\d.]*)[*]?$v\$').firstMatch(term);
       final constantMatch = RegExp('^([+-]?[\\d.]+)\$').firstMatch(term);
 
@@ -2138,12 +2135,10 @@ class _EquationSolverState extends State<_EquationSolver> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
@@ -2432,12 +2427,10 @@ class _SystemSolverState extends State<_SystemSolver> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _result.startsWith('Error')
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.errorContainer.withValues(alpha: 0.3)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                    ? Theme.of(context).colorScheme.errorContainer
+                          .withValues(alpha: 0.3)
+                    : Theme.of(context).colorScheme.primaryContainer
+                          .withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(

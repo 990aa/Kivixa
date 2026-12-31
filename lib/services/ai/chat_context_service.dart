@@ -39,15 +39,15 @@ class NotesActivityContextGateway implements ChatContextGateway {
 
       final sortedNotes = List<String>.from(noteFiles)
         ..sort(
-          (a, b) => FileManager.lastModified(
-            b,
-          ).compareTo(FileManager.lastModified(a)),
+          (a, b) =>
+              FileManager.lastModified(b)
+                  .compareTo(FileManager.lastModified(a)),
         );
 
       final selectedNotes = sortedNotes.take(maxNotes).toList(growable: false);
-      final folders = _collectFolders(
-        noteFiles,
-      ).take(maxFolders).toList(growable: false);
+      final folders = _collectFolders(noteFiles)
+          .take(maxFolders)
+          .toList(growable: false);
       final recent = await FileManager.getRecentlyAccessed();
 
       final buffer = StringBuffer();

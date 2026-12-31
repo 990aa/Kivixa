@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kivixa/services/ai/mcp_service.dart';
 import 'package:kivixa/services/ai/model_router.dart';
@@ -354,9 +355,9 @@ void main() {
       expect(decoded['tool'], 'write_file');
       expect(decoded['description'], 'Creating a test file');
 
-      final params =
-          jsonDecode(decoded['parameters_json'] as String)
-              as Map<String, dynamic>;
+      final params = jsonDecode(
+        decoded['parameters_json'] as String,
+      ) as Map<String, dynamic>;
       expect(params['path'], 'test.md');
       expect(params['content'], '# Test');
     });
@@ -560,27 +561,22 @@ Sure, I can do that.
       expect(parsed.parameters['append'], isFalse);
     });
 
-    test(
-      'executes function-gemma style write_file paragraph request end-to-end',
-      () async {
-        const prompt =
-            'Use write_file to create sandbox/changes.md and write about a paragraph on changes around us';
-        final parsed = service.parseUserDirectedToolCall(prompt);
+    test('executes function-gemma style write_file paragraph request end-to-end', () async {
+      const prompt =
+          'Use write_file to create sandbox/changes.md and write about a paragraph on changes around us';
+      final parsed = service.parseUserDirectedToolCall(prompt);
 
-        expect(parsed, isNotNull);
+      expect(parsed, isNotNull);
 
-        final result = await service.executeDirectly(parsed!);
-        expect(result.success, isTrue);
+      final result = await service.executeDirectly(parsed!);
+      expect(result.success, isTrue);
 
-        final outputFile = File(
-          p.join(sandboxDir.path, 'sandbox', 'changes.md'),
-        );
-        expect(outputFile.existsSync(), isTrue);
-        final text = await outputFile.readAsString();
-        expect(text.toLowerCase(), contains('changes around us'));
-        expect(text.trim().length, greaterThan(40));
-      },
-    );
+      final outputFile = File(p.join(sandboxDir.path, 'sandbox', 'changes.md'));
+      expect(outputFile.existsSync(), isTrue);
+      final text = await outputFile.readAsString();
+      expect(text.toLowerCase(), contains('changes around us'));
+      expect(text.trim().length, greaterThan(40));
+    });
 
     test('parses export_markdown instruction with markdown body', () {
       const prompt =

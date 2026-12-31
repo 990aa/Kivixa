@@ -21,29 +21,22 @@ import 'package:material_ui/material_ui.dart';
 
 @visibleForTesting
 const mainAiQuickActionPrompts = <String, String>{
-  'Smart Search':
-      'Use smart search across my notes and find the most relevant results for this topic: ',
+  'Smart Search': 'Use smart search across my notes and find the most relevant results for this topic: ',
   'Summarize':
       'Summarize my recent notes into key points, decisions, and action items.',
-  'Discover':
-      'Discover non-obvious connections between my recent notes and suggest follow-up ideas.',
+  'Discover': 'Discover non-obvious connections between my recent notes and suggest follow-up ideas.',
 };
 
 @visibleForTesting
 const mcpToolPromptTemplates = <String, String>{
-  'read_file':
-      'Use read_file to open sandbox/demo.md and summarize the file content in 3 bullets.',
-  'write_file':
-      'Use write_file to create sandbox/demo.md with this content:\n# Sandbox Demo\n- Item 1\n- Item 2',
+  'read_file': 'Use read_file to open sandbox/demo.md and summarize the file content in 3 bullets.',
+  'write_file': 'Use write_file to create sandbox/demo.md with this content:\n# Sandbox Demo\n- Item 1\n- Item 2',
   'delete_file': 'Use delete_file to remove sandbox/demo.md.',
   'create_folder': 'Use create_folder to create sandbox/tmp_folder.',
-  'list_files':
-      'Use list_files to list files under sandbox/ recursively and report the results.',
-  'calendar_lua':
-      'Use calendar_lua to create a demo event called "Sandbox Planning" for tomorrow at 10:00 AM.',
+  'list_files': 'Use list_files to list files under sandbox/ recursively and report the results.',
+  'calendar_lua': 'Use calendar_lua to create a demo event called "Sandbox Planning" for tomorrow at 10:00 AM.',
   'timer_lua': 'Use timer_lua to start a 5-minute timer named "Sandbox Focus".',
-  'export_markdown':
-      'Use export_markdown to save this markdown into sandbox/export_demo.md:\n# Export Demo\n- Alpha\n- Beta',
+  'export_markdown': 'Use export_markdown to save this markdown into sandbox/export_demo.md:\n# Export Demo\n- Alpha\n- Beta',
 };
 
 @visibleForTesting

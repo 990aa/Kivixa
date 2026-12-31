@@ -61,6 +61,21 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
    flutter run
    ```
 
+### Automatic Dart Formatting
+
+Install the repository Git hook once per clone. On Windows, run this from Git
+Bash (not WSL Bash):
+
+```bash
+bash scripts/install_git_hooks.sh
+```
+
+After a commit that changes Dart files, the hook formats those files and creates
+a separate `style: format Dart files` commit when formatting changes are
+needed. This also runs for commits made through VS Code Source Control. If a
+committed Dart file still has unstaged changes, the hook skips the automatic
+formatting commit to avoid including those changes unintentionally.
+
 ## Coding Guidelines
 
 ### Dart Style Guide

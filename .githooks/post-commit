@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${KIVIXA_FORMAT_HOOK_ACTIVE:-}" == "1" ]]; then
+  exit 0
+fi
+
+dart_files=()
+while IFS= read -r -d '' file; do
+  if [[ "$file" != *.g.dart && "$file" != *.freezed.dart ]]; then
+    dart_files+=("$file")
+  fi
+done < <(git diff-tree --root --no-commit-id --name-only -r -z HEAD -- '*.dart')
+
+if [[ ${#dart_files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+for file in "${dart_files[@]}"; do
+  if ! git diff --quiet -- "$file" ||
+    ! git diff --cached --quiet -- "$file"; then
+    printf 'Skipping automatic formatting commit: %s has uncommitted changes.\n' "$file" >&2
+    exit 0
+  fi
+done
+
+if ! command -v dart >/dev/null 2>&1; then
+  printf 'Dart was not found on PATH; automatic formatting could not run.\n' >&2
+  exit 1
+fi
+
+batch_size=40
+for ((start = 0; start < ${#dart_files[@]}; start += batch_size)); do
+  dart format "${dart_files[@]:start:batch_size}"
+done
+
+if git diff --quiet -- "${dart_files[@]}"; then
+  exit 0
+fi
+
+git add -- "${dart_files[@]}"
+KIVIXA_FORMAT_HOOK_ACTIVE=1 git commit -m "style: format Dart files"

@@ -1,11 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:kivixa/data/calendar_storage.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/data/project_storage.dart';
-import 'package:kivixa/services/browser_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,7 +16,6 @@ enum AppDataType {
   preferences('Preferences', 'All app settings and preferences'),
   recentFiles('Recent Files', 'Recently accessed files list'),
   aiData('AI Data', 'AI settings and chat history'),
-  browserData('Browser Data', 'Bookmarks, history, cache, and cookies'),
   all('All Data', 'Clear all app data completely');
 
   final String displayName;
@@ -76,9 +73,6 @@ class AppDataClearService {
             results[dataType] = true;
           case AppDataType.aiData:
             await _clearAIData();
-            results[dataType] = true;
-          case AppDataType.browserData:
-            await _clearBrowserData();
             results[dataType] = true;
           case AppDataType.all:
             await _clearAllData();
@@ -151,21 +145,6 @@ class AppDataClearService {
     }
   }
 
-  /// Clears browser data (bookmarks, history, cache, cookies)
-  static Future<void> _clearBrowserData() async {
-    try {
-      // Clear browser service data (bookmarks, history, tabs)
-      final browserService = BrowserService.instance;
-      await browserService.clearAll();
-
-      // Clear WebView cache and cookies
-      await InAppWebViewController.clearAllCache();
-      await CookieManager.instance().deleteAllCookies();
-    } catch (e) {
-      // Browser service might not be initialized, that's okay
-    }
-  }
-
   /// Clears all app data
   static Future<void> _clearAllData() async {
     // Clear all files in the documents directory
@@ -197,9 +176,6 @@ class AppDataClearService {
 
     // Clear AI data
     await _clearAIData();
-
-    // Clear browser data
-    await _clearBrowserData();
   }
 
   /// Gets the estimated size of each data type

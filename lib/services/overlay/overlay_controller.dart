@@ -67,12 +67,6 @@ class OverlayController extends ChangeNotifier {
   /// Rectangle defining the AI assistant window position and size.
   var _assistantWindowRect = const Rect.fromLTWH(100, 100, 400, 500);
 
-  /// Whether the browser window is open.
-  var _browserOpen = false;
-
-  /// Rectangle defining the browser window position and size.
-  var _browserWindowRect = const Rect.fromLTWH(200, 100, 600, 500);
-
   /// Map of custom tool window states.
   final Map<String, _ToolWindowState> _toolWindows = {};
 
@@ -95,8 +89,6 @@ class OverlayController extends ChangeNotifier {
   bool get hubMenuExpanded => _hubMenuExpanded;
   bool get assistantOpen => _assistantOpen;
   Rect get assistantWindowRect => _assistantWindowRect;
-  bool get browserOpen => _browserOpen;
-  Rect get browserWindowRect => _browserWindowRect;
   bool get initialized => _initialized;
   bool get autoReopenWindows => _autoReopenWindows;
   List<OverlayTool> get registeredTools => List.unmodifiable(_registeredTools);
@@ -148,15 +140,6 @@ class OverlayController extends ChangeNotifier {
         label: 'AI Assistant',
         onTap: toggleAssistant,
         isActive: () => assistantOpen,
-      ),
-    );
-    registerTool(
-      OverlayTool(
-        id: 'browser',
-        icon: Icons.language_rounded,
-        label: 'Browser',
-        onTap: toggleBrowser,
-        isActive: () => browserOpen,
       ),
     );
     registerTool(
@@ -295,41 +278,6 @@ class OverlayController extends ChangeNotifier {
   }
 
   // ============================================================
-  // Browser window controls
-  // ============================================================
-
-  /// Open the browser window.
-  void openBrowser() {
-    _browserOpen = true;
-    collapseHubMenu();
-    notifyListeners();
-    _scheduleSave();
-  }
-
-  /// Close the browser window.
-  void closeBrowser() {
-    _browserOpen = false;
-    notifyListeners();
-    _scheduleSave();
-  }
-
-  /// Toggle the browser window.
-  void toggleBrowser() {
-    if (_browserOpen) {
-      closeBrowser();
-    } else {
-      openBrowser();
-    }
-  }
-
-  /// Update the browser window rectangle.
-  void updateBrowserRect(Rect rect) {
-    _browserWindowRect = rect;
-    notifyListeners();
-    _scheduleSave();
-  }
-
-  // ============================================================
   // Generic tool window controls
   // ============================================================
 
@@ -453,8 +401,6 @@ class OverlayController extends ChangeNotifier {
         'autoReopenWindows': _autoReopenWindows,
         'assistantOpen': _assistantOpen,
         'assistantWindowRect': _rectToJson(_assistantWindowRect),
-        'browserOpen': _browserOpen,
-        'browserWindowRect': _rectToJson(_browserWindowRect),
         'toolWindows': _toolWindows.map(
           (key, value) => MapEntry(key, {
             'isOpen': value.isOpen,
@@ -503,16 +449,9 @@ class OverlayController extends ChangeNotifier {
         );
       }
 
-      if (data['browserWindowRect'] is Map) {
-        _browserWindowRect = _rectFromJson(
-          data['browserWindowRect'] as Map<String, dynamic>,
-        );
-      }
-
       // Conditionally restore open states based on autoReopenWindows
       if (_autoReopenWindows) {
         _assistantOpen = data['assistantOpen'] as bool? ?? false;
-        _browserOpen = data['browserOpen'] as bool? ?? false;
       }
 
       // Load tool windows
@@ -571,8 +510,6 @@ class OverlayController extends ChangeNotifier {
     _hubMenuExpanded = false;
     _assistantOpen = false;
     _assistantWindowRect = const Rect.fromLTWH(100, 100, 400, 500);
-    _browserOpen = false;
-    _browserWindowRect = const Rect.fromLTWH(200, 100, 600, 500);
     _toolWindows.clear();
     _autoReopenWindows = true;
     notifyListeners();

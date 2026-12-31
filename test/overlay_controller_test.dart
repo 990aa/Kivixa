@@ -30,7 +30,6 @@ void main() {
         ..setHubOpacity(0.7);
       if (controller.hubMenuExpanded) controller.toggleHubMenu();
       if (controller.assistantOpen) controller.closeAssistant();
-      if (controller.browserOpen) controller.closeBrowser();
     });
 
     group('Hub Position', () {
@@ -172,31 +171,6 @@ void main() {
       });
     });
 
-    group('Browser Window', () {
-      test('browser window starts closed', () {
-        expect(controller.browserOpen, false);
-      });
-
-      test('openBrowser opens the window', () {
-        controller.openBrowser();
-        expect(controller.browserOpen, true);
-      });
-
-      test('closeBrowser closes the window', () {
-        controller.openBrowser();
-        controller.closeBrowser();
-        expect(controller.browserOpen, false);
-      });
-
-      test('toggleBrowser toggles the window state', () {
-        controller.toggleBrowser();
-        expect(controller.browserOpen, true);
-
-        controller.toggleBrowser();
-        expect(controller.browserOpen, false);
-      });
-    });
-
     group('Generic Tool Windows', () {
       test('tool windows start closed', () {
         expect(controller.isToolWindowOpen('test_tool'), false);
@@ -259,7 +233,6 @@ void main() {
         controller.setHubOpacity(0.9);
         controller.toggleHubMenu();
         controller.openAssistant();
-        controller.openBrowser();
         controller.openToolWindow('test');
 
         // Reset
@@ -275,27 +248,22 @@ void main() {
         expect(controller.hubOpacity, 0.7);
         expect(controller.hubMenuExpanded, false);
         expect(controller.assistantOpen, false);
-        expect(controller.browserOpen, false);
         expect(controller.isToolWindowOpen('test'), false);
         expect(controller.autoReopenWindows, true);
       });
     });
 
     group('Tool Registration', () {
-      test(
-        'registerDefaultTools adds AI, browser, clock, quick_notes, and math',
-        () {
-          controller.registerDefaultTools();
-          final tools = controller.registeredTools;
+      test('registerDefaultTools adds AI, clock, quick_notes, and math', () {
+        controller.registerDefaultTools();
+        final tools = controller.registeredTools;
 
-          expect(tools.length, 5);
-          expect(tools.any((t) => t.id == 'assistant'), true);
-          expect(tools.any((t) => t.id == 'browser'), true);
-          expect(tools.any((t) => t.id == 'clock'), true);
-          expect(tools.any((t) => t.id == 'quick_notes'), true);
-          expect(tools.any((t) => t.id == 'math'), true);
-        },
-      );
+        expect(tools.length, 4);
+        expect(tools.any((t) => t.id == 'assistant'), true);
+        expect(tools.any((t) => t.id == 'clock'), true);
+        expect(tools.any((t) => t.id == 'quick_notes'), true);
+        expect(tools.any((t) => t.id == 'math'), true);
+      });
 
       test('registerTool adds custom tools', () {
         controller.registerTool(

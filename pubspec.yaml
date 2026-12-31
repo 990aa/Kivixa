@@ -90,7 +90,6 @@ dependencies:
   highlighter: ^0.1.1
   lua_dardo: ^0.0.5
   flutter_rust_bridge: ^2.13.0
-  flutter_inappwebview: ^6.1.5
   percent_indicator: ^4.2.3
   # Video players - platform specific
   media_kit: ^1.1.11                    # Core media playback

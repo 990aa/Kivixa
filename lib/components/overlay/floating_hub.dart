@@ -16,8 +16,8 @@ enum HubMenuLayout {
 
 /// A floating hub icon that can be dragged around and shows a mini dock of tools.
 ///
-/// The hub floats above all content and provides quick access to tools like AI chat,
-/// browser, and other utilities. It supports drag gestures to reposition.
+/// The hub floats above all content and provides quick access to tools like AI chat
+/// and other utilities. It supports drag gestures to reposition.
 class FloatingHubOverlay extends StatefulWidget {
   const FloatingHubOverlay({
     super.key,

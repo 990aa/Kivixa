@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// A floating window that can be dragged and resized.
 ///
-/// Used for tool windows like AI assistant and browser that float
+/// Used for tool windows like the AI assistant that float
 /// above the main app content.
 class FloatingWindow extends StatefulWidget {
   const FloatingWindow({

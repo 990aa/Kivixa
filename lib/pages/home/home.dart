@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:kivixa/components/navbar/responsive_navbar.dart';
 import 'package:kivixa/pages/home/ai_chat.dart';
 import 'package:kivixa/pages/home/browse.dart';
-import 'package:kivixa/pages/home/browser.dart';
 import 'package:kivixa/pages/home/clock_page.dart';
 import 'package:kivixa/pages/home/math_page.dart';
 import 'package:kivixa/pages/home/settings.dart';
@@ -25,7 +24,6 @@ class HomePage extends StatefulWidget {
   static const clockSubpage = 'clock';
   static const mathSubpage = 'math';
   static const aiChatSubpage = 'ai-chat';
-  static const browserSubpage = 'browser';
   static const settingsSubpage = 'settings';
   static const List<String> subpages = [
     browseSubpage,
@@ -34,7 +32,6 @@ class HomePage extends StatefulWidget {
     clockSubpage,
     mathSubpage,
     aiChatSubpage,
-    browserSubpage,
     settingsSubpage,
   ];
 }
@@ -62,7 +59,6 @@ class _HomePageState extends State<HomePage> {
         HomePage.clockSubpage => const ClockPage(),
         HomePage.mathSubpage => const MathPage(),
         HomePage.aiChatSubpage => const AIChatPage(),
-        HomePage.browserSubpage => const BrowserPage(),
         HomePage.settingsSubpage => const SettingsPage(),
         _ => const BrowsePage(path: null),
       },

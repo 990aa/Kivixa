@@ -1,5 +1,4 @@
 import 'package:kivixa/components/overlay/assistant_window.dart';
-import 'package:kivixa/components/overlay/browser_window.dart';
 import 'package:kivixa/components/overlay/floating_clock.dart';
 import 'package:kivixa/components/overlay/floating_hub.dart';
 import 'package:kivixa/components/overlay/floating_math.dart';
@@ -15,7 +14,6 @@ import 'package:material_ui/material_ui.dart';
 /// This widget wraps the app content and provides:
 /// - A floating hub icon for quick access to tools
 /// - A floating AI assistant window
-/// - A floating browser window
 /// - Support for additional tool windows
 ///
 /// Usage:
@@ -89,7 +87,6 @@ class _GlobalOverlayState extends State<GlobalOverlay> {
         children: [
           widget.child,
           const AssistantWindow(),
-          const BrowserWindow(),
           const _ClockWindowWrapper(),
           const _QuickNotesWindowWrapper(),
           const _MathWindowWrapper(),
@@ -133,7 +130,6 @@ class _GlobalOverlayState extends State<GlobalOverlay> {
 
           // Floating windows
           const AssistantWindow(),
-          const BrowserWindow(),
           const _ClockWindowWrapper(),
           const _QuickNotesWindowWrapper(),
           const _MathWindowWrapper(),

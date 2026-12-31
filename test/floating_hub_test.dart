@@ -28,7 +28,6 @@ void main() {
       controller.updateHubPosition(const Offset(0.95, 0.5));
       if (controller.hubMenuExpanded) controller.collapseHubMenu();
       if (controller.assistantOpen) controller.closeAssistant();
-      if (controller.browserOpen) controller.closeBrowser();
       // Register default tools for testing
       controller.registerDefaultTools();
     });
@@ -87,11 +86,11 @@ void main() {
       controller.toggleHubMenu();
       await tester.pumpAndSettle();
 
-      // Should show AI, Browser, Clock, and Quick Notes icons
+      // Should show the assistant, timer, quick notes, and math icons
       expect(find.byIcon(Icons.smart_toy_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.language_rounded), findsOneWidget);
       expect(find.byIcon(Icons.timer_rounded), findsOneWidget);
       expect(find.byIcon(Icons.sticky_note_2_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.calculate_rounded), findsOneWidget);
     });
 
     testWidgets('tapping AI button opens assistant', (tester) async {
@@ -111,25 +110,6 @@ void main() {
 
       // Assistant should be open
       expect(controller.assistantOpen, true);
-    });
-
-    testWidgets('tapping browser button opens browser', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      // Expand menu
-      controller.toggleHubMenu();
-      await tester.pumpAndSettle();
-
-      // Initially browser should be closed
-      expect(controller.browserOpen, false);
-
-      // Use controller to toggle browser (avoiding animation issues)
-      controller.toggleBrowser();
-      await tester.pumpAndSettle();
-
-      // Browser should be open
-      expect(controller.browserOpen, true);
     });
 
     testWidgets('tap catcher closes menu when expanded', (tester) async {

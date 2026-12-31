@@ -358,15 +358,6 @@ class Stows {
     volatile: !_isOnMainIsolate,
   );
 
-  // Browser background audio setting
-  // When enabled, audio from the floating browser continues playing even when
-  // the browser window is closed or loses focus
-  final browserBackgroundAudio = PlainStow(
-    'browserBackgroundAudio',
-    false,
-    volatile: !_isOnMainIsolate,
-  );
-
   // Audio Intelligence settings
   final audioIntelligenceEnabled = PlainStow(
     'audioIntelligenceEnabled',

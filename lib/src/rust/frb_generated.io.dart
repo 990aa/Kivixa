@@ -9,7 +9,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi' as ffi;
 
-import 'embeddings.dart';
 import 'frb_generated.dart';
 import 'mcp.dart';
 
@@ -45,12 +44,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_usize(dynamic raw);
 
   @protected
-  EmbeddingCluster dco_decode_embedding_cluster(dynamic raw);
-
-  @protected
-  EmbeddingEntry dco_decode_embedding_entry(dynamic raw);
-
-  @protected
   double dco_decode_f_32(dynamic raw);
 
   @protected
@@ -60,31 +53,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
-  List<EmbeddingCluster> dco_decode_list_embedding_cluster(dynamic raw);
-
-  @protected
-  List<EmbeddingEntry> dco_decode_list_embedding_entry(dynamic raw);
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw);
 
   @protected
   List<MCPTool> dco_decode_list_mcp_tool(dynamic raw);
 
   @protected
-  List<double> dco_decode_list_prim_f_32_loose(dynamic raw);
-
-  @protected
-  Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
-
-  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
-
-  @protected
-  List<SimilarityResult> dco_decode_list_similarity_result(dynamic raw);
 
   @protected
   MCPParamType dco_decode_mcp_param_type(dynamic raw);
@@ -102,9 +80,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult dco_decode_mcp_tool_result(dynamic raw);
 
   @protected
-  String? dco_decode_opt_String(dynamic raw);
-
-  @protected
   int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
 
   @protected
@@ -118,9 +93,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
-
-  @protected
-  SimilarityResult dco_decode_similarity_result(dynamic raw);
 
   @protected
   TaskCategory dco_decode_task_category(dynamic raw);
@@ -161,12 +133,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_usize(SseDeserializer deserializer);
 
   @protected
-  EmbeddingCluster sse_decode_embedding_cluster(SseDeserializer deserializer);
-
-  @protected
-  EmbeddingEntry sse_decode_embedding_entry(SseDeserializer deserializer);
-
-  @protected
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
@@ -174,16 +140,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
-
-  @protected
-  List<EmbeddingCluster> sse_decode_list_embedding_cluster(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<EmbeddingEntry> sse_decode_list_embedding_entry(
-    SseDeserializer deserializer,
-  );
 
   @protected
   List<MCPParameter> sse_decode_list_mcp_parameter(
@@ -194,21 +150,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MCPTool> sse_decode_list_mcp_tool(SseDeserializer deserializer);
 
   @protected
-  List<double> sse_decode_list_prim_f_32_loose(SseDeserializer deserializer);
-
-  @protected
-  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
-
-  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<SimilarityResult> sse_decode_list_similarity_result(
     SseDeserializer deserializer,
   );
 
@@ -228,9 +173,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult sse_decode_mcp_tool_result(SseDeserializer deserializer);
 
   @protected
-  String? sse_decode_opt_String(SseDeserializer deserializer);
-
-  @protected
   int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
@@ -246,9 +188,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (String, String) sse_decode_record_string_string(
     SseDeserializer deserializer,
   );
-
-  @protected
-  SimilarityResult sse_decode_similarity_result(SseDeserializer deserializer);
 
   @protected
   TaskCategory sse_decode_task_category(SseDeserializer deserializer);
@@ -318,29 +257,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  ffi.Pointer<wire_cst_list_embedding_cluster>
-  cst_encode_list_embedding_cluster(List<EmbeddingCluster> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_embedding_cluster(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_embedding_cluster(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_embedding_entry> cst_encode_list_embedding_entry(
-    List<EmbeddingEntry> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_embedding_entry(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_embedding_entry(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
   ffi.Pointer<wire_cst_list_mcp_parameter> cst_encode_list_mcp_parameter(
     List<MCPParameter> raw,
   ) {
@@ -365,26 +281,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  ffi.Pointer<wire_cst_list_prim_f_32_loose> cst_encode_list_prim_f_32_loose(
-    List<double> raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_prim_f_32_loose(raw.length);
-    ans.ref.ptr.asTypedList(raw.length).setAll(0, raw);
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_prim_f_32_strict> cst_encode_list_prim_f_32_strict(
-    Float32List raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_prim_f_32_strict(raw.length);
-    ans.ref.ptr.asTypedList(raw.length).setAll(0, raw);
-    return ans;
-  }
-
-  @protected
   ffi.Pointer<wire_cst_list_prim_u_8_strict> cst_encode_list_prim_u_8_strict(
     Uint8List raw,
   ) {
@@ -403,25 +299,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       cst_api_fill_to_wire_record_string_string(raw[i], ans.ref.ptr[i]);
     }
     return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_similarity_result>
-  cst_encode_list_similarity_result(List<SimilarityResult> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    final ans = wire.cst_new_list_similarity_result(raw.length);
-    for (var i = 0; i < raw.length; ++i) {
-      cst_api_fill_to_wire_similarity_result(raw[i], ans.ref.ptr[i]);
-    }
-    return ans;
-  }
-
-  @protected
-  ffi.Pointer<wire_cst_list_prim_u_8_strict> cst_encode_opt_String(
-    String? raw,
-  ) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? ffi.nullptr : cst_encode_String(raw);
   }
 
   @protected
@@ -465,24 +342,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  void cst_api_fill_to_wire_embedding_cluster(
-    EmbeddingCluster apiObj,
-    wire_cst_embedding_cluster wireObj,
-  ) {
-    wireObj.ids = cst_encode_list_String(apiObj.ids);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_embedding_entry(
-    EmbeddingEntry apiObj,
-    wire_cst_embedding_entry wireObj,
-  ) {
-    wireObj.id = cst_encode_String(apiObj.id);
-    wireObj.vector = cst_encode_list_prim_f_32_strict(apiObj.vector);
-    wireObj.text_preview = cst_encode_opt_String(apiObj.textPreview);
-  }
-
-  @protected
   void cst_api_fill_to_wire_mcp_parameter(
     MCPParameter apiObj,
     wire_cst_mcp_parameter wireObj,
@@ -520,16 +379,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ) {
     wireObj.field0 = cst_encode_String(apiObj.$1);
     wireObj.field1 = cst_encode_String(apiObj.$2);
-  }
-
-  @protected
-  void cst_api_fill_to_wire_similarity_result(
-    SimilarityResult apiObj,
-    wire_cst_similarity_result wireObj,
-  ) {
-    wireObj.id = cst_encode_String(apiObj.id);
-    wireObj.score = cst_encode_f_32(apiObj.score);
-    wireObj.text_preview = cst_encode_opt_String(apiObj.textPreview);
   }
 
   @protected
@@ -587,18 +436,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_usize(BigInt self, SseSerializer serializer);
 
   @protected
-  void sse_encode_embedding_cluster(
-    EmbeddingCluster self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_embedding_entry(
-    EmbeddingEntry self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
@@ -606,18 +443,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_embedding_cluster(
-    List<EmbeddingCluster> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_embedding_entry(
-    List<EmbeddingEntry> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_mcp_parameter(
@@ -629,18 +454,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_mcp_tool(List<MCPTool> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_32_loose(
-    List<double> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_prim_f_32_strict(
-    Float32List self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -649,12 +462,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_record_string_string(
     List<(String, String)> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_similarity_result(
-    List<SimilarityResult> self,
     SseSerializer serializer,
   );
 
@@ -674,9 +481,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_mcp_tool_result(MCPToolResult self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_String(String? self, SseSerializer serializer);
-
-  @protected
   void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
 
   @protected
@@ -691,12 +495,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_record_string_string(
     (String, String) self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_similarity_result(
-    SimilarityResult self,
     SseSerializer serializer,
   );
 
@@ -800,39 +598,6 @@ class RustLibWire implements BaseWire {
   late final _cst_new_list_String = _cst_new_list_StringPtr
       .asFunction<ffi.Pointer<wire_cst_list_String> Function(int)>();
 
-  ffi.Pointer<wire_cst_list_embedding_cluster> cst_new_list_embedding_cluster(
-    int len,
-  ) {
-    return _cst_new_list_embedding_cluster(len);
-  }
-
-  late final _cst_new_list_embedding_clusterPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_embedding_cluster> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_embedding_cluster');
-  late final _cst_new_list_embedding_cluster =
-      _cst_new_list_embedding_clusterPtr
-          .asFunction<
-            ffi.Pointer<wire_cst_list_embedding_cluster> Function(int)
-          >();
-
-  ffi.Pointer<wire_cst_list_embedding_entry> cst_new_list_embedding_entry(
-    int len,
-  ) {
-    return _cst_new_list_embedding_entry(len);
-  }
-
-  late final _cst_new_list_embedding_entryPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_embedding_entry> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_embedding_entry');
-  late final _cst_new_list_embedding_entry = _cst_new_list_embedding_entryPtr
-      .asFunction<ffi.Pointer<wire_cst_list_embedding_entry> Function(int)>();
-
   ffi.Pointer<wire_cst_list_mcp_parameter> cst_new_list_mcp_parameter(int len) {
     return _cst_new_list_mcp_parameter(len);
   }
@@ -858,36 +623,6 @@ class RustLibWire implements BaseWire {
       >('frbgen_kivixa_cst_new_list_mcp_tool');
   late final _cst_new_list_mcp_tool = _cst_new_list_mcp_toolPtr
       .asFunction<ffi.Pointer<wire_cst_list_mcp_tool> Function(int)>();
-
-  ffi.Pointer<wire_cst_list_prim_f_32_loose> cst_new_list_prim_f_32_loose(
-    int len,
-  ) {
-    return _cst_new_list_prim_f_32_loose(len);
-  }
-
-  late final _cst_new_list_prim_f_32_loosePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_prim_f_32_loose> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_prim_f_32_loose');
-  late final _cst_new_list_prim_f_32_loose = _cst_new_list_prim_f_32_loosePtr
-      .asFunction<ffi.Pointer<wire_cst_list_prim_f_32_loose> Function(int)>();
-
-  ffi.Pointer<wire_cst_list_prim_f_32_strict> cst_new_list_prim_f_32_strict(
-    int len,
-  ) {
-    return _cst_new_list_prim_f_32_strict(len);
-  }
-
-  late final _cst_new_list_prim_f_32_strictPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_prim_f_32_strict> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_prim_f_32_strict');
-  late final _cst_new_list_prim_f_32_strict = _cst_new_list_prim_f_32_strictPtr
-      .asFunction<ffi.Pointer<wire_cst_list_prim_f_32_strict> Function(int)>();
 
   ffi.Pointer<wire_cst_list_prim_u_8_strict> cst_new_list_prim_u_8_strict(
     int len,
@@ -921,24 +656,6 @@ class RustLibWire implements BaseWire {
             ffi.Pointer<wire_cst_list_record_string_string> Function(int)
           >();
 
-  ffi.Pointer<wire_cst_list_similarity_result> cst_new_list_similarity_result(
-    int len,
-  ) {
-    return _cst_new_list_similarity_result(len);
-  }
-
-  late final _cst_new_list_similarity_resultPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<wire_cst_list_similarity_result> Function(ffi.Int32)
-        >
-      >('frbgen_kivixa_cst_new_list_similarity_result');
-  late final _cst_new_list_similarity_result =
-      _cst_new_list_similarity_resultPtr
-          .asFunction<
-            ffi.Pointer<wire_cst_list_similarity_result> Function(int)
-          >();
-
   int dummy_method_to_enforce_bundling() {
     return _dummy_method_to_enforce_bundling();
   }
@@ -960,22 +677,6 @@ class RustLibWire implements BaseWire {
       );
   late final _store_dart_post_cobject = _store_dart_post_cobjectPtr
       .asFunction<void Function(DartPostCObjectFnType)>();
-
-  void wire__crate__api__batch_embed(
-    int port_,
-    ffi.Pointer<wire_cst_list_String> texts,
-  ) {
-    return _wire__crate__api__batch_embed(port_, texts);
-  }
-
-  late final _wire__crate__api__batch_embedPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Int64, ffi.Pointer<wire_cst_list_String>)
-        >
-      >('frbgen_kivixa_wire__crate__api__batch_embed');
-  late final _wire__crate__api__batch_embed = _wire__crate__api__batch_embedPtr
-      .asFunction<void Function(int, ffi.Pointer<wire_cst_list_String>)>();
 
   void wire__crate__api__chat_completion(
     int port_,
@@ -1002,59 +703,6 @@ class RustLibWire implements BaseWire {
               int,
               ffi.Pointer<wire_cst_list_record_string_string>,
               ffi.Pointer<ffi.Uint32>,
-            )
-          >();
-
-  void wire__crate__api__cluster_embeddings(
-    int port_,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    double threshold,
-  ) {
-    return _wire__crate__api__cluster_embeddings(port_, entries, threshold);
-  }
-
-  late final _wire__crate__api__cluster_embeddingsPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.Float,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__cluster_embeddings');
-  late final _wire__crate__api__cluster_embeddings =
-      _wire__crate__api__cluster_embeddingsPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              double,
-            )
-          >();
-
-  WireSyncRust2DartDco wire__crate__api__cosine_similarity(
-    ffi.Pointer<wire_cst_list_prim_f_32_loose> a,
-    ffi.Pointer<wire_cst_list_prim_f_32_loose> b,
-  ) {
-    return _wire__crate__api__cosine_similarity(a, b);
-  }
-
-  late final _wire__crate__api__cosine_similarityPtr =
-      _lookup<
-        ffi.NativeFunction<
-          WireSyncRust2DartDco Function(
-            ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-            ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__cosine_similarity');
-  late final _wire__crate__api__cosine_similarity =
-      _wire__crate__api__cosine_similarityPtr
-          .asFunction<
-            WireSyncRust2DartDco Function(
-              ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-              ffi.Pointer<wire_cst_list_prim_f_32_loose>,
             )
           >();
 
@@ -1086,46 +734,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  void wire__crate__api__find_similar(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_f_32_loose> query,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    int top_k,
-    double threshold,
-  ) {
-    return _wire__crate__api__find_similar(
-      port_,
-      query,
-      entries,
-      top_k,
-      threshold,
-    );
-  }
-
-  late final _wire__crate__api__find_similarPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.UintPtr,
-            ffi.Float,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__find_similar');
-  late final _wire__crate__api__find_similar =
-      _wire__crate__api__find_similarPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_f_32_loose>,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              int,
-              double,
-            )
-          >();
-
   void wire__crate__api__generate_text(
     int port_,
     ffi.Pointer<wire_cst_list_prim_u_8_strict> prompt,
@@ -1153,40 +761,6 @@ class RustLibWire implements BaseWire {
               ffi.Pointer<ffi.Uint32>,
             )
           >();
-
-  void wire__crate__api__get_embedding(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> text,
-  ) {
-    return _wire__crate__api__get_embedding(port_, text);
-  }
-
-  late final _wire__crate__api__get_embeddingPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__get_embedding');
-  late final _wire__crate__api__get_embedding =
-      _wire__crate__api__get_embeddingPtr
-          .asFunction<
-            void Function(int, ffi.Pointer<wire_cst_list_prim_u_8_strict>)
-          >();
-
-  WireSyncRust2DartDco wire__crate__api__get_embedding_dimension() {
-    return _wire__crate__api__get_embedding_dimension();
-  }
-
-  late final _wire__crate__api__get_embedding_dimensionPtr =
-      _lookup<ffi.NativeFunction<WireSyncRust2DartDco Function()>>(
-        'frbgen_kivixa_wire__crate__api__get_embedding_dimension',
-      );
-  late final _wire__crate__api__get_embedding_dimension =
-      _wire__crate__api__get_embedding_dimensionPtr
-          .asFunction<WireSyncRust2DartDco Function()>();
 
   WireSyncRust2DartDco wire__crate__api__get_model_type() {
     return _wire__crate__api__get_model_type();
@@ -1632,42 +1206,6 @@ class RustLibWire implements BaseWire {
             )
           >();
 
-  void wire__crate__api__semantic_search(
-    int port_,
-    ffi.Pointer<wire_cst_list_prim_u_8_strict> query_text,
-    ffi.Pointer<wire_cst_list_embedding_entry> entries,
-    int top_k,
-  ) {
-    return _wire__crate__api__semantic_search(
-      port_,
-      query_text,
-      entries,
-      top_k,
-    );
-  }
-
-  late final _wire__crate__api__semantic_searchPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int64,
-            ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-            ffi.Pointer<wire_cst_list_embedding_entry>,
-            ffi.UintPtr,
-          )
-        >
-      >('frbgen_kivixa_wire__crate__api__semantic_search');
-  late final _wire__crate__api__semantic_search =
-      _wire__crate__api__semantic_searchPtr
-          .asFunction<
-            void Function(
-              int,
-              ffi.Pointer<wire_cst_list_prim_u_8_strict>,
-              ffi.Pointer<wire_cst_list_embedding_entry>,
-              int,
-            )
-          >();
-
   WireSyncRust2DartDco wire__crate__api__unload_model() {
     return _wire__crate__api__unload_model();
   }
@@ -1694,33 +1232,6 @@ typedef DartDartPostCObjectFnTypeFunction = bool Function(
   ffi.Pointer<ffi.Void> message,
 );
 
-final class wire_cst_embedding_cluster extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_String> ids;
-
-  static ffi.Pointer<wire_cst_embedding_cluster> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_String> ids,
-  }) => $allocator<wire_cst_embedding_cluster>()..ref.ids = ids;
-}
-
-final class wire_cst_embedding_entry extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> id;
-
-  external ffi.Pointer<wire_cst_list_prim_f_32_strict> vector;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> text_preview;
-
-  static ffi.Pointer<wire_cst_embedding_entry> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    required ffi.Pointer<wire_cst_list_prim_f_32_strict> vector,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> text_preview,
-  }) => $allocator<wire_cst_embedding_entry>()
-    ..ref.id = id
-    ..ref.vector = vector
-    ..ref.text_preview = text_preview;
-}
-
 final class wire_cst_list_String extends ffi.Struct {
   external ffi.Pointer<ffi.Pointer<wire_cst_list_prim_u_8_strict>> ptr;
 
@@ -1732,36 +1243,6 @@ final class wire_cst_list_String extends ffi.Struct {
     required ffi.Pointer<ffi.Pointer<wire_cst_list_prim_u_8_strict>> ptr,
     required int len,
   }) => $allocator<wire_cst_list_String>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_embedding_cluster extends ffi.Struct {
-  external ffi.Pointer<wire_cst_embedding_cluster> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_embedding_cluster> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_embedding_cluster> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_embedding_cluster>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_embedding_entry extends ffi.Struct {
-  external ffi.Pointer<wire_cst_embedding_entry> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_embedding_entry> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_embedding_entry> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_embedding_entry>()
     ..ref.ptr = ptr
     ..ref.len = len;
 }
@@ -1796,36 +1277,6 @@ final class wire_cst_list_mcp_tool extends ffi.Struct {
     ..ref.len = len;
 }
 
-final class wire_cst_list_prim_f_32_loose extends ffi.Struct {
-  external ffi.Pointer<ffi.Float> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_prim_f_32_loose> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<ffi.Float> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_prim_f_32_loose>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_prim_f_32_strict extends ffi.Struct {
-  external ffi.Pointer<ffi.Float> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_prim_f_32_strict> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<ffi.Float> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_prim_f_32_strict>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
 final class wire_cst_list_prim_u_8_strict extends ffi.Struct {
   external ffi.Pointer<ffi.Uint8> ptr;
 
@@ -1852,21 +1303,6 @@ final class wire_cst_list_record_string_string extends ffi.Struct {
     required ffi.Pointer<wire_cst_record_string_string> ptr,
     required int len,
   }) => $allocator<wire_cst_list_record_string_string>()
-    ..ref.ptr = ptr
-    ..ref.len = len;
-}
-
-final class wire_cst_list_similarity_result extends ffi.Struct {
-  external ffi.Pointer<wire_cst_similarity_result> ptr;
-
-  @ffi.Int32()
-  external int len;
-
-  static ffi.Pointer<wire_cst_list_similarity_result> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_similarity_result> ptr,
-    required int len,
-  }) => $allocator<wire_cst_list_similarity_result>()
     ..ref.ptr = ptr
     ..ref.len = len;
 }
@@ -1944,23 +1380,4 @@ final class wire_cst_record_string_string extends ffi.Struct {
   }) => $allocator<wire_cst_record_string_string>()
     ..ref.field0 = field0
     ..ref.field1 = field1;
-}
-
-final class wire_cst_similarity_result extends ffi.Struct {
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> id;
-
-  @ffi.Float()
-  external double score;
-
-  external ffi.Pointer<wire_cst_list_prim_u_8_strict> text_preview;
-
-  static ffi.Pointer<wire_cst_similarity_result> $allocate(
-    ffi.Allocator $allocator, {
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> id,
-    required double score,
-    required ffi.Pointer<wire_cst_list_prim_u_8_strict> text_preview,
-  }) => $allocator<wire_cst_similarity_result>()
-    ..ref.id = id
-    ..ref.score = score
-    ..ref.text_preview = text_preview;
 }

@@ -78,12 +78,6 @@ void main() {
       expect(service.isModelLoaded, isA<bool>());
     });
 
-    test('should return null embedding dimension when model not loaded', () {
-      final service = InferenceService();
-      // If model is not loaded, dimension should be null or a default
-      expect(service.embeddingDimension, anyOf(isNull, isA<int>()));
-    });
-
     test('healthCheck should complete', () async {
       final service = InferenceService();
       final result = await service.healthCheck();

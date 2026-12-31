@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueNom,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1713613220;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -854116991;
 
 // Section: executor
 
@@ -47,29 +47,6 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__batch_embed_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    texts: impl CstDecode<Vec<String>>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "batch_embed",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_texts = texts.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::batch_embed(api_texts)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
 fn wire__crate__api__chat_completion_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     messages: impl CstDecode<Vec<(String, String)>>,
@@ -92,50 +69,6 @@ fn wire__crate__api__chat_completion_impl(
                     })(),
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__cluster_embeddings_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    threshold: impl CstDecode<f32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "cluster_embeddings",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_entries = entries.cst_decode();
-            let api_threshold = threshold.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::cluster_embeddings(api_entries, api_threshold))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__cosine_similarity_impl(
-    a: impl CstDecode<Vec<f32>>,
-    b: impl CstDecode<Vec<f32>>,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "cosine_similarity",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let api_a = a.cst_decode();
-            let api_b = b.cst_decode();
-            transform_result_dco::<_, _, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::cosine_similarity(api_a, api_b))?;
-                std::result::Result::Ok(output_ok)
-            })())
         },
     )
 }
@@ -164,38 +97,6 @@ fn wire__crate__api__extract_topics_impl(
         },
     )
 }
-fn wire__crate__api__find_similar_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    query: impl CstDecode<Vec<f32>>,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    top_k: impl CstDecode<usize>,
-    threshold: impl CstDecode<f32>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "find_similar",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_query = query.cst_decode();
-            let api_entries = entries.cst_decode();
-            let api_top_k = top_k.cst_decode();
-            let api_threshold = threshold.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::find_similar(
-                        api_query,
-                        api_entries,
-                        api_top_k,
-                        api_threshold,
-                    ))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
 fn wire__crate__api__generate_text_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     prompt: impl CstDecode<String>,
@@ -218,47 +119,6 @@ fn wire__crate__api__generate_text_impl(
                     })(),
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__get_embedding_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    text: impl CstDecode<String>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_embedding",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_text = text.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::get_embedding(api_text)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__get_embedding_dimension_impl(
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "get_embedding_dimension",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                (move || {
-                    let output_ok = crate::api::get_embedding_dimension()?;
-                    std::result::Result::Ok(output_ok)
-                })(),
-            )
         },
     )
 }
@@ -740,34 +600,6 @@ fn wire__crate__api__mcp_write_file_impl(
         },
     )
 }
-fn wire__crate__api__semantic_search_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    query_text: impl CstDecode<String>,
-    entries: impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>,
-    top_k: impl CstDecode<usize>,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "semantic_search",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let api_query_text = query_text.cst_decode();
-            let api_entries = entries.cst_decode();
-            let api_top_k = top_k.cst_decode();
-            move |context| {
-                transform_result_dco::<_, _, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok =
-                            crate::api::semantic_search(api_query_text, api_entries, api_top_k)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
 fn wire__crate__api__unload_model_impl() -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco
 {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::DcoCodec, _>(
@@ -887,28 +719,6 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for crate::api::EmbeddingCluster {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_ids = <Vec<String>>::sse_decode(deserializer);
-        return crate::api::EmbeddingCluster { ids: var_ids };
-    }
-}
-
-impl SseDecode for crate::embeddings::EmbeddingEntry {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_vector = <Vec<f32>>::sse_decode(deserializer);
-        let mut var_textPreview = <Option<String>>::sse_decode(deserializer);
-        return crate::embeddings::EmbeddingEntry {
-            id: var_id,
-            vector: var_vector,
-            text_preview: var_textPreview,
-        };
-    }
-}
-
 impl SseDecode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -930,32 +740,6 @@ impl SseDecode for Vec<String> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<String>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::EmbeddingCluster> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::EmbeddingCluster>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::embeddings::EmbeddingEntry> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::embeddings::EmbeddingEntry>::sse_decode(
-                deserializer,
-            ));
         }
         return ans_;
     }
@@ -985,18 +769,6 @@ impl SseDecode for Vec<crate::mcp::MCPTool> {
     }
 }
 
-impl SseDecode for Vec<f32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<f32>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
 impl SseDecode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1016,20 +788,6 @@ impl SseDecode for Vec<(String, String)> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<(String, String)>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::embeddings::SimilarityResult> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::embeddings::SimilarityResult>::sse_decode(
-                deserializer,
-            ));
         }
         return ans_;
     }
@@ -1111,17 +869,6 @@ impl SseDecode for crate::mcp::MCPToolResult {
     }
 }
 
-impl SseDecode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<String>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for Option<i32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1172,20 +919,6 @@ impl SseDecode for (String, String) {
         let mut var_field0 = <String>::sse_decode(deserializer);
         let mut var_field1 = <String>::sse_decode(deserializer);
         return (var_field0, var_field1);
-    }
-}
-
-impl SseDecode for crate::embeddings::SimilarityResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_id = <String>::sse_decode(deserializer);
-        let mut var_score = <f32>::sse_decode(deserializer);
-        let mut var_textPreview = <Option<String>>::sse_decode(deserializer);
-        return crate::embeddings::SimilarityResult {
-            id: var_id,
-            score: var_score,
-            text_preview: var_textPreview,
-        };
     }
 }
 
@@ -1255,42 +988,6 @@ fn pde_ffi_dispatcher_sync_impl(
 
 // Section: rust2dart
 
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::EmbeddingCluster {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [self.ids.into_into_dart().into_dart()].into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::EmbeddingCluster {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::EmbeddingCluster>
-    for crate::api::EmbeddingCluster
-{
-    fn into_into_dart(self) -> crate::api::EmbeddingCluster {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::embeddings::EmbeddingEntry {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.vector.into_into_dart().into_dart(),
-            self.text_preview.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::embeddings::EmbeddingEntry
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::embeddings::EmbeddingEntry>
-    for crate::embeddings::EmbeddingEntry
-{
-    fn into_into_dart(self) -> crate::embeddings::EmbeddingEntry {
-        self
-    }
-}
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::mcp::MCPParamType {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
@@ -1384,28 +1081,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::mcp::MCPToolResult> for crate::mcp
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::embeddings::SimilarityResult {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.score.into_into_dart().into_dart(),
-            self.text_preview.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::embeddings::SimilarityResult
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::embeddings::SimilarityResult>
-    for crate::embeddings::SimilarityResult
-{
-    fn into_into_dart(self) -> crate::embeddings::SimilarityResult {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::mcp::TaskCategory {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
@@ -1444,22 +1119,6 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for crate::api::EmbeddingCluster {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<String>>::sse_encode(self.ids, serializer);
-    }
-}
-
-impl SseEncode for crate::embeddings::EmbeddingEntry {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <Vec<f32>>::sse_encode(self.vector, serializer);
-        <Option<String>>::sse_encode(self.text_preview, serializer);
-    }
-}
-
 impl SseEncode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1484,26 +1143,6 @@ impl SseEncode for Vec<String> {
     }
 }
 
-impl SseEncode for Vec<crate::api::EmbeddingCluster> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::EmbeddingCluster>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::embeddings::EmbeddingEntry> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::embeddings::EmbeddingEntry>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<crate::mcp::MCPParameter> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1524,16 +1163,6 @@ impl SseEncode for Vec<crate::mcp::MCPTool> {
     }
 }
 
-impl SseEncode for Vec<f32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <f32>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1550,16 +1179,6 @@ impl SseEncode for Vec<(String, String)> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <(String, String)>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::embeddings::SimilarityResult> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::embeddings::SimilarityResult>::sse_encode(item, serializer);
         }
     }
 }
@@ -1632,16 +1251,6 @@ impl SseEncode for crate::mcp::MCPToolResult {
     }
 }
 
-impl SseEncode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <String>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for Option<i32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1687,15 +1296,6 @@ impl SseEncode for (String, String) {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.0, serializer);
         <String>::sse_encode(self.1, serializer);
-    }
-}
-
-impl SseEncode for crate::embeddings::SimilarityResult {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.id, serializer);
-        <f32>::sse_encode(self.score, serializer);
-        <Option<String>>::sse_encode(self.text_preview, serializer);
     }
 }
 
@@ -1805,47 +1405,9 @@ mod io {
             unsafe { *flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }
         }
     }
-    impl CstDecode<crate::api::EmbeddingCluster> for wire_cst_embedding_cluster {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::EmbeddingCluster {
-            crate::api::EmbeddingCluster {
-                ids: self.ids.cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::embeddings::EmbeddingEntry> for wire_cst_embedding_entry {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::embeddings::EmbeddingEntry {
-            crate::embeddings::EmbeddingEntry {
-                id: self.id.cst_decode(),
-                vector: self.vector.cst_decode(),
-                text_preview: self.text_preview.cst_decode(),
-            }
-        }
-    }
     impl CstDecode<Vec<String>> for *mut wire_cst_list_String {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<String> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::api::EmbeddingCluster>> for *mut wire_cst_list_embedding_cluster {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::api::EmbeddingCluster> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>> for *mut wire_cst_list_embedding_entry {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::embeddings::EmbeddingEntry> {
             let vec = unsafe {
                 let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
                 flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
@@ -1873,24 +1435,6 @@ mod io {
             vec.into_iter().map(CstDecode::cst_decode).collect()
         }
     }
-    impl CstDecode<Vec<f32>> for *mut wire_cst_list_prim_f_32_loose {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<f32> {
-            unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            }
-        }
-    }
-    impl CstDecode<Vec<f32>> for *mut wire_cst_list_prim_f_32_strict {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<f32> {
-            unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            }
-        }
-    }
     impl CstDecode<Vec<u8>> for *mut wire_cst_list_prim_u_8_strict {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<u8> {
@@ -1903,16 +1447,6 @@ mod io {
     impl CstDecode<Vec<(String, String)>> for *mut wire_cst_list_record_string_string {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<(String, String)> {
-            let vec = unsafe {
-                let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
-            };
-            vec.into_iter().map(CstDecode::cst_decode).collect()
-        }
-    }
-    impl CstDecode<Vec<crate::embeddings::SimilarityResult>> for *mut wire_cst_list_similarity_result {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::embeddings::SimilarityResult> {
             let vec = unsafe {
                 let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
                 flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
@@ -1955,42 +1489,6 @@ mod io {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> (String, String) {
             (self.field0.cst_decode(), self.field1.cst_decode())
-        }
-    }
-    impl CstDecode<crate::embeddings::SimilarityResult> for wire_cst_similarity_result {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::embeddings::SimilarityResult {
-            crate::embeddings::SimilarityResult {
-                id: self.id.cst_decode(),
-                score: self.score.cst_decode(),
-                text_preview: self.text_preview.cst_decode(),
-            }
-        }
-    }
-    impl NewWithNullPtr for wire_cst_embedding_cluster {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                ids: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_embedding_cluster {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-    impl NewWithNullPtr for wire_cst_embedding_entry {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: core::ptr::null_mut(),
-                vector: core::ptr::null_mut(),
-                text_preview: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_embedding_entry {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
         }
     }
     impl NewWithNullPtr for wire_cst_mcp_parameter {
@@ -2049,28 +1547,6 @@ mod io {
             Self::new_with_null_ptr()
         }
     }
-    impl NewWithNullPtr for wire_cst_similarity_result {
-        fn new_with_null_ptr() -> Self {
-            Self {
-                id: core::ptr::null_mut(),
-                score: Default::default(),
-                text_preview: core::ptr::null_mut(),
-            }
-        }
-    }
-    impl Default for wire_cst_similarity_result {
-        fn default() -> Self {
-            Self::new_with_null_ptr()
-        }
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__batch_embed(
-        port_: i64,
-        texts: *mut wire_cst_list_String,
-    ) {
-        wire__crate__api__batch_embed_impl(port_, texts)
-    }
 
     #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__chat_completion(
@@ -2079,23 +1555,6 @@ mod io {
         max_tokens: *mut u32,
     ) {
         wire__crate__api__chat_completion_impl(port_, messages, max_tokens)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__cluster_embeddings(
-        port_: i64,
-        entries: *mut wire_cst_list_embedding_entry,
-        threshold: f32,
-    ) {
-        wire__crate__api__cluster_embeddings_impl(port_, entries, threshold)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__cosine_similarity(
-        a: *mut wire_cst_list_prim_f_32_loose,
-        b: *mut wire_cst_list_prim_f_32_loose,
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__cosine_similarity_impl(a, b)
     }
 
     #[unsafe(no_mangle)]
@@ -2108,37 +1567,12 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__find_similar(
-        port_: i64,
-        query: *mut wire_cst_list_prim_f_32_loose,
-        entries: *mut wire_cst_list_embedding_entry,
-        top_k: usize,
-        threshold: f32,
-    ) {
-        wire__crate__api__find_similar_impl(port_, query, entries, top_k, threshold)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__generate_text(
         port_: i64,
         prompt: *mut wire_cst_list_prim_u_8_strict,
         max_tokens: *mut u32,
     ) {
         wire__crate__api__generate_text_impl(port_, prompt, max_tokens)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_embedding(
-        port_: i64,
-        text: *mut wire_cst_list_prim_u_8_strict,
-    ) {
-        wire__crate__api__get_embedding_impl(port_, text)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__get_embedding_dimension(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__get_embedding_dimension_impl()
     }
 
     #[unsafe(no_mangle)]
@@ -2325,16 +1759,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_wire__crate__api__semantic_search(
-        port_: i64,
-        query_text: *mut wire_cst_list_prim_u_8_strict,
-        entries: *mut wire_cst_list_embedding_entry,
-        top_k: usize,
-    ) {
-        wire__crate__api__semantic_search_impl(port_, query_text, entries, top_k)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_wire__crate__api__unload_model(
     ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
         wire__crate__api__unload_model_impl()
@@ -2376,34 +1800,6 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_embedding_cluster(
-        len: i32,
-    ) -> *mut wire_cst_list_embedding_cluster {
-        let wrap = wire_cst_list_embedding_cluster {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_embedding_cluster>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_embedding_entry(
-        len: i32,
-    ) -> *mut wire_cst_list_embedding_entry {
-        let wrap = wire_cst_list_embedding_entry {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_embedding_entry>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kivixa_cst_new_list_mcp_parameter(
         len: i32,
     ) -> *mut wire_cst_list_mcp_parameter {
@@ -2424,28 +1820,6 @@ mod io {
             len,
         };
         flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_prim_f_32_loose(
-        len: i32,
-    ) -> *mut wire_cst_list_prim_f_32_loose {
-        let ans = wire_cst_list_prim_f_32_loose {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(Default::default(), len),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(ans)
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_prim_f_32_strict(
-        len: i32,
-    ) -> *mut wire_cst_list_prim_f_32_strict {
-        let ans = wire_cst_list_prim_f_32_strict {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(Default::default(), len),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(ans)
     }
 
     #[unsafe(no_mangle)]
@@ -2473,48 +1847,10 @@ mod io {
         flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
     }
 
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kivixa_cst_new_list_similarity_result(
-        len: i32,
-    ) -> *mut wire_cst_list_similarity_result {
-        let wrap = wire_cst_list_similarity_result {
-            ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(
-                <wire_cst_similarity_result>::new_with_null_ptr(),
-                len,
-            ),
-            len,
-        };
-        flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)
-    }
-
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_embedding_cluster {
-        ids: *mut wire_cst_list_String,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_embedding_entry {
-        id: *mut wire_cst_list_prim_u_8_strict,
-        vector: *mut wire_cst_list_prim_f_32_strict,
-        text_preview: *mut wire_cst_list_prim_u_8_strict,
-    }
     #[repr(C)]
     #[derive(Clone, Copy)]
     pub struct wire_cst_list_String {
         ptr: *mut *mut wire_cst_list_prim_u_8_strict,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_embedding_cluster {
-        ptr: *mut wire_cst_embedding_cluster,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_embedding_entry {
-        ptr: *mut wire_cst_embedding_entry,
         len: i32,
     }
     #[repr(C)]
@@ -2531,18 +1867,6 @@ mod io {
     }
     #[repr(C)]
     #[derive(Clone, Copy)]
-    pub struct wire_cst_list_prim_f_32_loose {
-        ptr: *mut f32,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_prim_f_32_strict {
-        ptr: *mut f32,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
     pub struct wire_cst_list_prim_u_8_strict {
         ptr: *mut u8,
         len: i32,
@@ -2551,12 +1875,6 @@ mod io {
     #[derive(Clone, Copy)]
     pub struct wire_cst_list_record_string_string {
         ptr: *mut wire_cst_record_string_string,
-        len: i32,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_list_similarity_result {
-        ptr: *mut wire_cst_similarity_result,
         len: i32,
     }
     #[repr(C)]
@@ -2586,13 +1904,6 @@ mod io {
     pub struct wire_cst_record_string_string {
         field0: *mut wire_cst_list_prim_u_8_strict,
         field1: *mut wire_cst_list_prim_u_8_strict,
-    }
-    #[repr(C)]
-    #[derive(Clone, Copy)]
-    pub struct wire_cst_similarity_result {
-        id: *mut wire_cst_list_prim_u_8_strict,
-        score: f32,
-        text_preview: *mut wire_cst_list_prim_u_8_strict,
     }
 }
 #[cfg(not(target_family = "wasm"))]
@@ -2633,73 +1944,9 @@ mod web {
             self
         }
     }
-    impl CstDecode<crate::api::EmbeddingCluster>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::api::EmbeddingCluster {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                1,
-                "Expected 1 elements, got {}",
-                self_.length()
-            );
-            crate::api::EmbeddingCluster {
-                ids: self_.get(0).cst_decode(),
-            }
-        }
-    }
-    impl CstDecode<crate::embeddings::EmbeddingEntry>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::embeddings::EmbeddingEntry {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                3,
-                "Expected 3 elements, got {}",
-                self_.length()
-            );
-            crate::embeddings::EmbeddingEntry {
-                id: self_.get(0).cst_decode(),
-                vector: self_.get(1).cst_decode(),
-                text_preview: self_.get(2).cst_decode(),
-            }
-        }
-    }
     impl CstDecode<Vec<String>> for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<String> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::api::EmbeddingCluster>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::api::EmbeddingCluster> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::embeddings::EmbeddingEntry>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::embeddings::EmbeddingEntry> {
             self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
                 .unwrap()
                 .iter()
@@ -2731,12 +1978,6 @@ mod web {
                 .collect()
         }
     }
-    impl CstDecode<Vec<f32>> for Box<[f32]> {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<f32> {
-            self.into_vec()
-        }
-    }
     impl CstDecode<Vec<u8>> for Box<[u8]> {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<u8> {
@@ -2748,18 +1989,6 @@ mod web {
     {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> Vec<(String, String)> {
-            self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap()
-                .iter()
-                .map(CstDecode::cst_decode)
-                .collect()
-        }
-    }
-    impl CstDecode<Vec<crate::embeddings::SimilarityResult>>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<crate::embeddings::SimilarityResult> {
             self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
                 .unwrap()
                 .iter()
@@ -2831,12 +2060,6 @@ mod web {
             }
         }
     }
-    impl CstDecode<Option<String>> for Option<String> {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Option<String> {
-            self.map(CstDecode::cst_decode)
-        }
-    }
     impl CstDecode<(String, String)> for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> (String, String) {
@@ -2850,27 +2073,6 @@ mod web {
                 self_.length()
             );
             (self_.get(0).cst_decode(), self_.get(1).cst_decode())
-        }
-    }
-    impl CstDecode<crate::embeddings::SimilarityResult>
-        for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue
-    {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> crate::embeddings::SimilarityResult {
-            let self_ = self
-                .dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>()
-                .unwrap();
-            assert_eq!(
-                self_.length(),
-                3,
-                "Expected 3 elements, got {}",
-                self_.length()
-            );
-            crate::embeddings::SimilarityResult {
-                id: self_.get(0).cst_decode(),
-                score: self_.get(1).cst_decode(),
-                text_preview: self_.get(2).cst_decode(),
-            }
         }
     }
     impl CstDecode<flutter_rust_bridge::for_generated::anyhow::Error>
@@ -2903,14 +2105,6 @@ mod web {
         // Codec=Cst (C-struct based), see doc to use other codecs
         fn cst_decode(self) -> i32 {
             self.unchecked_into_f64() as _
-        }
-    }
-    impl CstDecode<Vec<f32>> for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue {
-        // Codec=Cst (C-struct based), see doc to use other codecs
-        fn cst_decode(self) -> Vec<f32> {
-            self.unchecked_into::<flutter_rust_bridge::for_generated::js_sys::Float32Array>()
-                .to_vec()
-                .into()
         }
     }
     impl CstDecode<Vec<u8>> for flutter_rust_bridge::for_generated::wasm_bindgen::JsValue {
@@ -2963,37 +2157,12 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__batch_embed(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        texts: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__batch_embed_impl(port_, texts)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__chat_completion(
         port_: flutter_rust_bridge::for_generated::MessagePort,
         messages: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
         max_tokens: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
     ) {
         wire__crate__api__chat_completion_impl(port_, messages, max_tokens)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__cluster_embeddings(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        threshold: f32,
-    ) {
-        wire__crate__api__cluster_embeddings_impl(port_, entries, threshold)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__cosine_similarity(
-        a: Box<[f32]>,
-        b: Box<[f32]>,
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__cosine_similarity_impl(a, b)
     }
 
     #[wasm_bindgen]
@@ -3006,37 +2175,12 @@ mod web {
     }
 
     #[wasm_bindgen]
-    pub fn wire__crate__api__find_similar(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        query: Box<[f32]>,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        top_k: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        threshold: f32,
-    ) {
-        wire__crate__api__find_similar_impl(port_, query, entries, top_k, threshold)
-    }
-
-    #[wasm_bindgen]
     pub fn wire__crate__api__generate_text(
         port_: flutter_rust_bridge::for_generated::MessagePort,
         prompt: String,
         max_tokens: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
     ) {
         wire__crate__api__generate_text_impl(port_, prompt, max_tokens)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__get_embedding(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        text: String,
-    ) {
-        wire__crate__api__get_embedding_impl(port_, text)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__get_embedding_dimension(
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartDco {
-        wire__crate__api__get_embedding_dimension_impl()
     }
 
     #[wasm_bindgen]
@@ -3220,16 +2364,6 @@ mod web {
         content: String,
     ) {
         wire__crate__api__mcp_write_file_impl(port_, path, content)
-    }
-
-    #[wasm_bindgen]
-    pub fn wire__crate__api__semantic_search(
-        port_: flutter_rust_bridge::for_generated::MessagePort,
-        query_text: String,
-        entries: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-        top_k: flutter_rust_bridge::for_generated::wasm_bindgen::JsValue,
-    ) {
-        wire__crate__api__semantic_search_impl(port_, query_text, entries, top_k)
     }
 
     #[wasm_bindgen]

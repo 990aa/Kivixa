@@ -8,7 +8,6 @@ import 'dart:convert';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:kivixa/src/rust/api.dart';
-import 'package:kivixa/src/rust/embeddings.dart';
 import 'package:kivixa/src/rust/frb_generated.dart';
 import 'package:kivixa/src/rust/frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
@@ -67,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1713613220;
+  int get rustContentHash => -854116991;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -79,23 +78,9 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
-  Future<List<EmbeddingEntry>> crateApiBatchEmbed({
-    required List<String> texts,
-  });
-
   Future<String> crateApiChatCompletion({
     required List<(String, String)> messages,
     int? maxTokens,
-  });
-
-  Future<List<EmbeddingCluster>> crateApiClusterEmbeddings({
-    required List<EmbeddingEntry> entries,
-    required double threshold,
-  });
-
-  double crateApiCosineSimilarity({
-    required List<double> a,
-    required List<double> b,
   });
 
   Future<List<String>> crateApiExtractTopics({
@@ -103,18 +88,7 @@ abstract class RustLibApi extends BaseApi {
     int? numTopics,
   });
 
-  Future<List<SimilarityResult>> crateApiFindSimilar({
-    required List<double> query,
-    required List<EmbeddingEntry> entries,
-    required BigInt topK,
-    required double threshold,
-  });
-
   Future<String> crateApiGenerateText({required String prompt, int? maxTokens});
-
-  Future<Float32List> crateApiGetEmbedding({required String text});
-
-  BigInt crateApiGetEmbeddingDimension();
 
   int crateApiGetModelType();
 
@@ -180,12 +154,6 @@ abstract class RustLibApi extends BaseApi {
     required String content,
   });
 
-  Future<List<SimilarityResult>> crateApiSemanticSearch({
-    required String queryText,
-    required List<EmbeddingEntry> entries,
-    required BigInt topK,
-  });
-
   void crateApiUnloadModel();
 }
 
@@ -196,30 +164,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required super.generalizedFrbRustBinding,
     required super.portManager,
   });
-
-  @override
-  Future<List<EmbeddingEntry>> crateApiBatchEmbed({
-    required List<String> texts,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_String(texts);
-          return wire.wire__crate__api__batch_embed(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_embedding_entry,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiBatchEmbedConstMeta,
-        argValues: [texts],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiBatchEmbedConstMeta =>
-      const TaskConstMeta(debugName: 'batch_embed', argNames: ['texts']);
 
   @override
   Future<String> crateApiChatCompletion({
@@ -250,60 +194,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<List<EmbeddingCluster>> crateApiClusterEmbeddings({
-    required List<EmbeddingEntry> entries,
-    required double threshold,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_embedding_entry(entries);
-          final arg1 = cst_encode_f_32(threshold);
-          return wire.wire__crate__api__cluster_embeddings(port_, arg0, arg1);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_embedding_cluster,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiClusterEmbeddingsConstMeta,
-        argValues: [entries, threshold],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiClusterEmbeddingsConstMeta => const TaskConstMeta(
-    debugName: 'cluster_embeddings',
-    argNames: ['entries', 'threshold'],
-  );
-
-  @override
-  double crateApiCosineSimilarity({
-    required List<double> a,
-    required List<double> b,
-  }) {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          final arg0 = cst_encode_list_prim_f_32_loose(a);
-          final arg1 = cst_encode_list_prim_f_32_loose(b);
-          return wire.wire__crate__api__cosine_similarity(arg0, arg1);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_f_32,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiCosineSimilarityConstMeta,
-        argValues: [a, b],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiCosineSimilarityConstMeta =>
-      const TaskConstMeta(debugName: 'cosine_similarity', argNames: ['a', 'b']);
-
-  @override
   Future<List<String>> crateApiExtractTopics({
     required String text,
     int? numTopics,
@@ -329,44 +219,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiExtractTopicsConstMeta => const TaskConstMeta(
     debugName: 'extract_topics',
     argNames: ['text', 'numTopics'],
-  );
-
-  @override
-  Future<List<SimilarityResult>> crateApiFindSimilar({
-    required List<double> query,
-    required List<EmbeddingEntry> entries,
-    required BigInt topK,
-    required double threshold,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_list_prim_f_32_loose(query);
-          final arg1 = cst_encode_list_embedding_entry(entries);
-          final arg2 = cst_encode_usize(topK);
-          final arg3 = cst_encode_f_32(threshold);
-          return wire.wire__crate__api__find_similar(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-            arg3,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_similarity_result,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiFindSimilarConstMeta,
-        argValues: [query, entries, topK, threshold],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiFindSimilarConstMeta => const TaskConstMeta(
-    debugName: 'find_similar',
-    argNames: ['query', 'entries', 'topK', 'threshold'],
   );
 
   @override
@@ -396,49 +248,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     debugName: 'generate_text',
     argNames: ['prompt', 'maxTokens'],
   );
-
-  @override
-  Future<Float32List> crateApiGetEmbedding({required String text}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(text);
-          return wire.wire__crate__api__get_embedding(port_, arg0);
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_prim_f_32_strict,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiGetEmbeddingConstMeta,
-        argValues: [text],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetEmbeddingConstMeta =>
-      const TaskConstMeta(debugName: 'get_embedding', argNames: ['text']);
-
-  @override
-  BigInt crateApiGetEmbeddingDimension() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          return wire.wire__crate__api__get_embedding_dimension();
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_usize,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiGetEmbeddingDimensionConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiGetEmbeddingDimensionConstMeta =>
-      const TaskConstMeta(debugName: 'get_embedding_dimension', argNames: []);
 
   @override
   int crateApiGetModelType() {
@@ -1015,41 +824,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<List<SimilarityResult>> crateApiSemanticSearch({
-    required String queryText,
-    required List<EmbeddingEntry> entries,
-    required BigInt topK,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final arg0 = cst_encode_String(queryText);
-          final arg1 = cst_encode_list_embedding_entry(entries);
-          final arg2 = cst_encode_usize(topK);
-          return wire.wire__crate__api__semantic_search(
-            port_,
-            arg0,
-            arg1,
-            arg2,
-          );
-        },
-        codec: DcoCodec(
-          decodeSuccessData: dco_decode_list_similarity_result,
-          decodeErrorData: dco_decode_AnyhowException,
-        ),
-        constMeta: kCrateApiSemanticSearchConstMeta,
-        argValues: [queryText, entries, topK],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiSemanticSearchConstMeta => const TaskConstMeta(
-    debugName: 'semantic_search',
-    argNames: ['queryText', 'entries', 'topK'],
-  );
-
-  @override
   void crateApiUnloadModel() {
     return handler.executeSync(
       SyncTask(
@@ -1113,28 +887,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  EmbeddingCluster dco_decode_embedding_cluster(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 1)
-      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
-    return EmbeddingCluster(ids: dco_decode_list_String(arr[0]));
-  }
-
-  @protected
-  EmbeddingEntry dco_decode_embedding_entry(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return EmbeddingEntry(
-      id: dco_decode_String(arr[0]),
-      vector: dco_decode_list_prim_f_32_strict(arr[1]),
-      textPreview: dco_decode_opt_String(arr[2]),
-    );
-  }
-
-  @protected
   double dco_decode_f_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
@@ -1153,18 +905,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<EmbeddingCluster> dco_decode_list_embedding_cluster(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_embedding_cluster).toList();
-  }
-
-  @protected
-  List<EmbeddingEntry> dco_decode_list_embedding_entry(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_embedding_entry).toList();
-  }
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_mcp_parameter).toList();
@@ -1177,18 +917,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<double> dco_decode_list_prim_f_32_loose(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as List<double>;
-  }
-
-  @protected
-  Float32List dco_decode_list_prim_f_32_strict(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as Float32List;
-  }
-
-  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
@@ -1198,12 +926,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_record_string_string).toList();
-  }
-
-  @protected
-  List<SimilarityResult> dco_decode_list_similarity_result(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_similarity_result).toList();
   }
 
   @protected
@@ -1259,12 +981,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  String? dco_decode_opt_String(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_String(raw);
-  }
-
-  @protected
   int? dco_decode_opt_box_autoadd_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_i_32(raw);
@@ -1296,19 +1012,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
     return (dco_decode_String(arr[0]), dco_decode_String(arr[1]));
-  }
-
-  @protected
-  SimilarityResult dco_decode_similarity_result(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return SimilarityResult(
-      id: dco_decode_String(arr[0]),
-      score: dco_decode_f_32(arr[1]),
-      textPreview: dco_decode_opt_String(arr[2]),
-    );
   }
 
   @protected
@@ -1388,26 +1091,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  EmbeddingCluster sse_decode_embedding_cluster(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_ids = sse_decode_list_String(deserializer);
-    return EmbeddingCluster(ids: var_ids);
-  }
-
-  @protected
-  EmbeddingEntry sse_decode_embedding_entry(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_String(deserializer);
-    final var_vector = sse_decode_list_prim_f_32_strict(deserializer);
-    final var_textPreview = sse_decode_opt_String(deserializer);
-    return EmbeddingEntry(
-      id: var_id,
-      vector: var_vector,
-      textPreview: var_textPreview,
-    );
-  }
-
-  @protected
   double sse_decode_f_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getFloat32();
@@ -1427,34 +1110,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final ans_ = <String>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_String(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<EmbeddingCluster> sse_decode_list_embedding_cluster(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <EmbeddingCluster>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_embedding_cluster(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<EmbeddingEntry> sse_decode_list_embedding_entry(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <EmbeddingEntry>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_embedding_entry(deserializer));
     }
     return ans_;
   }
@@ -1486,20 +1141,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<double> sse_decode_list_prim_f_32_loose(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final len_ = sse_decode_i_32(deserializer);
-    return deserializer.buffer.getFloat32List(len_);
-  }
-
-  @protected
-  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final len_ = sse_decode_i_32(deserializer);
-    return deserializer.buffer.getFloat32List(len_);
-  }
-
-  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final len_ = sse_decode_i_32(deserializer);
@@ -1516,20 +1157,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final ans_ = <(String, String)>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_record_string_string(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
-  List<SimilarityResult> sse_decode_list_similarity_result(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    final len_ = sse_decode_i_32(deserializer);
-    final ans_ = <SimilarityResult>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_similarity_result(deserializer));
     }
     return ans_;
   }
@@ -1590,17 +1217,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  String? sse_decode_opt_String(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_String(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
   int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1652,19 +1268,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final var_field0 = sse_decode_String(deserializer);
     final var_field1 = sse_decode_String(deserializer);
     return (var_field0, var_field1);
-  }
-
-  @protected
-  SimilarityResult sse_decode_similarity_result(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_id = sse_decode_String(deserializer);
-    final var_score = sse_decode_f_32(deserializer);
-    final var_textPreview = sse_decode_opt_String(deserializer);
-    return SimilarityResult(
-      id: var_id,
-      score: var_score,
-      textPreview: var_textPreview,
-    );
   }
 
   @protected
@@ -1800,26 +1403,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_embedding_cluster(
-    EmbeddingCluster self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_list_String(self.ids, serializer);
-  }
-
-  @protected
-  void sse_encode_embedding_entry(
-    EmbeddingEntry self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.id, serializer);
-    sse_encode_list_prim_f_32_strict(self.vector, serializer);
-    sse_encode_opt_String(self.textPreview, serializer);
-  }
-
-  @protected
   void sse_encode_f_32(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putFloat32(self);
@@ -1837,30 +1420,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_String(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_embedding_cluster(
-    List<EmbeddingCluster> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_embedding_cluster(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_embedding_entry(
-    List<EmbeddingEntry> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_embedding_entry(item, serializer);
     }
   }
 
@@ -1886,28 +1445,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_prim_f_32_loose(
-    List<double> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putFloat32List(
-      self is Float32List ? self : Float32List.fromList(self),
-    );
-  }
-
-  @protected
-  void sse_encode_list_prim_f_32_strict(
-    Float32List self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putFloat32List(self);
-  }
-
-  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -1926,18 +1463,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_record_string_string(item, serializer);
-    }
-  }
-
-  @protected
-  void sse_encode_list_similarity_result(
-    List<SimilarityResult> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_similarity_result(item, serializer);
     }
   }
 
@@ -1979,16 +1504,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.success, serializer);
     sse_encode_String(self.result, serializer);
     sse_encode_String(self.tool, serializer);
-  }
-
-  @protected
-  void sse_encode_opt_String(String? self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_String(self, serializer);
-    }
   }
 
   @protected
@@ -2045,17 +1560,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
-  }
-
-  @protected
-  void sse_encode_similarity_result(
-    SimilarityResult self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.id, serializer);
-    sse_encode_f_32(self.score, serializer);
-    sse_encode_opt_String(self.textPreview, serializer);
   }
 
   @protected

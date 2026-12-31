@@ -11,7 +11,6 @@ import 'dart:convert';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
 import 'package:kivixa/src/rust/api.dart';
-import 'package:kivixa/src/rust/embeddings.dart';
 import 'package:kivixa/src/rust/frb_generated.dart';
 import 'package:kivixa/src/rust/mcp.dart';
 
@@ -45,12 +44,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_usize(dynamic raw);
 
   @protected
-  EmbeddingCluster dco_decode_embedding_cluster(dynamic raw);
-
-  @protected
-  EmbeddingEntry dco_decode_embedding_entry(dynamic raw);
-
-  @protected
   double dco_decode_f_32(dynamic raw);
 
   @protected
@@ -60,31 +53,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
-  List<EmbeddingCluster> dco_decode_list_embedding_cluster(dynamic raw);
-
-  @protected
-  List<EmbeddingEntry> dco_decode_list_embedding_entry(dynamic raw);
-
-  @protected
   List<MCPParameter> dco_decode_list_mcp_parameter(dynamic raw);
 
   @protected
   List<MCPTool> dco_decode_list_mcp_tool(dynamic raw);
 
   @protected
-  List<double> dco_decode_list_prim_f_32_loose(dynamic raw);
-
-  @protected
-  Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
-
-  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
-
-  @protected
-  List<SimilarityResult> dco_decode_list_similarity_result(dynamic raw);
 
   @protected
   MCPParamType dco_decode_mcp_param_type(dynamic raw);
@@ -102,9 +80,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult dco_decode_mcp_tool_result(dynamic raw);
 
   @protected
-  String? dco_decode_opt_String(dynamic raw);
-
-  @protected
   int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
 
   @protected
@@ -118,9 +93,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
-
-  @protected
-  SimilarityResult dco_decode_similarity_result(dynamic raw);
 
   @protected
   TaskCategory dco_decode_task_category(dynamic raw);
@@ -161,12 +133,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_usize(SseDeserializer deserializer);
 
   @protected
-  EmbeddingCluster sse_decode_embedding_cluster(SseDeserializer deserializer);
-
-  @protected
-  EmbeddingEntry sse_decode_embedding_entry(SseDeserializer deserializer);
-
-  @protected
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
@@ -174,16 +140,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
-
-  @protected
-  List<EmbeddingCluster> sse_decode_list_embedding_cluster(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<EmbeddingEntry> sse_decode_list_embedding_entry(
-    SseDeserializer deserializer,
-  );
 
   @protected
   List<MCPParameter> sse_decode_list_mcp_parameter(
@@ -194,21 +150,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MCPTool> sse_decode_list_mcp_tool(SseDeserializer deserializer);
 
   @protected
-  List<double> sse_decode_list_prim_f_32_loose(SseDeserializer deserializer);
-
-  @protected
-  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
-
-  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  List<SimilarityResult> sse_decode_list_similarity_result(
     SseDeserializer deserializer,
   );
 
@@ -228,9 +173,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MCPToolResult sse_decode_mcp_tool_result(SseDeserializer deserializer);
 
   @protected
-  String? sse_decode_opt_String(SseDeserializer deserializer);
-
-  @protected
   int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
@@ -246,9 +188,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (String, String) sse_decode_record_string_string(
     SseDeserializer deserializer,
   );
-
-  @protected
-  SimilarityResult sse_decode_similarity_result(SseDeserializer deserializer);
 
   @protected
   TaskCategory sse_decode_task_category(SseDeserializer deserializer);
@@ -302,37 +241,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_embedding_cluster(EmbeddingCluster raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [cst_encode_list_String(raw.ids)].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_embedding_entry(EmbeddingEntry raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.id),
-      cst_encode_list_prim_f_32_strict(raw.vector),
-      cst_encode_opt_String(raw.textPreview),
-    ].jsify()!;
-  }
-
-  @protected
   JSAny cst_encode_list_String(List<String> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_String).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_embedding_cluster(List<EmbeddingCluster> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_embedding_cluster).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_embedding_entry(List<EmbeddingEntry> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_embedding_entry).toList().jsify()!;
   }
 
   @protected
@@ -348,18 +259,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  JSAny cst_encode_list_prim_f_32_loose(List<double> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_prim_f_32_strict(Float32List raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.jsify()!;
-  }
-
-  @protected
   JSAny cst_encode_list_prim_u_8_strict(Uint8List raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.jsify()!;
@@ -369,12 +268,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   JSAny cst_encode_list_record_string_string(List<(String, String)> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw.map(cst_encode_record_string_string).toList().jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_list_similarity_result(List<SimilarityResult> raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw.map(cst_encode_similarity_result).toList().jsify()!;
   }
 
   @protected
@@ -409,12 +302,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   }
 
   @protected
-  String? cst_encode_opt_String(String? raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return raw == null ? null : cst_encode_String(raw);
-  }
-
-  @protected
   int? cst_encode_opt_box_autoadd_i_32(int? raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return raw == null ? null : cst_encode_box_autoadd_i_32(raw);
@@ -442,16 +329,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   JSAny cst_encode_record_string_string((String, String) raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
     return [cst_encode_String(raw.$1), cst_encode_String(raw.$2)].jsify()!;
-  }
-
-  @protected
-  JSAny cst_encode_similarity_result(SimilarityResult raw) {
-    // Codec=Cst (C-struct based), see doc to use other codecs
-    return [
-      cst_encode_String(raw.id),
-      cst_encode_f_32(raw.score),
-      cst_encode_opt_String(raw.textPreview),
-    ].jsify()!;
   }
 
   @protected
@@ -515,18 +392,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_usize(BigInt self, SseSerializer serializer);
 
   @protected
-  void sse_encode_embedding_cluster(
-    EmbeddingCluster self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_embedding_entry(
-    EmbeddingEntry self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
@@ -534,18 +399,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_list_embedding_cluster(
-    List<EmbeddingCluster> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_embedding_entry(
-    List<EmbeddingEntry> self,
-    SseSerializer serializer,
-  );
 
   @protected
   void sse_encode_list_mcp_parameter(
@@ -557,18 +410,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_mcp_tool(List<MCPTool> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_32_loose(
-    List<double> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_prim_f_32_strict(
-    Float32List self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -577,12 +418,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_record_string_string(
     List<(String, String)> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_similarity_result(
-    List<SimilarityResult> self,
     SseSerializer serializer,
   );
 
@@ -602,9 +437,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_mcp_tool_result(MCPToolResult self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_String(String? self, SseSerializer serializer);
-
-  @protected
   void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
 
   @protected
@@ -619,12 +451,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_record_string_string(
     (String, String) self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_similarity_result(
-    SimilarityResult self,
     SseSerializer serializer,
   );
 
@@ -649,9 +475,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
 
-  void wire__crate__api__batch_embed(NativePortType port_, JSAny texts) =>
-      wasmModule.wire__crate__api__batch_embed(port_, texts);
-
   void wire__crate__api__chat_completion(
     NativePortType port_,
     JSAny messages,
@@ -659,52 +482,17 @@ class RustLibWire implements BaseWire {
   ) =>
       wasmModule.wire__crate__api__chat_completion(port_, messages, max_tokens);
 
-  void wire__crate__api__cluster_embeddings(
-    NativePortType port_,
-    JSAny entries,
-    double threshold,
-  ) => wasmModule.wire__crate__api__cluster_embeddings(
-    port_,
-    entries,
-    threshold,
-  );
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__cosine_similarity(JSAny a, JSAny b) =>
-      wasmModule.wire__crate__api__cosine_similarity(a, b);
-
   void wire__crate__api__extract_topics(
     NativePortType port_,
     String text,
     int? num_topics,
   ) => wasmModule.wire__crate__api__extract_topics(port_, text, num_topics);
 
-  void wire__crate__api__find_similar(
-    NativePortType port_,
-    JSAny query,
-    JSAny entries,
-    JSAny top_k,
-    double threshold,
-  ) => wasmModule.wire__crate__api__find_similar(
-    port_,
-    query,
-    entries,
-    top_k,
-    threshold,
-  );
-
   void wire__crate__api__generate_text(
     NativePortType port_,
     String prompt,
     int? max_tokens,
   ) => wasmModule.wire__crate__api__generate_text(port_, prompt, max_tokens);
-
-  void wire__crate__api__get_embedding(NativePortType port_, String text) =>
-      wasmModule.wire__crate__api__get_embedding(port_, text);
-
-  JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__get_embedding_dimension() =>
-      wasmModule.wire__crate__api__get_embedding_dimension();
 
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_model_type() =>
@@ -823,18 +611,6 @@ class RustLibWire implements BaseWire {
     String content,
   ) => wasmModule.wire__crate__api__mcp_write_file(port_, path, content);
 
-  void wire__crate__api__semantic_search(
-    NativePortType port_,
-    String query_text,
-    JSAny entries,
-    JSAny top_k,
-  ) => wasmModule.wire__crate__api__semantic_search(
-    port_,
-    query_text,
-    entries,
-    top_k,
-  );
-
   JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__unload_model() =>
       wasmModule.wire__crate__api__unload_model();
@@ -846,25 +622,11 @@ external RustLibWasmModule get wasmModule;
 @JS()
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
-  external void wire__crate__api__batch_embed(
-    NativePortType port_,
-    JSAny texts,
-  );
-
   external void wire__crate__api__chat_completion(
     NativePortType port_,
     JSAny messages,
     int? max_tokens,
   );
-
-  external void wire__crate__api__cluster_embeddings(
-    NativePortType port_,
-    JSAny entries,
-    double threshold,
-  );
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__cosine_similarity(JSAny a, JSAny b);
 
   external void wire__crate__api__extract_topics(
     NativePortType port_,
@@ -872,27 +634,11 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     int? num_topics,
   );
 
-  external void wire__crate__api__find_similar(
-    NativePortType port_,
-    JSAny query,
-    JSAny entries,
-    JSAny top_k,
-    double threshold,
-  );
-
   external void wire__crate__api__generate_text(
     NativePortType port_,
     String prompt,
     int? max_tokens,
   );
-
-  external void wire__crate__api__get_embedding(
-    NativePortType port_,
-    String text,
-  );
-
-  external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
-  wire__crate__api__get_embedding_dimension();
 
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */
   wire__crate__api__get_model_type();
@@ -989,13 +735,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
     NativePortType port_,
     String path,
     String content,
-  );
-
-  external void wire__crate__api__semantic_search(
-    NativePortType port_,
-    String query_text,
-    JSAny entries,
-    JSAny top_k,
   );
 
   external JSAny? /* flutter_rust_bridge::for_generated::WireSyncRust2DartDco */

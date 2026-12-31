@@ -3,7 +3,7 @@
 //! Provides GPU-accelerated inference using llama.cpp bindings.
 //! Supports multiple models (Phi-4, Qwen, Functionary) with automatic
 //! chat template selection based on model type.
-//! Supports text generation and embedding extraction.
+//! Supports text generation.
 
 use anyhow::{anyhow, Result};
 use llama_cpp_2::context::params::LlamaContextParams;
@@ -328,13 +328,6 @@ pub fn unload_model() {
     log::info!("Model unloaded");
 }
 
-/// Get the model's embedding dimension
-pub fn get_embedding_dimension() -> Result<usize> {
-    let guard = AI_STATE.lock();
-    let state = guard.as_ref().ok_or_else(|| anyhow!("Model not loaded"))?;
-    Ok(state.model.n_embd() as usize)
-}
-
 /// Generate text completion from a prompt
 ///
 /// # Arguments
@@ -417,74 +410,6 @@ fn generate_text_with_options(
     let output = detokenize_tokens(&state.model, &output_tokens)?;
 
     Ok(output)
-}
-
-/// Generate embeddings for text (for vector search)
-///
-/// # Arguments
-/// * `text` - The text to embed
-///
-/// # Returns
-/// * Vector of floats representing the embedding
-pub fn get_embedding(text: String) -> Result<Vec<f32>> {
-    let guard = AI_STATE.lock();
-    let state = guard.as_ref().ok_or_else(|| anyhow!("Model not loaded"))?;
-
-    // Create context optimized for embedding extraction
-    let ctx_params = LlamaContextParams::default()
-        .with_n_ctx(NonZeroU32::new(2048)) // Smaller context for embeddings
-        .with_n_threads(state.config.n_threads)
-        .with_n_threads_batch(state.config.n_threads)
-        .with_embeddings(true); // Enable embedding extraction
-
-    let mut ctx = state
-        .model
-        .new_context(&state.backend, ctx_params)
-        .map_err(|e| anyhow!("Failed to create embedding context: {:?}", e))?;
-
-    // Tokenize input
-    let tokens = state.model.vocab().tokenize(text.as_bytes(), true, true);
-
-    // Create batch with all tokens
-    let mut batch = LlamaBatch::new(2048, 1);
-    for (i, token) in tokens.iter().enumerate() {
-        let is_last = i == tokens.len() - 1;
-        batch.add(*token, i as i32, &[0], is_last)?;
-    }
-
-    // Process
-    ctx.decode(&mut batch)
-        .map_err(|e| anyhow!("Failed to compute embeddings: {:?}", e))?;
-
-    // Extract embeddings (mean pooling over all tokens)
-    let n_embd = state.model.n_embd() as usize;
-    let mut pooled_embedding = vec![0.0f32; n_embd];
-    let n_tokens = tokens.len();
-
-    for i in 0..n_tokens {
-        let emb = ctx
-            .embeddings_ith(i as i32)
-            .map_err(|e| anyhow!("Failed to get embedding at position {}: {:?}", i, e))?;
-
-        for (j, val) in emb.iter().enumerate() {
-            pooled_embedding[j] += val;
-        }
-    }
-
-    // Average (mean pooling)
-    for val in &mut pooled_embedding {
-        *val /= n_tokens as f32;
-    }
-
-    // L2 normalize for cosine similarity
-    let norm: f32 = pooled_embedding.iter().map(|x| x * x).sum::<f32>().sqrt();
-    if norm > 0.0 {
-        for val in &mut pooled_embedding {
-            *val /= norm;
-        }
-    }
-
-    Ok(pooled_embedding)
 }
 
 /// Chat completion with conversation history

@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:kivixa/data/calendar_storage.dart';
 import 'package:kivixa/data/file_manager/file_manager.dart';
 import 'package:kivixa/data/project_storage.dart';
-import 'package:kivixa/services/ai/vector_db_service.dart';
 import 'package:kivixa/services/browser_service.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Enum representing different types of app data that can be cleared
@@ -16,7 +17,7 @@ enum AppDataType {
   calendar('Calendar Events', 'All calendar events and tasks'),
   preferences('Preferences', 'All app settings and preferences'),
   recentFiles('Recent Files', 'Recently accessed files list'),
-  aiData('AI Data', 'AI embeddings, vector database, and chat history'),
+  aiData('AI Data', 'AI settings and chat history'),
   browserData('Browser Data', 'Bookmarks, history, cache, and cookies'),
   all('All Data', 'Clear all app data completely');
 
@@ -28,6 +29,23 @@ enum AppDataType {
 
 /// Service class for managing app data clearing operations
 class AppDataClearService {
+  /// Remove the dedicated on-disk stores used by retired note search features.
+  static Future<void> clearRetiredVectorStores() async {
+    if (kIsWeb) return;
+
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    for (final directoryName in ['objectbox', 'vector_db']) {
+      final directory = Directory('${documentsDirectory.path}/$directoryName');
+      try {
+        if (directory.existsSync()) {
+          await directory.delete(recursive: true);
+        }
+      } on FileSystemException catch (error) {
+        debugPrint('Failed to remove retired local search data: $error');
+      }
+    }
+  }
+
   /// Clears the specified types of app data
   /// Returns a map of data type to whether it was successfully cleared
   static Future<Map<AppDataType, bool>> clearData(
@@ -124,21 +142,12 @@ class AppDataClearService {
     await prefs.remove('recentFiles');
   }
 
-  /// Clears AI data (vector embeddings, cached results)
+  /// Clears AI-related preferences
   static Future<void> _clearAIData() async {
-    try {
-      // Clear vector database embeddings
-      final vectorDb = VectorDBService();
-      await vectorDb.clear();
-
-      // Clear any AI-related SharedPreferences
-      final prefs = await SharedPreferences.getInstance();
-      final aiKeys = prefs.getKeys().where((k) => k.startsWith('ai_')).toList();
-      for (final key in aiKeys) {
-        await prefs.remove(key);
-      }
-    } catch (e) {
-      // Vector DB might not be initialized, that's okay
+    final prefs = await SharedPreferences.getInstance();
+    final aiKeys = prefs.getKeys().where((k) => k.startsWith('ai_')).toList();
+    for (final key in aiKeys) {
+      await prefs.remove(key);
     }
   }
 

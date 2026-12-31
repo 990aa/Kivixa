@@ -4,11 +4,8 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
-import 'package:kivixa/src/rust/embeddings.dart';
 import 'package:kivixa/src/rust/frb_generated.dart';
 import 'package:kivixa/src/rust/mcp.dart';
-
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`
 
 /// Initialize an AI model from the given path (auto-detects model type)
 void initModel({required String modelPath}) =>
@@ -45,10 +42,6 @@ bool isModelLoaded() => RustLib.instance.api.crateApiIsModelLoaded();
 /// Unload the model and free resources
 void unloadModel() => RustLib.instance.api.crateApiUnloadModel();
 
-/// Get the embedding dimension of the loaded model
-BigInt getEmbeddingDimension() =>
-    RustLib.instance.api.crateApiGetEmbeddingDimension();
-
 /// Generate text completion from a prompt
 Future<String> generateText({required String prompt, int? maxTokens}) => RustLib
     .instance
@@ -73,51 +66,6 @@ Future<List<String>> extractTopics({required String text, int? numTopics}) =>
       text: text,
       numTopics: numTopics,
     );
-
-/// Get embedding for text
-Future<Float32List> getEmbedding({required String text}) =>
-    RustLib.instance.api.crateApiGetEmbedding(text: text);
-
-/// Compute embeddings for multiple texts
-Future<List<EmbeddingEntry>> batchEmbed({required List<String> texts}) =>
-    RustLib.instance.api.crateApiBatchEmbed(texts: texts);
-
-/// Find similar entries to a query embedding
-Future<List<SimilarityResult>> findSimilar({
-  required List<double> query,
-  required List<EmbeddingEntry> entries,
-  required BigInt topK,
-  required double threshold,
-}) => RustLib.instance.api.crateApiFindSimilar(
-  query: query,
-  entries: entries,
-  topK: topK,
-  threshold: threshold,
-);
-
-/// Semantic search: embed query and find similar entries
-Future<List<SimilarityResult>> semanticSearch({
-  required String queryText,
-  required List<EmbeddingEntry> entries,
-  required BigInt topK,
-}) => RustLib.instance.api.crateApiSemanticSearch(
-  queryText: queryText,
-  entries: entries,
-  topK: topK,
-);
-
-/// Cluster embeddings by similarity
-Future<List<EmbeddingCluster>> clusterEmbeddings({
-  required List<EmbeddingEntry> entries,
-  required double threshold,
-}) => RustLib.instance.api.crateApiClusterEmbeddings(
-  entries: entries,
-  threshold: threshold,
-);
-
-/// Compute cosine similarity between two vectors
-double cosineSimilarity({required List<double> a, required List<double> b}) =>
-    RustLib.instance.api.crateApiCosineSimilarity(a: a, b: b);
 
 /// Simple health check
 String healthCheck() => RustLib.instance.api.crateApiHealthCheck();
@@ -256,21 +204,3 @@ String mcpGetToolDescription({required MCPTool tool}) =>
 /// Get tool parameters
 List<MCPParameter> mcpGetToolParameters({required MCPTool tool}) =>
     RustLib.instance.api.crateApiMcpGetToolParameters(tool: tool);
-
-/// A cluster of embedding IDs
-class EmbeddingCluster {
-  /// IDs of embeddings in this cluster
-  final List<String> ids;
-
-  const EmbeddingCluster({required this.ids});
-
-  @override
-  int get hashCode => ids.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmbeddingCluster &&
-          runtimeType == other.runtimeType &&
-          ids == other.ids;
-}

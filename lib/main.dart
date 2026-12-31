@@ -22,6 +22,7 @@ import 'package:kivixa/pages/markdown/advanced_markdown_editor.dart';
 import 'package:kivixa/pages/plugins/plugins_page.dart';
 import 'package:kivixa/pages/split_screen/split_screen_page.dart';
 import 'package:kivixa/services/android_back_handler.dart';
+import 'package:kivixa/services/app_data_clear_service.dart';
 import 'package:kivixa/services/app_lifecycle_manager.dart';
 import 'package:kivixa/services/app_lock_service.dart';
 import 'package:kivixa/services/folder_color_service.dart';
@@ -119,6 +120,7 @@ Future<void> appRunner(List<String> args) async {
   // LocaleSettings.setLocaleSync(AppLocale.en);
 
   await Future.wait([
+    AppDataClearService.clearRetiredVectorStores(),
     Stows.removeDeprecatedPreferences(),
     stows.customDataDir.waitUntilRead().then((_) async {
       await FileManager.init();

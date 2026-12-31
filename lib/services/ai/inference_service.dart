@@ -71,7 +71,6 @@ class InferenceService {
   var _isModelLoaded = false;
   var _initializationFailed = false;
   String? _initializationError;
-  int? _embeddingDimension;
 
   /// Whether the service is initialized
   bool get isInitialized => _isInitialized;
@@ -84,9 +83,6 @@ class InferenceService {
 
   /// Error message if initialization failed
   String? get initializationError => _initializationError;
-
-  /// The embedding dimension of the loaded model
-  int? get embeddingDimension => _embeddingDimension;
 
   /// Initialize the inference service
   Future<void> initialize() async {
@@ -188,12 +184,7 @@ class InferenceService {
 
       _isModelLoaded = true;
 
-      // Get embedding dimension
-      final dimension = native.getEmbeddingDimension();
-      _embeddingDimension = dimension.toInt();
-
       debugPrint('Model loaded from: $modelPath');
-      debugPrint('Embedding dimension: $_embeddingDimension');
     } catch (e) {
       debugPrint('Failed to load model: $e');
       rethrow;
@@ -204,13 +195,11 @@ class InferenceService {
   void unloadModel() {
     if (_initializationFailed || !_isModelLoaded) {
       _isModelLoaded = false;
-      _embeddingDimension = null;
       return;
     }
 
     native.unloadModel();
     _isModelLoaded = false;
-    _embeddingDimension = null;
     debugPrint('Model unloaded');
   }
 
@@ -227,14 +216,6 @@ class InferenceService {
 
     final tuples = messages.map((m) => m.toTuple()).toList();
     return await native.chatCompletion(messages: tuples, maxTokens: maxTokens);
-  }
-
-  /// Get embedding for text (for semantic search)
-  Future<List<double>> getEmbedding(String text) async {
-    _ensureModelLoaded();
-
-    final floats = await native.getEmbedding(text: text);
-    return floats.map((f) => f.toDouble()).toList();
   }
 
   /// Extract topics from note content

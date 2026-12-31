@@ -7,7 +7,6 @@ use anyhow::Result;
 use flutter_rust_bridge::frb;
 use std::path::PathBuf;
 
-use crate::embeddings::{self, EmbeddingEntry, SimilarityResult};
 use crate::inference::{self, InferenceConfig, ModelType};
 use crate::mcp;
 
@@ -91,12 +90,6 @@ pub fn unload_model() {
     inference::unload_model()
 }
 
-/// Get the embedding dimension of the loaded model
-#[frb(sync)]
-pub fn get_embedding_dimension() -> Result<usize> {
-    inference::get_embedding_dimension()
-}
-
 // Text Generation
 
 /// Generate text completion from a prompt
@@ -118,64 +111,6 @@ pub fn chat_completion(messages: Vec<(String, String)>, max_tokens: Option<u32>)
 #[frb]
 pub fn extract_topics(text: String, num_topics: Option<u32>) -> Result<Vec<String>> {
     inference::extract_topics(text, num_topics)
-}
-
-// Embeddings
-
-/// Get embedding for text
-#[frb]
-pub fn get_embedding(text: String) -> Result<Vec<f32>> {
-    inference::get_embedding(text)
-}
-
-/// Compute embeddings for multiple texts
-#[frb]
-pub fn batch_embed(texts: Vec<String>) -> Result<Vec<EmbeddingEntry>> {
-    embeddings::batch_embed(texts)
-}
-
-/// Find similar entries to a query embedding
-#[frb]
-pub fn find_similar(
-    query: Vec<f32>,
-    entries: Vec<EmbeddingEntry>,
-    top_k: usize,
-    threshold: f32,
-) -> Vec<SimilarityResult> {
-    embeddings::find_similar(&query, &entries, top_k, threshold)
-}
-
-/// Semantic search: embed query and find similar entries
-#[frb]
-pub fn semantic_search(
-    query_text: String,
-    entries: Vec<EmbeddingEntry>,
-    top_k: usize,
-) -> Result<Vec<SimilarityResult>> {
-    embeddings::semantic_search(query_text, &entries, top_k)
-}
-
-/// A cluster of embedding IDs
-#[derive(Debug, Clone)]
-#[frb]
-pub struct EmbeddingCluster {
-    /// IDs of embeddings in this cluster
-    pub ids: Vec<String>,
-}
-
-/// Cluster embeddings by similarity
-#[frb]
-pub fn cluster_embeddings(entries: Vec<EmbeddingEntry>, threshold: f32) -> Vec<EmbeddingCluster> {
-    embeddings::cluster_embeddings(&entries, threshold)
-        .into_iter()
-        .map(|ids| EmbeddingCluster { ids })
-        .collect()
-}
-
-/// Compute cosine similarity between two vectors
-#[frb(sync)]
-pub fn cosine_similarity(a: Vec<f32>, b: Vec<f32>) -> f32 {
-    embeddings::cosine_similarity(&a, &b)
 }
 
 // Utility

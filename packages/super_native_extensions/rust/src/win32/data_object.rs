@@ -147,15 +147,11 @@ impl DataObject {
             let format_string = format_to_string(format);
             for representation in &provider.data.representations {
                 match representation {
-                    DataRepresentation::Simple { format, data } => {
-                        if &format_string == format {
-                            return data.coerce_to_data(StringFormat::Utf16NullTerminated);
-                        }
+                    DataRepresentation::Simple { format, data } if &format_string == format => {
+                        return data.coerce_to_data(StringFormat::Utf16NullTerminated);
                     }
-                    DataRepresentation::Lazy { format, id } => {
-                        if &format_string == format {
-                            return self.lazy_data_for_id(provider, *id);
-                        }
+                    DataRepresentation::Lazy { format, id } if &format_string == format => {
+                        return self.lazy_data_for_id(provider, *id);
                     }
                     _ => {}
                 }

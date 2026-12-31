@@ -93,10 +93,10 @@ packages:
     dependency: "direct main"
     description:
       name: bson
-      sha256: "6e322cdf827db905ca48b018deed1804934840bce8ff6b3c2f5b2f81f99d8344"
+      sha256: "108a04791aa56e41ba3910f65ee127af1eb9ae1fff20f777608664a174e539ec"
       url: "https://pub.dev"
     source: hosted
-    version: "5.0.8"
+    version: "5.0.9"
   build_cli_annotations:
     dependency: transitive
     description:

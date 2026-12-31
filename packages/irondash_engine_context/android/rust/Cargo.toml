@@ -5,6 +5,7 @@ name = "irondash_engine_context_native"
 version = "0.1.0"
 edition = "2021"
 resolver = "2"
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib"]

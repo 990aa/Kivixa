@@ -970,6 +970,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore = "Miri cannot execute Windows filesystem metadata calls")]
     fn test_find_image_attachment_path() {
         let messages = vec![
             ("system".to_string(), "You are helpful".to_string()),

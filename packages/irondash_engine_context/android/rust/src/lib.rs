@@ -24,6 +24,7 @@ static mut SHARED_VM: *mut jni_sys::JavaVM = core::ptr::null_mut();
 static mut MAIN_LOOPER: *mut c_void = core::ptr::null_mut();
 static mut CLASS_LOADER: jobject = core::ptr::null_mut();
 
+#[cfg(target_os = "android")]
 #[link(name = "android")]
 extern "C" {
     pub fn ALooper_forThread() -> *mut c_void;
@@ -45,14 +46,21 @@ pub unsafe extern "C" fn JNI_OnLoad(vm: *mut jni_sys::JavaVM, _reserved: *mut c_
         let method_id = (*(*env)).GetMethodID.unwrap_unchecked()(
             env,
             meta_class,
-            b"getClassLoader\0".as_ptr() as *const _,
-            b"()Ljava/lang/ClassLoader;\0".as_ptr() as *const _,
+            c"getClassLoader".as_ptr(),
+            c"()Ljava/lang/ClassLoader;".as_ptr(),
         );
         let loader = (*(*env)).CallObjectMethod.unwrap_unchecked()(env, class, method_id);
         let global_ref = (*(*env)).NewGlobalRef.unwrap_unchecked()(env, loader);
 
         SHARED_VM = vm;
-        MAIN_LOOPER = ALooper_forThread();
+        #[cfg(target_os = "android")]
+        {
+            MAIN_LOOPER = ALooper_forThread();
+        }
+        #[cfg(not(target_os = "android"))]
+        {
+            MAIN_LOOPER = core::ptr::null_mut();
+        }
         CLASS_LOADER = global_ref;
     }
     jni_sys::JNI_VERSION_1_6

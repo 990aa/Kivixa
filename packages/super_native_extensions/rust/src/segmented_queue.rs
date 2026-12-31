@@ -508,7 +508,11 @@ mod test {
     fn test1() {
         test_segment(Arc::new(Box::new(MemorySegment::new(8))));
         test_segment_complete(Arc::new(Box::new(MemorySegment::new(8))));
+    }
 
+    #[test]
+    #[cfg_attr(miri, ignore = "Miri cannot execute Windows temporary-directory APIs")]
+    fn test_file_segments() {
         test_segment(Arc::new(Box::new(FileSegment::new(8))));
         test_segment_complete(Arc::new(Box::new(FileSegment::new(8))));
     }

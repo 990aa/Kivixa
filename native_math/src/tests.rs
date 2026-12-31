@@ -84,6 +84,10 @@ mod basic_tests {
     }
 
     #[test]
+    #[cfg_attr(
+        miri,
+        ignore = "fasteval performs aliasing that Miri rejects in its standard-function evaluator"
+    )]
     fn test_atan2_is_tokenized_as_one_function() {
         let result = evaluate_expression("atan2(1, 1)");
         assert!(result.success, "{:?}", result.error);

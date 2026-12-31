@@ -4,10 +4,6 @@ import 'dart:typed_data';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:material_ui/material_ui.dart' as flutter_material show Material;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    as flutter_localizations
-    show GlobalMaterialLocalizations;
 import 'package:flutter_highlight/themes/github.dart';
 import 'package:flutter_highlight/themes/vs2015.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart'
@@ -27,6 +23,7 @@ import 'package:kivixa/services/audio/live_transcription_buffer.dart';
 import 'package:kivixa/services/life_git/life_git.dart';
 import 'package:kivixa/services/media_service.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart' as flutter_material show Material;
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';

@@ -63,6 +63,7 @@ analyze*
 
 manifests/
 *.txt
+!CMakeLists.txt
 notification_sounds/
 keystore.p12
 kivixa-windows-build/

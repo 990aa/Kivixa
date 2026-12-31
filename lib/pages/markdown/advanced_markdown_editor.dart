@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart' as flutter_material show Material;
+import 'package:material_ui/material_ui.dart' as flutter_material show Material;
 import 'package:flutter_highlight/themes/github.dart';
 import 'package:flutter_highlight/themes/vs2015.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart'

@@ -7,28 +7,32 @@ import 'package:kivixa/services/notification_sound_catalog_service.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-class MockPathProviderPlatform extends Fake
+class MockPathProviderPlatform(String supportPath)
+    extends Fake
     with MockPlatformInterfaceMixin
     implements PathProviderPlatform {
+  final _supportPath = supportPath;
+
   @override
-  Future<String?> getApplicationSupportPath() async => '.';
+  Future<String?> getApplicationSupportPath() async => _supportPath;
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory supportDirectory;
 
-  setUp(() {
-    PathProviderPlatform.instance = MockPathProviderPlatform();
-    final soundsDir = Directory('notification_sounds');
-    if (soundsDir.existsSync()) {
-      soundsDir.deleteSync(recursive: true);
-    }
+  setUp(() async {
+    supportDirectory = await Directory.systemTemp.createTemp(
+      'kivixa_notification_sound_test_',
+    );
+    PathProviderPlatform.instance = MockPathProviderPlatform(
+      supportDirectory.path,
+    );
   });
 
   tearDown(() async {
-    final soundsDir = Directory('notification_sounds');
-    if (soundsDir.existsSync()) {
-      await soundsDir.delete(recursive: true);
+    if (supportDirectory.existsSync()) {
+      await supportDirectory.delete(recursive: true);
     }
   });
 

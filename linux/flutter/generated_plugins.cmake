@@ -8,7 +8,6 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_secure_storage_linux
   irondash_engine_context
   media_kit_libs_linux
-  objectbox_flutter_libs
   open_file_linux
   printing
   record_linux

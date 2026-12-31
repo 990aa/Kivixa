@@ -821,3 +821,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Handwritten Note Text Placement**: Fixed text being constrained to the top-left page position by replacing the page-wide text overlay with independently positioned text boxes.
 
 ---
+## [0.11.0] - 2026-12-31
+
+### Changed
+
+---

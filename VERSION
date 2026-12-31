@@ -3,6 +3,6 @@
 # Run `dart run scripts/bump_version.dart` to update all version references.
 
 MAJOR=0
-MINOR=10
-PATCH=6
-BUILD_NUMBER=100060
+MINOR=11
+PATCH=0
+BUILD_NUMBER=110000

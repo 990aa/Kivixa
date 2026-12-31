@@ -553,7 +553,7 @@ jobs:
             liblzma-dev libstdc++-12-dev \
             libblkid-dev libjpeg-dev libpng-dev \
             libglib2.0-dev libpango1.0-dev libcairo2-dev \
-            libatk1.0-dev libgdk-pixbuf2.0-dev \
+            libatk1.0-dev libgdk-pixbuf-2.0-dev \
             libwebkit2gtk-4.1-dev \
             libsecret-1-dev \
             libmpv-dev

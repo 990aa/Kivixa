@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kivixa/data/editor/text_box.dart';
 
 void main() {
   group('Asset cleanup regression', () {
@@ -72,14 +74,15 @@ void main() {
       final main = File('lib/main.dart').readAsStringSync();
       final fallbacks = File('lib/components/theming/font_fallbacks.dart')
           .readAsStringSync();
-      final innerCanvas = File('lib/components/canvas/inner_canvas.dart')
-          .readAsStringSync();
-
       expect(pubspec, isNot(contains('family: Neucha')));
       expect(pubspec, isNot(contains('assets/google_fonts/Neucha')));
       expect(main, isNot(contains('assets/google_fonts/Neucha/OFL.txt')));
       expect(fallbacks, isNot(contains("'Neucha'")));
-      expect(innerCanvas, contains("fontFamily: 'Dekko'"));
+      expect(EditorTextBox(rect: Rect.zero).fontFamily, 'Dekko');
+      expect(
+        EditorTextBox.fromJson(const {'x': 0, 'y': 0}).fontFamily,
+        'Dekko',
+      );
       expect(
         File('assets/google_fonts/Neucha/Neucha-Regular.ttf').existsSync(),
         isFalse,

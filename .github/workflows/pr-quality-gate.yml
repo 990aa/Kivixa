@@ -152,6 +152,15 @@ jobs:
       - name: Analyze Flutter/Dart code (fatal warnings and infos)
         run: flutter analyze --fatal-infos --fatal-warnings
 
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build native_math for Flutter tests
+        run: cargo build --manifest-path native_math/Cargo.toml --release
+
+      - name: Add native_math to library path
+        run: echo "LD_LIBRARY_PATH=$GITHUB_WORKSPACE/native_math/target/release:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+
       - name: Run full Flutter test suite (skip fm_test)
         shell: bash
         run: |

@@ -1525,7 +1525,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
 
     final theme = isDark ? vs2015Theme : githubTheme;
 
-    return ColoredBox(
+    return Material(
       color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
       child: CodeTheme(
         data: CodeThemeData(styles: theme),

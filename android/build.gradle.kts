@@ -19,10 +19,8 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 subprojects {
-    plugins.withId("com.android.library") {
-        extensions.configure<LibraryExtension> {
-            compileSdk = 36
-        }
+    afterEvaluate {
+        extensions.findByType(LibraryExtension::class.java)?.compileSdk = 37
     }
 }
 

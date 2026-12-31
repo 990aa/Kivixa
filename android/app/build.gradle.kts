@@ -24,7 +24,7 @@ System.getenv("ANDROID_KEY_PASSWORD")?.let { keystoreProperties["keyPassword"] =
 
 extensions.configure<ApplicationExtension> {
     namespace = "com.a990aa.kivixa"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = "28.2.13676358"
 
     dependenciesInfo {

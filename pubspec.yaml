@@ -1,6 +1,6 @@
 name: kivixa
 description: A privacy-first cross-platform productivity workspace for notes, sketching, planning, and local AI assistance.
-publish_to: 'none' 
+publish_to: 'none'
 
 version: 0.11.0+110000
 

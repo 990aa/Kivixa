@@ -5,7 +5,6 @@ analyzer:
     - submodules/**
     - packages/**
     - lib/i18n/strings.g.dart
-    - lib/objectbox.g.dart
     - backup/
     - build/**
     - android/**

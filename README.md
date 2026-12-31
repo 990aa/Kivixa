@@ -81,7 +81,6 @@ Kivixa features a powerful on-device AI engine with multi-model support and Mode
   - GPU acceleration via Vulkan (Android/Windows/Linux) and Metal (macOS)
 
 - **AI-Powered Features**
-  - **Semantic Search** - Find notes by meaning, not just keywords
   - **Auto-Categorization** - Automatic topic extraction for organization
   - **Smart Summaries** - Generate concise summaries of long notes
   - **Question Answering** - Ask questions about your note content
@@ -92,11 +91,6 @@ Kivixa features a powerful on-device AI engine with multi-model support and Mode
   - **Attachment-Aware Responses** - On-device models receive attachment context (text extraction + binary metadata) for grounded responses
   - **Markdown-Aware Chat Rendering** - AI and MCP messages render markdown in chat while preserving raw markdown for model input
   - **Per-Response Model Metadata Export** - Exported chat JSON includes the model name/id that produced each assistant reply
-
-- **Vector Database**
-  - Local vector embeddings for all your notes
-  - Lightning-fast similarity search
-  - Persistent cache for instant startup
 
 - **Privacy-First AI**
   - Runs 100% on-device - no data leaves your device

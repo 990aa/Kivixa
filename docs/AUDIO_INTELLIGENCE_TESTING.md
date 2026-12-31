@@ -204,19 +204,7 @@ assert(success, 'AudioNeuralEngine failed to initialize');
 - [ ] Query populates search field
 - [ ] Search executes on finalization
 
-#### Test Case VS-002: Vector/Semantic Search
-
-**Steps:**
-1. Ensure semantic search is enabled
-2. Perform a voice search with natural language
-3. E.g., "Find notes about project deadlines"
-
-**Expected:**
-- [ ] Results show semantic matches, not just keyword
-- [ ] Relevance scoring visible (if UI supports)
-- [ ] Results include similar concepts
-
-#### Test Case VS-003: Audio Snippet Preview
+#### Test Case VS-002: Audio Snippet Preview
 
 **Steps:**
 1. Search for content that includes voice notes

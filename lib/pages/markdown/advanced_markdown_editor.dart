@@ -4,12 +4,16 @@ import 'dart:typed_data';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:file_picker/file_picker.dart';
+// `code_text_field` uses Flutter's Material `TextField`, so it needs matching
+// Flutter Material and localization APIs rather than the material_ui fork.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' as flutter_material show Material;
 import 'package:flutter_highlight/themes/github.dart';
 import 'package:flutter_highlight/themes/vs2015.dart';
+// ignore: deprecated_member_use
 import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_localizations
-    show GlobalMaterialLocalizations;
+    show GlobalMaterialLocalizations; // ignore: deprecated_member_use
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart'
     as markdown_plus;
 import 'package:flutter_smooth_markdown/flutter_smooth_markdown.dart';
@@ -1521,6 +1525,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     return Localizations.override(
       context: context,
       delegates: const [
+        // ignore: deprecated_member_use
         flutter_localizations.GlobalMaterialLocalizations.delegate,
       ],
       child: flutter_material.Material(

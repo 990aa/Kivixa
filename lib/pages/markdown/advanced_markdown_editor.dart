@@ -1531,9 +1531,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
 
     return Localizations.override(
       context: context,
-      delegates: const [
-        GlobalMaterialLocalizations.delegate,
-      ],
+      delegates: const [GlobalMaterialLocalizations.delegate],
       child: flutter_material.Material(
         color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         child: CodeTheme(

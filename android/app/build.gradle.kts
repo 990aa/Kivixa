@@ -1,5 +1,7 @@
 import java.util.Properties
 import java.io.FileInputStream
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -20,7 +22,7 @@ System.getenv("ANDROID_STORE_PASSWORD")?.let { keystoreProperties["storePassword
 System.getenv("ANDROID_KEY_ALIAS")?.let { keystoreProperties["keyAlias"] = it }
 System.getenv("ANDROID_KEY_PASSWORD")?.let { keystoreProperties["keyPassword"] = it }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = "com.a990aa.kivixa"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "28.2.13676358"
@@ -34,10 +36,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     signingConfigs {
@@ -79,6 +77,12 @@ android {
 
     packaging {
         jniLibs.pickFirsts.add("lib/*/libc++_shared.so")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

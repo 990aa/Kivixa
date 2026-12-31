@@ -21,6 +21,9 @@ on:
           - rust
           - flutter
           - android
+          - linux
+          - macos
+          - ios
           - windows
           - all
 
@@ -498,6 +501,206 @@ jobs:
         run: |
           flutter pub get
           flutter build apk --release --target-platform android-arm64
+
+  build-linux:
+    name: Build Linux x86_64
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    needs: [resolve-target, path-filter]
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.workflow == 'linux' || inputs.workflow == 'all') && (needs.path-filter.outputs.dart_other == 'true' || needs.path-filter.outputs.native == 'true' || needs.path-filter.outputs.native_audio == 'true' || needs.path-filter.outputs.native_math == 'true') }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve-target.outputs.checkout_ref }}
+          submodules: recursive
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build native libraries for Linux
+        run: |
+          cargo build --manifest-path native/Cargo.toml --release --target x86_64-unknown-linux-gnu
+          cargo build --manifest-path native_math/Cargo.toml --release --target x86_64-unknown-linux-gnu
+          cargo build --manifest-path native_audio/Cargo.toml --release --target x86_64-unknown-linux-gnu
+
+      - name: Stage Rust libraries for Flutter
+        run: |
+          BUNDLE="build/linux/x64/release/bundle/lib"
+          mkdir -p "$BUNDLE"
+          cp native/target/x86_64-unknown-linux-gnu/release/libkivixa_native.so "$BUNDLE/"
+          cp native_math/target/x86_64-unknown-linux-gnu/release/libkivixa_math.so "$BUNDLE/"
+          cp native_audio/target/x86_64-unknown-linux-gnu/release/libkivixa_audio.so "$BUNDLE/"
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev libx11-dev libxi-dev \
+            liblzma-dev libstdc++-12-dev \
+            libblkid-dev libjpeg-dev libpng-dev \
+            libglib2.0-dev libpango1.0-dev libcairo2-dev \
+            libatk1.0-dev libgdk-pixbuf2.0-dev \
+            libwebkit2gtk-4.1-dev \
+            libsecret-1-dev \
+            libmpv-dev
+
+      - name: Build Linux
+        run: flutter build linux --release
+
+  build-macos:
+    name: Build macOS universal
+    runs-on: macos-latest
+    timeout-minutes: 120
+    needs: [resolve-target, path-filter]
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.workflow == 'macos' || inputs.workflow == 'all') && (needs.path-filter.outputs.dart_other == 'true' || needs.path-filter.outputs.native == 'true' || needs.path-filter.outputs.native_audio == 'true' || needs.path-filter.outputs.native_math == 'true') }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve-target.outputs.checkout_ref }}
+          submodules: recursive
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build native libraries for macOS
+        run: |
+          set -euo pipefail
+          for crate in native native_math native_audio; do
+            (
+              cd "$crate"
+              cargo build --release --target x86_64-apple-darwin
+              cargo build --release --target aarch64-apple-darwin
+            )
+          done
+
+          mkdir -p macos_libs
+          for crate in native native_math native_audio; do
+            case "$crate" in
+              native) library=kivixa_native ;;
+              native_math) library=kivixa_math ;;
+              native_audio) library=kivixa_audio ;;
+            esac
+            lipo -create \
+              "$crate/target/x86_64-apple-darwin/release/lib${library}.dylib" \
+              "$crate/target/aarch64-apple-darwin/release/lib${library}.dylib" \
+              -output "macos_libs/lib${library}.dylib"
+          done
+
+      - name: Stage Rust libraries for Flutter
+        run: |
+          mkdir -p build/macos/Build/Products/Release
+          cp macos_libs/*.dylib build/macos/Build/Products/Release/
+          mkdir -p rust_builder/target/x86_64-apple-darwin/release
+          cp macos_libs/*.dylib rust_builder/target/x86_64-apple-darwin/release/
+
+      - name: Build macOS
+        run: |
+          flutter build macos --release || true
+          if [ -f macos/Podfile ]; then
+            sed -i '' "s/^# platform :osx.*/platform :osx, '11.0'/g" macos/Podfile
+            sed -i '' "s/^platform :osx.*/platform :osx, '11.0'/g" macos/Podfile
+          else
+            echo "::error::macos/Podfile was not generated."
+            exit 1
+          fi
+          flutter build macos --release
+
+  build-ios:
+    name: Build iOS arm64
+    runs-on: macos-latest
+    timeout-minutes: 120
+    needs: [resolve-target, path-filter]
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.workflow == 'ios' || inputs.workflow == 'all') && (needs.path-filter.outputs.dart_other == 'true' || needs.path-filter.outputs.native == 'true' || needs.path-filter.outputs.native_audio == 'true' || needs.path-filter.outputs.native_math == 'true') }}
+    env:
+      IPHONEOS_DEPLOYMENT_TARGET: '14.0'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve-target.outputs.checkout_ref }}
+          submodules: recursive
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build native libraries for iOS
+        env:
+          RUSTFLAGS: -C link-arg=-Wl,-undefined,dynamic_lookup
+        run: |
+          set -euo pipefail
+          for crate in native native_math native_audio; do
+            cargo build --manifest-path "$crate/Cargo.toml" --release --target aarch64-apple-ios
+          done
+
+          FRAMEWORKS="ios/Frameworks"
+          RUST_RELEASE="rust_builder/target/aarch64-apple-ios/release"
+          mkdir -p "$FRAMEWORKS" "$RUST_RELEASE"
+          cp native/target/aarch64-apple-ios/release/libkivixa_native.a "$FRAMEWORKS/"
+          cp native/target/aarch64-apple-ios/release/libkivixa_native.a "$RUST_RELEASE/"
+          for crate in native_math native_audio; do
+            case "$crate" in
+              native_math) library=kivixa_math ;;
+              native_audio) library=kivixa_audio ;;
+            esac
+            for extension in a dylib; do
+              library_path="$crate/target/aarch64-apple-ios/release/lib${library}.${extension}"
+              if [ -f "$library_path" ]; then
+                cp "$library_path" "$FRAMEWORKS/"
+                cp "$library_path" "$RUST_RELEASE/"
+              fi
+            done
+          done
+
+      - name: Build iOS (unsigned)
+        run: |
+          flutter build ipa --release --no-codesign || true
+          if [ -f ios/Podfile ]; then
+            sed -i '' "s/^# platform :ios.*/platform :ios, '15.0'/g" ios/Podfile
+            sed -i '' "s/^platform :ios.*/platform :ios, '15.0'/g" ios/Podfile
+          else
+            echo "::error::ios/Podfile was not generated."
+            exit 1
+          fi
+          flutter build ipa --release --no-codesign
 
   build-windows-exe:
     name: Build Windows EXE

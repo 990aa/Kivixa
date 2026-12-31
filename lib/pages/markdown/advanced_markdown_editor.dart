@@ -68,7 +68,6 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
   var _isEditingFileName = false;
   var _wordCount = 0;
   var _charCount = 0;
-  var _lastThemeIsDark = false;
   final List<String> _undoHistory = [];
   final List<String> _redoHistory = [];
   String? _lastHistoryText;
@@ -198,7 +197,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     _loadFile();
   }
 
-  void _initCodeController(bool isDark, [String text = '']) {
+  void _initCodeController([String text = '']) {
     final currentText = _codeController?.text ?? text;
     final selection = _codeController?.selection;
     _codeController?.removeListener(_onTextChanged);
@@ -213,7 +212,6 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
       }
     }
     _codeController!.addListener(_onTextChanged);
-    _lastThemeIsDark = isDark;
   }
 
   void _onTabChanged() {
@@ -262,8 +260,7 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
       }
     }
 
-    // Initialize code controller (will get proper theme in build)
-    _initCodeController(false, fileContent);
+    _initCodeController(fileContent);
     _updateCounts();
 
     if (!mounted) return;
@@ -1286,14 +1283,6 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-
-    // Recreate controller if theme changed
-    if (_lastThemeIsDark != isDark) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _initCodeController(isDark);
-        setState(() {});
-      });
-    }
 
     return Scaffold(
       appBar: AppBar(

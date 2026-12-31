@@ -113,11 +113,42 @@ void main() {
 
       await tester.pump(const Duration(seconds: 1));
 
+      final controllerBeforeThemeChange = tester
+          .widget<CodeField>(find.byType(CodeField))
+          .controller;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: Brightness.dark),
+          home: AdvancedMarkdownEditor(filePath: testFilePath),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<CodeField>(find.byType(CodeField)).controller,
+        same(controllerBeforeThemeChange),
+      );
+
       await tester.tap(find.text('Split'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
       expect(find.byType(CodeField), findsOneWidget);
+
+      final editor = find
+          .descendant(
+            of: find.byType(CodeField),
+            matching: find.byType(EditableText),
+          )
+          .last;
+      await tester.tap(editor);
+      await tester.enterText(editor, 'Updated markdown');
+      await tester.pump();
+
+      expect(
+        tester.widget<CodeField>(find.byType(CodeField)).controller.text,
+        'Updated markdown',
+      );
     });
 
     // NOTE: Other tests (Preview, Split Mode, Title, Toolbar, etc.) were removed

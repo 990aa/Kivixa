@@ -824,5 +824,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.11.0] - 2026-12-31
 
 ### Changed
+- Removed the dedicated in-app browser.
+- Removed the knowledge graph.
 
 ---

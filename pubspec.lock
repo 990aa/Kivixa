@@ -9,14 +9,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "112.0.0"
-  abstract_sync:
-    dependency: "direct main"
-    description:
-      name: abstract_sync
-      sha256: "29d969627a2c3f97bca3d26f7c6ccead24b2dc2d183a196621948c7e8ef55a65"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.3.2"
   analyzer:
     dependency: transitive
     description:
@@ -321,14 +313,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.0.2"
-  desktop_webview_window:
-    dependency: transitive
-    description:
-      name: desktop_webview_window
-      sha256: "1bd3f4276d7594d9e1600782f72dbbf773a2019fa0e9a8d421d7df2f5a9b63cc"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.3"
   device_info_plus:
     dependency: "direct main"
     description:
@@ -716,30 +700,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.2.5"
-  flutter_web_auth_2:
-    dependency: "direct main"
-    description:
-      name: flutter_web_auth_2
-      sha256: "05c0b09cbdb0f98b528d21fb4ba5711652e9d92697412f96ad4c327ed5090f9f"
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.1.0"
-  flutter_web_auth_2_desktop_webview:
-    dependency: transitive
-    description:
-      name: flutter_web_auth_2_desktop_webview
-      sha256: "461aa4a80bb99e9344ac3536fc80a3f79773d96c38575eb7363e7b3e95044f7d"
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.0.1"
-  flutter_web_auth_2_platform_interface:
-    dependency: transitive
-    description:
-      name: flutter_web_auth_2_platform_interface
-      sha256: bb8ddc6344bc9f3b61e6ea9ef6830dd97cd4cc8aeda78281972ccf07e659127d
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.0.0"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -2341,14 +2301,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.2"
-  window_to_front:
-    dependency: transitive
-    description:
-      name: window_to_front
-      sha256: fe896421a872360fe38b40ab3371f94fd7ae24bd0413a0b9bbfd14e27d8cba5a
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   worker_manager:
     dependency: "direct main"
     description:

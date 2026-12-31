@@ -600,7 +600,6 @@ assert(success, 'AudioNeuralEngine failed to initialize');
 
 **Expected:**
 - [ ] On-device models still work (if downloaded)
-- [ ] Clear error if cloud needed
 - [ ] Graceful degradation
 
 #### Test Case EC-006: Low Battery

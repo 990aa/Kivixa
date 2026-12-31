@@ -3,7 +3,6 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  desktop_webview_window
   dynamic_color
   flutter_secure_storage_linux
   irondash_engine_context
@@ -15,7 +14,6 @@ list(APPEND FLUTTER_PLUGIN_LIST
   super_native_extensions
   url_launcher_linux
   media_kit_video
-  window_to_front
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

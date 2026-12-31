@@ -897,9 +897,8 @@ class EditorState extends State<Editor> {
   }
 
   void _refreshCurrentNote() async {
-    // Cloud storage removed - kivixa uses local storage only
     if (coreInfo.readOnly) return;
-    // Simply reload from local file
+    // Reload from the local file.
     _initStrokes();
   }
 

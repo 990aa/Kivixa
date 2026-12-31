@@ -68,13 +68,11 @@ class DirectorySelector extends StatefulWidget {
     required this.title,
     required this.initialDirectory,
     this.mustBeEmpty = true,
-    this.mustBeDoneSyncing = true,
   });
 
   final String title;
   final String initialDirectory;
   final bool mustBeEmpty;
-  final bool mustBeDoneSyncing;
 
   @override
   State<DirectorySelector> createState() => _DirectorySelectorState();

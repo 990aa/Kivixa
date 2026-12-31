@@ -12,8 +12,6 @@ class Translations {
   final TranslationsSentry sentry = TranslationsSentry();
   final TranslationsSettings settings = TranslationsSettings();
   final TranslationsLogs logs = TranslationsLogs();
-  final TranslationsLogin login = TranslationsLogin();
-  final TranslationsProfile profile = TranslationsProfile();
   final TranslationsAppInfo appInfo = TranslationsAppInfo();
   final TranslationsUpdate update = TranslationsUpdate();
   final TranslationsEditor editor = TranslationsEditor();
@@ -195,7 +193,6 @@ class TranslationsSettings {
   String get systemLanguage => 'Auto';
   List<String> get axisDirections => ['Top', 'Right', 'Bottom', 'Left'];
   final TranslationsSettingsReset reset = TranslationsSettingsReset();
-  String get resyncEverything => 'Resync everything';
   String get openDataDir => 'Open Kivixa Folder';
   final TranslationsSettingsCustomDataDir customDataDir =
       TranslationsSettingsCustomDataDir();
@@ -317,8 +314,6 @@ class TranslationsSettingsCustomDataDir {
   String get cancel => 'Cancel';
   String get select => 'Select';
   String get mustBeEmpty => 'Selected folder must be empty';
-  String get mustBeDoneSyncing =>
-      'Make sure syncing is complete before changing the folder';
   String get unsupported =>
       'This feature is currently only for developers. Using it will likely result in data loss.';
 }
@@ -330,79 +325,6 @@ class TranslationsLogs {
       'Logs contain information useful for debugging and development';
   String get noLogs => 'No logs here!';
   String get useTheApp => 'Logs will appear here as you use the app';
-}
-
-class TranslationsLogin {
-  String get title => 'Login';
-  final TranslationsLoginForm form = TranslationsLoginForm();
-  final TranslationsLoginStatus status = TranslationsLoginStatus();
-  final TranslationsLoginNcLoginStep ncLoginStep =
-      TranslationsLoginNcLoginStep();
-  final TranslationsLoginEncLoginStep encLoginStep =
-      TranslationsLoginEncLoginStep();
-}
-
-class TranslationsLoginForm {}
-
-class TranslationsLoginStatus {
-  String get loggedOut => 'Logged out';
-  String get tapToLogin => 'Tap to log in with Nextcloud';
-  String hi({required Object u}) => 'Hi, ${u}!';
-  String get almostDone => 'Almost ready for syncing, tap to finish logging in';
-  String get loggedIn => 'Logged in with Nextcloud';
-}
-
-class TranslationsLoginNcLoginStep {
-  String get whereToStoreData => 'Choose where you want to store your data:';
-  String get kivixaNcServer => 'kivixa\'s Nextcloud server';
-  String get otherNcServer => 'Other Nextcloud server';
-  String get serverUrl => 'Server URL';
-  String get loginWithkivixa => 'Login with kivixa';
-  String get loginWithNextcloud => 'Login with Nextcloud';
-  final TranslationsLoginNcLoginStepLoginFlow loginFlow =
-      TranslationsLoginNcLoginStepLoginFlow();
-}
-
-class TranslationsLoginNcLoginStepLoginFlow {
-  String get pleaseAuthorize =>
-      'Please authorize kivixa to access your Nextcloud account';
-  String get followPrompts =>
-      'Please follow the prompts in the Nextcloud interface';
-  String get browserDidntOpen => 'Login page didn\'t open? Click here';
-}
-
-class TranslationsLoginEncLoginStep {
-  String get enterEncPassword =>
-      'To protect your data, please enter your encryption password:';
-  String get newTokivixa =>
-      'New to kivixa? Just enter a new encryption password.';
-  String get encPassword => 'Encryption password';
-  String get encFaqTitle => 'Frequently asked questions';
-  String get wrongEncPassword =>
-      'Decryption failed with the provided password. Please try entering it again.';
-  String get connectionFailed =>
-      'Something went wrong connecting to the server. Please try again later.';
-  List<dynamic> get encFaq => [];
-}
-
-class TranslationsProfile {
-  String get title => 'My profile';
-  String get logout => 'Log out';
-  String quotaUsage({
-    required Object used,
-    required Object total,
-    required Object percent,
-  }) => 'You\'re using ${used} of ${total} (${percent}%)';
-  String get connectedTo => 'Connected to';
-  final TranslationsProfileQuickLinks quickLinks =
-      TranslationsProfileQuickLinks();
-  String get faqTitle => 'Frequently asked questions';
-  List<dynamic> get faq => [];
-}
-
-class TranslationsProfileQuickLinks {
-  String get serverHomepage => 'Server homepage';
-  String get deleteAccount => 'Delete account';
 }
 
 class TranslationsAppInfo {

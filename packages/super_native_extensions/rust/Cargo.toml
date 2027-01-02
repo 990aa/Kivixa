@@ -22,30 +22,30 @@ crate-type = ["cdylib", "staticlib"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-log = "0.4"
-simple_logger = "2.1"
-async-trait = "0.1"
-rand = "0.8.5"
-url = "2"
+log = "0.4.35"
+simple_logger = "2.3.0"
+async-trait = "0.1.96"
+rand = "0.10.5"
+url = "2.5.9"
 irondash_engine_context = "0.5.0"
 irondash_run_loop = "0.6.0"
 irondash_message_channel = { version = "0.8.0", features = ["derive"] }
 
 [build-dependencies]
-serde = { version = "1.0.119", features = ["derive"] }
-serde_json = "1.0.59"
-anyhow = "1.0.41"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+anyhow = "1.0.107"
 
 [dev-dependencies]
-velcro = "0.5"
+velcro = "0.5.4"
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
-core-foundation = "0.9"
-once_cell = "1.8.0"
-core-graphics = "0.22.3"
-objc2 = "0.5.2"
-block2 = "0.5.1"
-objc2-foundation = { version = "0.2.2", features = [
+core-foundation = "0.10.1"
+once_cell = "1.21.4"
+core-graphics = "0.25.0"
+objc2 = "0.6.5"
+block2 = "0.6.2"
+objc2-foundation = { version = "0.3.2", features = [
     "block2",
     "dispatch",
     "NSArray",
@@ -70,7 +70,7 @@ objc2-foundation = { version = "0.2.2", features = [
 ] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-objc2-app-kit = { version = "0.2.2", features = [
+objc2-app-kit = { version = "0.3.2", features = [
     "block2",
     "NSApplication",
     "NSBitmapImageRep",
@@ -99,7 +99,7 @@ objc2-app-kit = { version = "0.2.2", features = [
 
 [target.'cfg(target_os = "ios")'.dependencies]
 oslog = "0.2.0"
-objc2-ui-kit = { version = "0.2.2", features = [
+objc2-ui-kit = { version = "0.3.2", features = [
     "block2",
     "UIAction",
     "UIActivityIndicatorView",
@@ -133,17 +133,17 @@ objc2-ui-kit = { version = "0.2.2", features = [
 
 
 [target.'cfg(target_os = "android")'.dependencies]
-jni = "0.21.1"
-once_cell = "1.8.0"
-android_logger = "0.11"
+jni = "0.22.5"
+once_cell = "1.21.4"
+android_logger = "0.15.1"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-byte-slice-cast = "1.2.1"
-once_cell = "1.8.0"
+byte-slice-cast = "1.2.3"
+once_cell = "1.21.4"
 threadpool = "1.8.1"
 
 [target.'cfg(target_os = "windows")'.dependencies.windows]
-version = "0.52.0"
+version = "0.101.0"
 features = [
     "implement",
     "Data_Xml_Dom",
@@ -169,15 +169,15 @@ features = [
 ]
 
 [target.'cfg(target_os = "linux")'.dependencies]
-glib-sys = "0.17.4"
-gdk-sys = "0.17.0"
-gtk-sys = "0.17.0"
-gobject-sys = "0.17.4"
-gdk = "0.17.1"
-gtk = { version = "0.17.1" }
+glib-sys = "0.22.12"
+gdk-sys = "0.19.0"
+gtk-sys = "0.19.0"
+gobject-sys = "0.22.12"
+gdk = "0.19.0"
+gtk = { version = "0.19.0" }
 
 [target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
-mime_guess = "2.0.4"
+mime_guess = "2.0.5"
 
 [patch.crates-io]
 # Until the PR gets upstreamed

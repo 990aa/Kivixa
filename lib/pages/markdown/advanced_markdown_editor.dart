@@ -1534,11 +1534,16 @@ class _AdvancedMarkdownEditorState extends State<AdvancedMarkdownEditor>
           data: CodeThemeData(styles: theme),
           child: CodeField(
             controller: controller,
-            textStyle: const TextStyle(
+            enabled: true,
+            textStyle: TextStyle(
+              color: isDark ? const Color(0xFFD4D4D4) : const Color(0xFF333333),
               fontFamily: 'FiraCode',
               fontSize: 14,
               height: 1.5,
             ),
+            background: isDark
+                ? const Color(0xFF1E1E1E)
+                : const Color(0xFFF8F8F8),
             lineNumberStyle: LineNumberStyle(
               width: 56,
               textStyle: TextStyle(

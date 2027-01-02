@@ -155,13 +155,16 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
                       colorScheme: colorScheme,
                     ),
                     // OPTIMIZATION: Flexible spacer prevents overflow by shrinking when needed
-                    const Flexible(
-                      child: DragToMoveArea(
-                        child: SizedBox(
-                          height: CustomTitleBar.height,
-                          width: double.infinity,
-                        ),
-                      ),
+                    // ignore: prefer_const_constructors
+                    Flexible(
+                      child:
+                          // ignore: prefer_const_constructors
+                          DragToMoveArea(
+                            child: const SizedBox(
+                              height: CustomTitleBar.height,
+                              width: double.infinity,
+                            ),
+                          ),
                     ),
                     // Window controls
                     _WindowControls(

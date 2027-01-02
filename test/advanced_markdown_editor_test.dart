@@ -68,6 +68,43 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.byType(CodeField), findsOneWidget);
+      final codeField = tester.widget<CodeField>(find.byType(CodeField));
+      const markdownContent =
+          'hello how are you\n\n```python\nprint("hi")\n```\n\n---\n\n'
+          '- **good to see you**\n\n> what are you doing\n\n- [x] okay\n\n---\n\nji';
+      expect(codeField.enabled, isTrue);
+      expect(codeField.textStyle?.color?.computeLuminance(), lessThan(0.5));
+      final codeController = codeField.controller;
+      codeController.text = markdownContent;
+      await tester.pump();
+
+      final editor = find
+          .descendant(
+            of: find.byType(CodeField),
+            matching: find.byType(EditableText),
+          )
+          .last;
+      final editableText = tester.widget<EditableText>(editor);
+      final renderEditable = tester
+          .state<EditableTextState>(editor)
+          .renderEditable;
+
+      expect(editableText.controller.text, markdownContent);
+      expect(editableText.readOnly, isFalse);
+      expect(renderEditable.text?.toPlainText(), markdownContent);
+      expect(editableText.style.color, isNotNull);
+      expect(editableText.style.color!.computeLuminance(), lessThan(0.5));
+
+      await tester.tap(editor);
+      await tester.pump();
+      expect(editableText.focusNode.hasFocus, isTrue);
+
+      await tester.enterText(editor, 'Updated markdown');
+      await tester.pump();
+      expect(
+        tester.widget<CodeField>(find.byType(CodeField)).controller.text,
+        'Updated markdown',
+      );
     });
 
     testWidgets('shows export action and markdown export option', (

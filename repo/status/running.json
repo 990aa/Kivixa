@@ -1,28 +1,29 @@
 {
-  "/etc/issue.net": "Ubuntu 24.04.5 LTS",
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
   "antiFeatures": {},
   "apksigner": "/usr/bin/apksigner",
   "archivePolicy0": [],
   "commandLine": [
-    "/opt/hostedtoolcache/Python/3.14.8/x64/bin/fdroid update",
+    "/opt/hostedtoolcache/Python/3.15.3/x64/bin/fdroid update",
     "--create-metadata",
     "--verbose",
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1792596326349,
+  "endTimestamp": 1798858979454,
   "failedBuilds": {},
   "fdroiddata": {
-    "commitId": "8e8308e41eb5790c0aa2334d66b1a593f5473b3f",
+    "commitId": "93c26d63b4da9e2bf54f17569576ff3dce240b10",
     "isDirty": true,
     "modifiedFiles": [
-      "config.yml"
+      "config.yml",
+      "metadata/com.a990aa.kivixa/en-US/full_description.txt"
     ],
     "untrackedFiles": [
       "keystore.p12",
-      "repo/Kivixa-Android-0.10.4-arm64.apk",
-      "repo/Kivixa-Android-0.10.4-armv7.apk",
-      "repo/Kivixa-Android-0.10.4-x86_64.apk"
+      "repo/Kivixa-Android-0.11.0-arm64.apk",
+      "repo/Kivixa-Android-0.11.0-armv7.apk",
+      "repo/Kivixa-Android-0.11.0-x86_64.apk"
     ]
   },
   "jarsigner": "/usr/bin/jarsigner",
@@ -37,17 +38,17 @@
     "com.a990aa.kivixa"
   ],
   "stages": {
-    "archive_old_apks archive": 1792596321978,
-    "delete_disabled_builds": 1792596301706,
-    "index.make archive": 1792596321979,
-    "index.make repo": 1792596324326,
-    "prepare_apps archive": 1792596321979,
-    "prepare_apps repo": 1792596324325,
-    "process_apks": 1792596301706,
-    "read_added_date_from_all_apks": 1792596321977,
-    "remove_apks": 1792596310519,
-    "scan_repo_files": 1792596310518
+    "archive_old_apks archive": 1798858973252,
+    "delete_disabled_builds": 1798858942651,
+    "index.make archive": 1798858973254,
+    "index.make repo": 1798858976721,
+    "prepare_apps archive": 1798858973253,
+    "prepare_apps repo": 1798858976720,
+    "process_apks": 1798858942651,
+    "read_added_date_from_all_apks": 1798858973252,
+    "remove_apks": 1798858955831,
+    "scan_repo_files": 1798858955830
   },
-  "startTimestamp": 1792596301000,
+  "startTimestamp": 1798858941000,
   "subcommand": "update"
 }

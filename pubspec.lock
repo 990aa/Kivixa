@@ -1390,18 +1390,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "42fdcab01012b4adefc397afcc00897a92ec61fcf15fe5b3afaec4a069c23e30"
+      sha256: b54c91ac01450bc96cc8d1cfb4beb374c6ef5b9886848ec4c7ff348e1582b7a8
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.2"
+    version: "3.10.0"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: "7f26ff3bc46c5989111e7d5003d383d7c69fa88fc0430ac3c45abdb6d0e8d86b"
+      sha256: ea16998c433af2a65b522ff604e0afbb86e3714bd6a96c2a22c5118e386f8618
       url: "https://pub.dev"
     source: hosted
-    version: "0.11.2"
+    version: "0.12.0"
   percent_indicator:
     dependency: "direct main"
     description:
